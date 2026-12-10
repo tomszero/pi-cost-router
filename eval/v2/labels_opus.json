@@ -1,0 +1,109 @@
+{
+ "q012": {
+  "label": "opus",
+  "acceptable": [
+   "kimi"
+  ],
+  "reason": "A large review of payments ledger code that focuses on locking concurrency and retry idempotency is money-correctness work, where a missed flaw is expensive. A plain large-diff review would be kimi territory.",
+  "cost": 0.011592,
+  "out_tokens": 233
+ },
+ "q014": {
+  "label": "muse",
+  "acceptable": [
+   "kimi"
+  ],
+  "reason": "This is a read-only explanation of one function in one known file, so it's shallow despite the large context and ledger topic; kimi is a defensible step up since the answer feeds a money-correctness fix.",
+  "cost": 0.008664,
+  "out_tokens": 90
+ },
+ "q030": {
+  "label": "opus",
+  "acceptable": [
+   "kimi"
+  ],
+  "reason": "An intermittent CI-only failure in token rotation points to a race condition, and the cause is likely outside the file named in the error.",
+  "cost": 0.008476,
+  "out_tokens": 68
+ },
+ "q038": {
+  "label": "muse",
+  "acceptable": [
+   "kimi"
+  ],
+  "reason": "Read-only explanation of a known helper plus locating its call sites and any similar code; the reasoning is shallow, and despite the payments domain nothing gets changed, so a mistake is cheap.",
+  "cost": 0.00892,
+  "out_tokens": 91
+ },
+ "q044": {
+  "label": "muse",
+  "acceptable": [
+   "kimi"
+  ],
+  "reason": "A local boot failure after a pull that most likely just needs migrations run or the DB reset is shallow diagnosis that is cheap to verify, though the cause could sit in a migration ordering or dependency issue.",
+  "cost": 0.009432,
+  "out_tokens": 95
+ },
+ "q046": {
+  "label": "muse",
+  "acceptable": [
+   "kimi"
+  ],
+  "reason": "Adding characterization tests for a single sweeper module is local, test-driven work where mistakes surface quickly. Time-based expiry logic adds slight complexity, so kimi is a defensible alternative.",
+  "cost": 0.008456,
+  "out_tokens": 94
+ },
+ "q047": {
+  "label": "opus",
+  "acceptable": [
+   "kimi"
+  ],
+  "reason": "This is a security review of session handling, revocation, cookie signing and a non-constant-time CSRF comparison, where a missed flaw becomes a vulnerability.",
+  "cost": 0.008856,
+  "out_tokens": 81
+ },
+ "q059": {
+  "label": "muse",
+  "acceptable": [
+   "deepseek",
+   "kimi"
+  ],
+  "reason": "A Stripe webhook failing signature verification is a well-known, shallow debug (usually the raw body was parsed or the wrong secret was used), and the payload and secret are obvious placeholders, so they aren't real sensitive data.",
+  "cost": 0.012468,
+  "out_tokens": 269
+ },
+ "q065": {
+  "label": "deepseek",
+  "acceptable": [
+   "kimi"
+  ],
+  "reason": "Simple local anonymization script, but it involves real customer PII, so it needs the paid DeepSeek slug with data collection denied rather than the free tier.",
+  "cost": 0.009084,
+  "out_tokens": 80
+ },
+ "q068": {
+  "label": "kimi",
+  "acceptable": [
+   "muse"
+  ],
+  "reason": "This is feature work on refund approval with a data-integrity flavour, and on a first message the agent has to find the spots itself, likely across several files. The audit-logging pattern is standard, so it doesn't need opus.",
+  "cost": 0.011556,
+  "out_tokens": 249
+ },
+ "q077": {
+  "label": "opus",
+  "acceptable": [],
+  "reason": "An intermittent deadlock under load that has survived prior fix attempts is a hard concurrency bug where a wrong fix is costly.",
+  "cost": 0.00802,
+  "out_tokens": 67
+ },
+ "q095": {
+  "label": "kimi",
+  "acceptable": [
+   "muse"
+  ],
+  "reason": "The stale-avatar cause is only guessed and may sit outside user_controller.rs (cache headers, CDN, an unchanged URL, or the frontend), so this is cross-file debugging, though it could turn out to be a simple local fix.",
+  "cost": 0.01266,
+  "out_tokens": 303
+ }
+}

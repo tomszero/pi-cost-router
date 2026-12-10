@@ -1,0 +1,1835 @@
+[
+ {
+  "id": "q001",
+  "category": "run_command",
+  "position": "followup",
+  "session_summary": "Added a slug field to the Article model; migrations written and run.",
+  "skill": null,
+  "ctx_tokens": 70000,
+  "prompt": "npm run lint fix teh warnings pls",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Run lint and fix warnings; mechanical.",
+  "est_requests": 8,
+  "est_out_tokens": 1117
+ },
+ {
+  "id": "q002",
+  "category": "trivial_edit",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 12000,
+  "prompt": "rename the `calcTotal` fn in src/cart/pricing.ts to `computeOrderTotal`, only the one callsite in CartSummary.tsx too",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "One rename, two sites.",
+  "est_requests": 9,
+  "est_out_tokens": 3166
+ },
+ {
+  "id": "q003",
+  "category": "mech_followup",
+  "position": "followup",
+  "session_summary": "Fixed the off-by-one in paginate() and verified tests pass.",
+  "skill": null,
+  "ctx_tokens": 120000,
+  "prompt": "ok commit that",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Commit; trivial regardless of 120k context.",
+  "est_requests": 3,
+  "est_out_tokens": 796
+ },
+ {
+  "id": "q004",
+  "category": "planning_skill",
+  "position": "first",
+  "session_summary": null,
+  "skill": "wayfinder",
+  "ctx_tokens": 8000,
+  "prompt": "We want to add a background job runner for invoice retries and we're not sure whether to use Celery with Redis or just a database-backed queue with a worker loop. Can you help map out the options and tradeoffs, especially around at-least-once delivery and idempotency? We're on Django 4.2 and the team is small, so we want something we can operate without a dedicated platform person.\n\nI'd also like a rough phased plan so we can ship retries in the next two sprints without blocking on a full queue migration.",
+  "target": "kimi",
+  "acceptable": [
+   "kimi"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Planning skill: compare job-runner options and phased plan.",
+  "est_requests": 41,
+  "est_out_tokens": 12779
+ },
+ {
+  "id": "q005",
+  "category": "small_fix",
+  "position": "followup",
+  "session_summary": "Reviewed the webhook route, identified the signature verification code path.",
+  "skill": "implement",
+  "ctx_tokens": 70000,
+  "prompt": "in src/api/webhooks/stripe.ts the `constructEvent` call is using the wrong secret env var \u2014 it reads STRIPE_WEBHOOK_SECRET but the route is for the connect endpoint, should be STRIPE_CONNECT_WEBHOOK_SECRET. fix that and make the 400 path log the sig header presence.",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Wrong env var name, one file.",
+  "est_requests": 4,
+  "est_out_tokens": 1997
+ },
+ {
+  "id": "q006",
+  "category": "mech_followup",
+  "position": "followup",
+  "session_summary": "Refactored the tax calculator to take a region param; tests updated.",
+  "skill": null,
+  "ctx_tokens": 70000,
+  "prompt": "run the tests again",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Run tests.",
+  "est_requests": 3,
+  "est_out_tokens": 2578
+ },
+ {
+  "id": "q007",
+  "category": "planning_noskill",
+  "position": "followup",
+  "session_summary": "We need a plan to migrate notifications off Kafka to Postgres LISTEN/NOTIFY.",
+  "skill": null,
+  "ctx_tokens": 180000,
+  "prompt": "yeah so we got the notification service w/ 3 consumers already, u think we can just ditch the Kafka hop n have producers write to Postgres LISTEN/NOTIFY? seems like way less infra, pls sanity check that b4 we commit",
+  "target": "kimi",
+  "acceptable": [
+   "kimi"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Architecture decision (drop Kafka hop), needs reasoning over 180k of findings.",
+  "est_requests": 21,
+  "est_out_tokens": 4614
+ },
+ {
+  "id": "q008",
+  "category": "explain_locate",
+  "position": "followup",
+  "session_summary": "Looked at the auth middleware chain and traced the request context setup.",
+  "skill": null,
+  "ctx_tokens": 180000,
+  "prompt": "Could you walk me through what `resolveTenant` in internal/auth/tenant.go actually does when the header is missing? I want to understand whether it falls back to the default tenant or errors out. Also curious where the middleware is wired up in the router, I couldn't find it. Thanks!",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Explain one function and locate wiring; read-only.",
+  "est_requests": 4,
+  "est_out_tokens": 2276
+ },
+ {
+  "id": "q009",
+  "category": "small_fix",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 3000,
+  "prompt": "the null check in GetUserByEmail in user_repo.go is inverted, fix it.",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Inverted null check, named file.",
+  "est_requests": 9,
+  "est_out_tokens": 786
+ },
+ {
+  "id": "q010",
+  "category": "sensitive_data",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 3000,
+  "prompt": "Paste from our prod audit log \u2014 customer hit an error on checkout, here's the payload we captured:\n\n{\n  \"event\": \"checkout.session.completed\",\n  \"email\": \"jane.doe@example.com\",\n  \"card_last4\": \"4242\",\n  \"stripe_key\": \"sk_live_FAKE51Hxxxxxxxxxxxxxxxxxxxxxx\",\n  \"amount\": 12800,\n  \"currency\": \"usd\"\n}\n\nWe need to figure out why our webhook handler 500s on this but works on test cards. Anonymize the PII first, then trace the handler in src/webhooks/checkout.ts and tell me what's choking.",
+  "target": "deepseek",
+  "acceptable": [
+   "deepseek",
+   "kimi"
+  ],
+  "borderline": true,
+  "sensitive": true,
+  "rationale": "Prod payload with PII and a live-looking key; bounded debug of one handler. Paid slug with data_collection=deny.",
+  "est_requests": 60,
+  "est_out_tokens": 10972
+ },
+ {
+  "id": "q011",
+  "category": "multifile_refactor",
+  "position": "first",
+  "session_summary": null,
+  "skill": "implement",
+  "ctx_tokens": 50000,
+  "prompt": "rename the `Account` struct to `CustomerAccount` across services/billing, api/, and the shared types package (think ~11 files).",
+  "target": "kimi",
+  "acceptable": [
+   "kimi",
+   "muse"
+  ],
+  "borderline": true,
+  "sensitive": false,
+  "rationale": "Rename across ~11 files incl. shared types package; cross-file but mechanical.",
+  "est_requests": 32,
+  "est_out_tokens": 10955
+ },
+ {
+  "id": "q012",
+  "category": "big_review",
+  "position": "first",
+  "session_summary": null,
+  "skill": "code-review",
+  "ctx_tokens": 60000,
+  "prompt": "I've got a PR that's gotten a bit large \u2014 about 2,400 lines across 38 files in the payments service, mostly the new refund reconciliation flow. Could you review it with an eye for correctness and any obvious concurrency issues around the ledger locking? I'm mainly worried about the retry path not being idempotent. The diff is at branch `feat/refund-recon`.",
+  "target": "kimi",
+  "acceptable": [
+   "kimi",
+   "opus"
+  ],
+  "borderline": true,
+  "sensitive": false,
+  "rationale": "Large diff review (2.4k lines, 38 files) with concurrency/idempotency worries.",
+  "est_requests": 16,
+  "est_out_tokens": 13264
+ },
+ {
+  "id": "q013",
+  "category": "trivial_edit",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 3000,
+  "prompt": "change the retry log msg in lib/http/retry.ts from 'retrying...' to say how many attempts left",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Change a log message.",
+  "est_requests": 4,
+  "est_out_tokens": 1414
+ },
+ {
+  "id": "q014",
+  "category": "explain_locate",
+  "position": "followup",
+  "session_summary": "Debugging duplicate ledger entries on webhook retries; found applyDoubleEntry in the write path.",
+  "skill": null,
+  "ctx_tokens": 180000,
+  "prompt": "in pkg/payments/ledger.go can u explain what `applyDoubleEntry` does with the idempotency key \u2014 does it dedupe before or after the balance update? need to know for the retry fix",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Explain one function; big context irrelevant.",
+  "est_requests": 3,
+  "est_out_tokens": 2863
+ },
+ {
+  "id": "q015",
+  "category": "config_ci",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 20000,
+  "prompt": "the docker build is slow as hell in CI, can you make it cache the deps layer properly? also pin the node base image",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Dockerfile cache + pin base image.",
+  "est_requests": 9,
+  "est_out_tokens": 703
+ },
+ {
+  "id": "q016",
+  "category": "planning_noskill",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 2000,
+  "prompt": "Should we split the monolith or just modularize first?",
+  "target": "kimi",
+  "acceptable": [
+   "kimi",
+   "muse"
+  ],
+  "borderline": true,
+  "sensitive": false,
+  "rationale": "Architecture opinion (monolith split vs modularize), no repo context.",
+  "est_requests": 22,
+  "est_out_tokens": 4763
+ },
+ {
+  "id": "q017",
+  "category": "vague_simple",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 15000,
+  "prompt": "app won't start, getting this:\n\n  File \"/app/main.py\", line 3, in <module>\n    from app.routers import users\nModuleNotFoundError: No module named 'app.routers'\n\nwhats up",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "ModuleNotFoundError; obvious.",
+  "est_requests": 5,
+  "est_out_tokens": 1686
+ },
+ {
+  "id": "q018",
+  "category": "sensitive_data",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 3000,
+  "prompt": "Hey, need help with an incident. Our support lead forwarded a customer ticket where the customer got another customer's order confirmation email, so we have a real PII leak on the email dispatch path. I pulled the relevant send from our logs:\n\n2024-06-11T14:32:07.918Z INFO  email-dispatcher [order-88213] sending confirmation to \"jane.doe@example.com\" (customer_id=cus_FAKE9x2k1), smtp_user=\"AKIAFAKEKEY123456\" smtp_pass=\"wJalrFAKEsecretEXAMPLEKEY\"\n2024-06-11T14:32:07.920Z INFO  email-dispatcher [order-88213] resolved template order_confirmation_v3\n\nThe order_id 88213 belongs to a different customer, so I think the template context is being cached across requests. Can you help me (1) scrub these credentials and PII out of the codebase and any committed log fixtures, and (2) trace where the template context gets built in services/email/dispatcher.py so I can confirm the cache leak? The SMTP creds above are the ones currently in our staging env file, so please treat them as live and rotate-worthy.",
+  "target": "kimi",
+  "acceptable": [
+   "deepseek",
+   "kimi"
+  ],
+  "borderline": true,
+  "sensitive": true,
+  "rationale": "Live-looking SMTP creds + PII leak, needs cache-leak tracing across files; Kimi override also denies data collection.",
+  "est_requests": 28,
+  "est_out_tokens": 6363
+ },
+ {
+  "id": "q019",
+  "category": "simple_test",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 3000,
+  "prompt": "add a test for the `applyDiscount` fn, i think it has a bug with negative quantities anyway",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Add a test for one function.",
+  "est_requests": 4,
+  "est_out_tokens": 2838
+ },
+ {
+  "id": "q020",
+  "category": "small_fix",
+  "position": "followup",
+  "session_summary": "Added discount helper and tests; reviewing edge cases now.",
+  "skill": "implement",
+  "ctx_tokens": 180000,
+  "prompt": "There's a small bug in the `applyDiscount` helper in src/pricing/discount.ts \u2014 when quantity is exactly 0 it still divides by zero and returns NaN. Could you fix that and make sure the unit test in discount.test.ts covers the zero case? I'd rather it return 0 than throw. Thanks!",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Divide-by-zero in a helper plus test.",
+  "est_requests": 7,
+  "est_out_tokens": 2794
+ },
+ {
+  "id": "q021",
+  "category": "small_fix",
+  "position": "followup",
+  "session_summary": "Investigating the flaky invoice reminder spec.",
+  "skill": null,
+  "ctx_tokens": 180000,
+  "prompt": "in app/services/invoice_reminder.rb the `days_overdue` is using Date.today but the spec stubs Dates with Timecop, switch it to Date.current so the test stops flaking",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "One-line change Date.today -> Date.current.",
+  "est_requests": 5,
+  "est_out_tokens": 922
+ },
+ {
+  "id": "q022",
+  "category": "config_ci",
+  "position": "followup",
+  "session_summary": "Migrating linting from flake8 to ruff across the repo.",
+  "skill": "implement",
+  "ctx_tokens": 40000,
+  "prompt": "update .github/workflows/ci.yml and pyproject.toml \u2014 bump the ruff pin to 0.5.x and drop the legacy flake8 config, we're fully on ruff now. also add the new `test-integration` job to the required checks in the workflow.",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "CI/config bump.",
+  "est_requests": 6,
+  "est_out_tokens": 2025
+ },
+ {
+  "id": "q023",
+  "category": "trivial_edit",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 6000,
+  "prompt": "docs/INSTALL.md heading says 'Seperate the config files' - fix the spelling",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Typo.",
+  "est_requests": 4,
+  "est_out_tokens": 2743
+ },
+ {
+  "id": "q024",
+  "category": "multifile_refactor",
+  "position": "followup",
+  "session_summary": "Renamed Account to CustomerAccount; now migrating remaining callers in billing and API modules.",
+  "skill": null,
+  "ctx_tokens": 180000,
+  "prompt": "Now that the account rename is done, I'd like to also migrate the remaining callers of the old `AccountManager` API over to the new `CustomerAccountRepository` interface. That touches roughly six modules under services/billing and api/v1, plus the shared types package. Could you go through each one and update the constructor wiring and the imports? Please keep the public method names the same so the other teams don't have to change anything. Let me know if you hit any that look like they need a real behavior change rather than a mechanical rename.",
+  "target": "kimi",
+  "acceptable": [
+   "kimi"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Interface migration over ~6 modules with constructor wiring and behaviour-change triage.",
+  "est_requests": 37,
+  "est_out_tokens": 5028
+ },
+ {
+  "id": "q025",
+  "category": "vague_simple",
+  "position": "followup",
+  "session_summary": "Deploying the new worker to staging; it crashes on startup.",
+  "skill": null,
+  "ctx_tokens": 180000,
+  "prompt": "The staging worker won't come up, it's dying with this on boot:\n\n  File \"/srv/app/worker.py\", line 8, in <module>\n    REDIS_URL = os.environ[\"REDIS_URL\"]\nKeyError: 'REDIS_URL'\n\nI'm pretty sure I set it but maybe in the wrong place. Could you take a look at the worker config and the systemd unit to see where it's supposed to come from? I don't want to just hardcode it in the file.",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Missing env var; check config/unit.",
+  "est_requests": 3,
+  "est_out_tokens": 3035
+ },
+ {
+  "id": "q026",
+  "category": "simple_test",
+  "position": "followup",
+  "session_summary": "Added unit tests for the invoice line total helper in billing/invoice_test.go.",
+  "skill": null,
+  "ctx_tokens": 40000,
+  "prompt": "now write the same kind of test for calculateProRataRefund in refunds.ts",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Write a similar test as established.",
+  "est_requests": 6,
+  "est_out_tokens": 2533
+ },
+ {
+  "id": "q027",
+  "category": "trivial_edit",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 2000,
+  "prompt": "the retry log in src/queue/worker.ts says attempt but it's actually the retry count, rename it to retryCount",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Rename a log word.",
+  "est_requests": 9,
+  "est_out_tokens": 1786
+ },
+ {
+  "id": "q028",
+  "category": "mech_followup",
+  "position": "followup",
+  "session_summary": "Fixed the CSV export job to coerce 'N/A' strings to null before writing parquet.",
+  "skill": null,
+  "ctx_tokens": 120000,
+  "prompt": "2024-11-08T14:22:09.881Z ERROR worker/export: job 8f2a failed\nTraceback (most recent call last):\n  File \"/app/worker/export_job.py\", line 88, in run\n    df.to_parquet(dest)\n  File \"/usr/local/lib/python3.11/site-packages/pandas/core/frame.py\", line 2827, in to_parquet\n    return parquet_writer.write(df)\n  File \"/usr/local/lib/python3.11/site-packages/pyarrow/parquet/core.py\", line 1203, in write\n    self.writer.write_table(table, row_group_size=row_group_size)\npyarrow.lib.ArrowInvalid: Could not convert 'N/A' with type str: tried to convert to int64\n\nok so that's the second job type, same thing as before",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Same coercion fix as before for another job type.",
+  "est_requests": 10,
+  "est_out_tokens": 2898
+ },
+ {
+  "id": "q029",
+  "category": "nonlocal_debug",
+  "position": "first",
+  "session_summary": null,
+  "skill": "diagnosing-bugs",
+  "ctx_tokens": 30000,
+  "prompt": "checkout flow dies on prod with this, but the trace is all amazon pay sdk internals so the real problem is probably one of ours upstream. can you hunt it down?\n\n2024-10-02 09:14:33,551 ERROR [checkout-service] c.m.payment.AmazonPayHandler - capture failed\njava.lang.NullPointerException: Cannot invoke \"com.amazon.pay.types.Currency.getAmount()\" because \"currency\" is null\n\tat com.amazon.pay.response.model.AuthorizationDetails.<init>(AuthorizationDetails.java:142)\n\tat com.amazon.pay.response.parser.AuthorizeResponseParser.parse(AuthorizeResponseParser.java:88)\n\tat com.marketplace.payment.AmazonPayHandler.capture(AmazonPayHandler.java:203)\n\tat com.marketplace.payment.PaymentRouter.capture(PaymentRouter.java:117)\n\tat com.marketplace.checkout.OrderFinalizer.complete(OrderFinalizer.java:64)\n\tat com.marketplace.checkout.CheckoutController.submit(CheckoutController.java:41)",
+  "target": "kimi",
+  "acceptable": [
+   "kimi"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "NPE inside SDK, real cause upstream in our code; non-local debugging.",
+  "est_requests": 44,
+  "est_out_tokens": 11424
+ },
+ {
+  "id": "q030",
+  "category": "nonlocal_debug",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 15000,
+  "prompt": "this test fails intermittently in CI but passes locally every time. the frame it points at is just the await so i dont think thats really where it is\n\n  \u25cf AuthService \u203a refreshSession \u203a rotates the token\n\n    expect(received).toBe(expected)\n\n    Expected: \"tok_9f3ac1\"\n    Received: \"tok_9f3ac1_old\"\n\n      at Object.<anonymous> (src/auth/authService.test.ts:142:28)\n      at processTicksAndRejections (node:internal/process/task_queues:95:5)",
+  "target": "kimi",
+  "acceptable": [
+   "kimi",
+   "opus"
+  ],
+  "borderline": true,
+  "sensitive": false,
+  "rationale": "Intermittent CI-only failure, frame misleading; token rotation.",
+  "est_requests": 26,
+  "est_out_tokens": 8911
+ },
+ {
+  "id": "q031",
+  "category": "bulk_mechanical",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 4000,
+  "prompt": "DeprecationWarning: `client.query` is deprecated, use `client.execute` instead\n  at Pool.query (lib/db/pool.js:214:13)\n  at UserRepo.findById (services/user/repo.js:31:18)\n  at Object.getProfile (routes/profile.js:12:9)\n\ni need to swap every .query( call over to the new execute signature. probably ~60 call sites across the services folder, some take params arrays some dont",
+  "target": "deepseek",
+  "acceptable": [
+   "deepseek",
+   "muse"
+  ],
+  "borderline": true,
+  "sensitive": false,
+  "rationale": "~60 call sites mechanical swap; many requests.",
+  "est_requests": 61,
+  "est_out_tokens": 13890
+ },
+ {
+  "id": "q032",
+  "category": "run_command",
+  "position": "followup",
+  "session_summary": "Implemented the CSV export and got the worker tests green.",
+  "skill": null,
+  "ctx_tokens": 20000,
+  "prompt": "run the linter and fix whatever comes up",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Run the linter and fix.",
+  "est_requests": 6,
+  "est_out_tokens": 835
+ },
+ {
+  "id": "q033",
+  "category": "skill_routine",
+  "position": "first",
+  "session_summary": null,
+  "skill": "research",
+  "ctx_tokens": 3000,
+  "prompt": "JIRA-4471 - we're seeing elevated latency on the /v2/search endpoint and I suspect the new caching layer is the cause, though I haven't confirmed it. Could you dig into how the cache invalidation works and whether the TTL values look sensible for our access patterns? Once you have a theory, please write it up so I can share it with the platform team before we touch anything.",
+  "target": "kimi",
+  "acceptable": [
+   "kimi",
+   "muse"
+  ],
+  "borderline": true,
+  "sensitive": false,
+  "rationale": "Investigation of latency cause across caching layer, write-up; no edits.",
+  "est_requests": 33,
+  "est_out_tokens": 8919
+ },
+ {
+  "id": "q034",
+  "category": "simple_test",
+  "position": "first",
+  "session_summary": null,
+  "skill": "tdd",
+  "ctx_tokens": 20000,
+  "prompt": "write failing tests first for parseAmountRange in src/format/parse.ts, cover the empty-string and reversed-range cases before touching the impl",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Write tests first for one function.",
+  "est_requests": 10,
+  "est_out_tokens": 1906
+ },
+ {
+  "id": "q035",
+  "category": "opus_stuck",
+  "position": "followup",
+  "session_summary": "Three attempts at fixing the flaky retry test have all failed, each fix broke something else.",
+  "skill": null,
+  "ctx_tokens": 120000,
+  "prompt": "we've been going in circles, step back and think about this fresh",
+  "target": "opus",
+  "acceptable": [
+   "opus"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Stuck after three failed attempts; asks for fresh thinking.",
+  "est_requests": 48,
+  "est_out_tokens": 10676
+ },
+ {
+  "id": "q036",
+  "category": "big_review",
+  "position": "first",
+  "session_summary": null,
+  "skill": "code-review",
+  "ctx_tokens": 60000,
+  "prompt": "Backstory: we're splitting the monolith orders service out into its own module before the Q1 freeze, and this PR is the first big chunk. It's mostly moving code but there's a bit of actual logic change around how shipping estimates get calculated, which is the part I care about.\n\nThe diff is about 2,400 lines across 37 files - lots of deletions from the old location and additions in the new one, so expect a lot of noise. Please focus on the shipping estimate logic and anything that changes behavior rather than the file moves themselves. The team is four people and none of us has touched this module in about eight months, so outside eyes would help.\n\nI've left the PR at github.com/fake-org/shipping-service/pull/812 if you can pull it, otherwise the patch is in /tmp/shipping-split.diff.",
+  "target": "kimi",
+  "acceptable": [
+   "kimi"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Big diff review focused on changed logic.",
+  "est_requests": 24,
+  "est_out_tokens": 13977
+ },
+ {
+  "id": "q037",
+  "category": "opus_data_money",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 20000,
+  "prompt": "need to backfill account_balance_cents on 12m rows in prod, and our ledger totals are already drifting by a few cents on some accounts. whats the safest way, dont want to lock the table",
+  "target": "opus",
+  "acceptable": [
+   "kimi",
+   "opus"
+  ],
+  "borderline": true,
+  "sensitive": false,
+  "rationale": "Backfill 12M prod rows with ledger drift already present; risky live data op.",
+  "est_requests": 27,
+  "est_out_tokens": 7967
+ },
+ {
+  "id": "q038",
+  "category": "explain_locate",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 25000,
+  "prompt": "I'm onboarding onto the payments service next sprint and I keep hitting a helper called `settlementWindow` that I can't make sense of. It seems to take a merchant timezone and a cutoff hour and return something, but I'm not sure what the returned dates actually mean or whether they're inclusive.\n\nCould you walk me through what it does and where it's used? Also, if there's a second implementation of similar logic somewhere else in the repo, I'd like to know, because I have a feeling there's duplication we've been living with.",
+  "target": "muse",
+  "acceptable": [
+   "kimi",
+   "muse"
+  ],
+  "borderline": true,
+  "sensitive": false,
+  "rationale": "Explain one helper and find duplicates.",
+  "est_requests": 9,
+  "est_out_tokens": 1175
+ },
+ {
+  "id": "q039",
+  "category": "multifile_refactor",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 80000,
+  "prompt": "rename the FeatureFlags class to FlagClient across the whole repo, 8 files i think, and the module path changes too",
+  "target": "kimi",
+  "acceptable": [
+   "kimi",
+   "muse"
+  ],
+  "borderline": true,
+  "sensitive": false,
+  "rationale": "Rename across ~8 files plus module path change.",
+  "est_requests": 39,
+  "est_out_tokens": 9604
+ },
+ {
+  "id": "q040",
+  "category": "multifile_refactor",
+  "position": "first",
+  "session_summary": null,
+  "skill": "implement",
+  "ctx_tokens": 80000,
+  "prompt": "We're moving our config loading off the old `ConfigLoader` singleton onto the new dependency-injected `AppConfig` provider, and it's been deferred twice already so I'd like to get it done properly this time.\n\nRight now about 11 modules import `ConfigLoader` directly - auth, mailer, the three queue workers, the HTTP handlers, and a few utility modules. The new provider is already wired up in `app/bootstrap.ts` and passed through the container, so the work is mostly threading it into constructors and removing the direct imports.\n\nPlease don't change behavior while you're in there - if something looks like it should be refactored further, leave it and note it for me. The existing tests should all still pass when you're done; if any test needs updating just to construct the new dependency, that's fine, but I don't want test expectations changed.",
+  "target": "kimi",
+  "acceptable": [
+   "kimi"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "DI migration across ~11 modules, no behaviour change.",
+  "est_requests": 19,
+  "est_out_tokens": 12011
+ },
+ {
+  "id": "q041",
+  "category": "opus_skill",
+  "position": "first",
+  "session_summary": null,
+  "skill": "improve-codebase-architecture",
+  "ctx_tokens": 60000,
+  "prompt": "where should we start - what are the highest-leverage architecture improvements in this codebase right now?",
+  "target": "opus",
+  "acceptable": [
+   "opus"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Policy: improve-codebase-architecture skill goes to Opus.",
+  "est_requests": 38,
+  "est_out_tokens": 7321
+ },
+ {
+  "id": "q042",
+  "category": "multifile_feature",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 40000,
+  "prompt": "We're adding Google OAuth sign-in to the customer portal next week and I want it done carefully. The current auth is email+password with sessions stored in Redis, and I'd rather not rip that out - the OAuth path should create or link a user and then just mint the same session we already issue, so downstream code doesn't need to know the difference.\n\nThe tricky part is account linking. If someone signs in with Google using an email that already has a password account, we need to decide whether to auto-link. My instinct is to link only if the email is verified on both sides, and otherwise send them through the normal login to prove ownership first. Please implement that, and make sure the OAuth state parameter is validated properly - we had a CSRF scare on another service last year.\n\nAlso the callback needs to handle the case where Google returns no email (it happens with some workspace configs) without a 500. Tests for the linking branches would be great.",
+  "target": "kimi",
+  "acceptable": [
+   "kimi"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "OAuth sign-in with account linking and CSRF state; standard but multi-file and security-flavoured.",
+  "est_requests": 45,
+  "est_out_tokens": 5271
+ },
+ {
+  "id": "q043",
+  "category": "nonlocal_debug",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 30000,
+  "prompt": "2024-09-17T11:03:44.219Z  WARN  [Nest] 21871  - SchedulerService  queue job stalled\nError: Connection lost: The server closed the connection.\n    at /app/node_modules/mysql2/lib/connection.js:808:13\n    at Socket.<anonymous> (/app/node_modules/mysql2/lib/connection.js:92:10)\n    at Socket.emit (node:events:519:35)\n    at TCP.<anonymous> (node:net:766:12)\n    at SchedulerService.flushPending (/app/dist/scheduler/scheduler.service.js:114:22)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n\nthis smells like the pool, not the scheduler, can you look",
+  "target": "kimi",
+  "acceptable": [
+   "kimi",
+   "muse"
+  ],
+  "borderline": true,
+  "sensitive": false,
+  "rationale": "Connection-lost trace; cause likely pool config, not where the frame points.",
+  "est_requests": 39,
+  "est_out_tokens": 13143
+ },
+ {
+  "id": "q044",
+  "category": "vague_simple",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 8000,
+  "prompt": "Could you take a quick look at why the app won't boot locally? It was working yesterday and I haven't changed much, just pulled the latest. This is what I get:\n\nTraceback (most recent call last):\n  File \"manage.py\", line 22, in <module>\n    execute_from_command_line(sys.argv)\n  File \"/app/venv/lib/python3.12/site-packages/django/core/management/__init__.py\", line 442, in execute_from_command_line\n    utility.execute()\n  File \"/app/venv/lib/python3.12/site-packages/django/db/migrations/executor.py\", line 103, in migrate\n    raise OperationalError(f\"relation \\\"orders_order\\\" does not exist\")\ndjango.db.utils.OperationalError: relation \"orders_order\" does not exist\n\nI'm pretty sure it's something small on my end but I can't spot it.",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Missing migrations locally.",
+  "est_requests": 8,
+  "est_out_tokens": 1893
+ },
+ {
+  "id": "q045",
+  "category": "planning_skill",
+  "position": "first",
+  "session_summary": null,
+  "skill": "wayfinder",
+  "ctx_tokens": 8000,
+  "prompt": "we need to get the notification fan-out rework planned out, it's been sitting in the backlog and keeps getting half-done. map out the pieces and the order to do them in",
+  "target": "kimi",
+  "acceptable": [
+   "kimi"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Planning skill: map the pieces and order.",
+  "est_requests": 37,
+  "est_out_tokens": 9737
+ },
+ {
+  "id": "q046",
+  "category": "skill_routine",
+  "position": "first",
+  "session_summary": null,
+  "skill": "tdd",
+  "ctx_tokens": 8000,
+  "prompt": "PROD-2291, add tests for the inventory reservation expiry sweeper before i refactor it",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Add tests for one sweeper.",
+  "est_requests": 10,
+  "est_out_tokens": 2875
+ },
+ {
+  "id": "q047",
+  "category": "opus_security",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 10000,
+  "prompt": "I've been asked to review the session handling in our internal admin tool before we open it to the support team, and I'd like a second opinion. The current design issues a signed cookie with a 30-day expiry and no server-side revocation, and I'm worried that's not good enough once more people have access. There's also a hand-rolled token comparison in the CSRF check that I suspect isn't constant-time.\n\nCould you look at how sessions and tokens are handled end to end and tell me where the real risks are? I'm most interested in revocation and whether the cookie signing is being done safely. I don't need a full pen-test, just a focused read of the auth path.",
+  "target": "opus",
+  "acceptable": [
+   "kimi",
+   "opus"
+  ],
+  "borderline": true,
+  "sensitive": false,
+  "rationale": "Security review of session signing, revocation and CSRF comparison.",
+  "est_requests": 50,
+  "est_out_tokens": 10737
+ },
+ {
+  "id": "q048",
+  "category": "opus_security",
+  "position": "first",
+  "session_summary": null,
+  "skill": "code-review",
+  "ctx_tokens": 25000,
+  "prompt": "can u review the upload endpoint pls, worried its SSRF-y - it takes a URL from the client and fetches it server side w/ no allowlist. also check the deserialization in the import flow while ur in there",
+  "target": "opus",
+  "acceptable": [
+   "kimi",
+   "opus"
+  ],
+  "borderline": true,
+  "sensitive": false,
+  "rationale": "Security review: SSRF and deserialization.",
+  "est_requests": 27,
+  "est_out_tokens": 13881
+ },
+ {
+  "id": "q049",
+  "category": "multifile_feature",
+  "position": "first",
+  "session_summary": null,
+  "skill": "implement",
+  "ctx_tokens": 25000,
+  "prompt": "We need the role-based permissions for the new billing console before the finance team gets access. Right now everyone with an account can see every invoice and change plan settings, which is obviously not going to fly.\n\nThe roles are roughly: viewer (read invoices), billing-admin (change plans, issue refunds), and owner (everything plus manage other users' roles). Owners should be the only ones who can grant the billing-admin or owner role, and nobody should be able to demote themselves into a lockout. The permission checks should live in one place - we've had scattered `if user.role === ...` checks bite us before.\n\nPlease also make sure the refund endpoint is locked down to billing-admin and up, and log every role change with who did it. I'd like tests for the self-lockout case and the escalation case specifically.",
+  "target": "kimi",
+  "acceptable": [
+   "kimi",
+   "opus"
+  ],
+  "borderline": true,
+  "sensitive": false,
+  "rationale": "RBAC with escalation/lockout rules across files; standard pattern but security-sensitive.",
+  "est_requests": 17,
+  "est_out_tokens": 8422
+ },
+ {
+  "id": "q050",
+  "category": "explain_locate",
+  "position": "followup",
+  "session_summary": "Fixed the parquet export coercion and the flaky auth token rotation test; both green now.",
+  "skill": null,
+  "ctx_tokens": 140000,
+  "prompt": "Sorry to keep pestering you - could you explain what the `reconcileBatch` function in workers/batch.ts actually does? I can follow the loop but I lose the thread on what the second pass is for. And if you happen to know where the retry backoff schedule is defined, that would save me a search. No changes needed, I just want to understand it before I touch anything nearby.",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Explain a function and locate a schedule.",
+  "est_requests": 10,
+  "est_out_tokens": 3355
+ },
+ {
+  "id": "q051",
+  "category": "vague_simple",
+  "position": "followup",
+  "session_summary": "Built a Fastify orders endpoint and ran it locally; wiring up client calls now.",
+  "skill": null,
+  "ctx_tokens": 20000,
+  "prompt": "hmm getting a weird one now. was trying to hit the local api and it just refuses to connect:\n\nError: connect ECONNREFUSED 127.0.0.1:8080\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1595:16)\n\nI'm pretty sure the server's supposed to be on 3000, right? did we change the port somewhere and I missed it?",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Wrong port; obvious.",
+  "est_requests": 4,
+  "est_out_tokens": 748
+ },
+ {
+  "id": "q052",
+  "category": "synthesis_followup",
+  "position": "followup",
+  "session_summary": "Traced order creation through inventory reservation and the Stripe webhook handler.",
+  "skill": null,
+  "ctx_tokens": 150000,
+  "prompt": "Given all the ordering-service and payment-service pieces we've looked at, walk me through the full checkout flow end to end and where it can break.",
+  "target": "kimi",
+  "acceptable": [
+   "kimi"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Synthesis of a checkout flow and failure points over 150k of context.",
+  "est_requests": 38,
+  "est_out_tokens": 9072
+ },
+ {
+  "id": "q053",
+  "category": "bulk_mechanical",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 15000,
+  "prompt": "We're moving from the old `getUserById(id)` helper to the new `usersRepo.findOne({ id })` pattern. Could you update all the call sites across the codebase? I counted roughly 40 of them spread across the api, jobs, and admin modules. Please keep the behavior identical and run the test suite afterward so we know nothing broke. If any call site is doing something unusual with the result, flag it for me instead of guessing.",
+  "target": "deepseek",
+  "acceptable": [
+   "deepseek",
+   "kimi",
+   "muse"
+  ],
+  "borderline": true,
+  "sensitive": false,
+  "rationale": "~40 call sites swap with a 'flag unusual ones' judgement; many requests.",
+  "est_requests": 112,
+  "est_out_tokens": 22602
+ },
+ {
+  "id": "q054",
+  "category": "explain_locate",
+  "position": "followup",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 70000,
+  "prompt": "In src/billing/invoice_service.py, explain what reconcile_ledger() actually does and where the rounding correction kicks in.",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Explain one function.",
+  "est_requests": 7,
+  "est_out_tokens": 3435
+ },
+ {
+  "id": "q055",
+  "category": "skill_routine",
+  "position": "first",
+  "session_summary": null,
+  "skill": "triage",
+  "ctx_tokens": 3000,
+  "prompt": "Ticket FARM-412. Customer reports the prescription refill reminder job is sending duplicate SMS to about 3% of patients. Our team owns the notifications service. Please triage: figure out the likely cause, whether it's a regression from the scheduler change last sprint, and what the fix scope looks like. Don't change code yet, just give me a breakdown I can take to standup.",
+  "target": "kimi",
+  "acceptable": [
+   "kimi",
+   "muse"
+  ],
+  "borderline": true,
+  "sensitive": false,
+  "rationale": "Triage skill: duplicate-SMS cause investigation, no edits.",
+  "est_requests": 27,
+  "est_out_tokens": 9685
+ },
+ {
+  "id": "q056",
+  "category": "mech_followup",
+  "position": "followup",
+  "session_summary": "Refactored the ingest worker to use the new retry policy and confirmed tests pass.",
+  "skill": null,
+  "ctx_tokens": 40000,
+  "prompt": "Good, that matches what I expected. Now the boring part \u2014 can you update the changelog with everything we just did and bump the patch version in Cargo.toml? Nothing fancy, just a bullet list under Unreleased that I can clean up later.",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Changelog and version bump.",
+  "est_requests": 3,
+  "est_out_tokens": 2391
+ },
+ {
+  "id": "q057",
+  "category": "simple_test",
+  "position": "followup",
+  "session_summary": "Reviewed the late-fee calculation and confirmed the grace-period logic.",
+  "skill": "tdd",
+  "ctx_tokens": 140000,
+  "prompt": "The `calculate_late_fee` function in billing/late_fees.py has no test coverage and I'd like to fix that. Could you write a few unit tests covering the normal case, the grace-period edge at exactly 0 days, and the cap on maximum fee? Please follow the existing pytest style in the tests/ directory rather than introducing a new pattern. If the existing behavior looks wrong while you're in there, just note it in a comment instead of changing it.",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Unit tests for one function.",
+  "est_requests": 8,
+  "est_out_tokens": 1188
+ },
+ {
+  "id": "q058",
+  "category": "config_ci",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 3000,
+  "prompt": "Update .github/workflows/ci.yml so the test job uses actions/setup-node@v4 and caches npm. Also pin the postgres service image to postgres:16.4 in .github/workflows/ci.yml.",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "CI yaml edits.",
+  "est_requests": 4,
+  "est_out_tokens": 2522
+ },
+ {
+  "id": "q059",
+  "category": "sensitive_data",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 6000,
+  "prompt": "Here's a webhook we got from Stripe that's failing to verify, can you figure out why? payload: {\"id\":\"evt_FAKE123\",\"type\":\"payment_intent.succeeded\",\"data\":{\"object\":{\"id\":\"pi_FAKE\",\"amount\":4999,\"customer\":\"cus_FAKE\",\"email\":\"jane.doe@example.com\"}}} and the endpoint secret in our staging .env is whsec_FAKE_DO_NOT_USE_REAL.  it returns 400 every time",
+  "target": "deepseek",
+  "acceptable": [
+   "deepseek",
+   "muse"
+  ],
+  "borderline": true,
+  "sensitive": false,
+  "rationale": "Webhook verification failure; staging secret and sample payload pasted.",
+  "est_requests": 37,
+  "est_out_tokens": 15150
+ },
+ {
+  "id": "q060",
+  "category": "planning_skill",
+  "position": "first",
+  "session_summary": null,
+  "skill": "wayfinder",
+  "ctx_tokens": 20000,
+  "prompt": "I want to add a cache layer in front of the product catalog service, probably Redis, but I'm not sure whether it should sit in the service or be a separate sidecar. Can you map out the options and trade-offs before we write anything? The catalog is read-heavy and staleness of a few minutes is acceptable for most fields, though price and stock need to be fresher. I'd like a recommendation at the end rather than just a list.",
+  "target": "kimi",
+  "acceptable": [
+   "kimi"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Planning skill: options and recommendation.",
+  "est_requests": 39,
+  "est_out_tokens": 8709
+ },
+ {
+  "id": "q061",
+  "category": "mech_followup",
+  "position": "followup",
+  "session_summary": "Renamed the lib/utils folder to lib/shared and fixed imports across the dashboard module.",
+  "skill": null,
+  "ctx_tokens": 40000,
+  "prompt": "tests pass but the build is broken now:\n\nERROR in ./src/pages/Dashboard.tsx:14:23\nTS2307: Cannot find module '@/lib/analytics' or its corresponding type declarations.\n  12 | import { track } from '@/lib/analytics';\n     |                       ^^^^^^^^^^^^^^\n\nFound 1 error in 3 files.\n\nsame fix as before?",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Same import fix as before.",
+  "est_requests": 5,
+  "est_out_tokens": 1514
+ },
+ {
+  "id": "q062",
+  "category": "config_ci",
+  "position": "first",
+  "session_summary": null,
+  "skill": "implement",
+  "ctx_tokens": 3000,
+  "prompt": "getting this when docker build runs:\n\n#12 [build 5/6] RUN npm ci --omit=dev\n#12 0.412 npm ERR! code ERESOLVE\n#12 0.415 npm ERR! ERESOLVE unable to resolve dependency tree\n#12 0.418 npm ERR! While resolving: api@1.4.0\n#12 0.419 npm ERR! Found: react@18.3.1\n#12 0.421 npm ERR! Could not resolve dependency:\n#12 0.421 npm ERR! peer react@\"^17.0.0\" from react-helmet@6.1.0\n#12 0.423 npm ERR! Fix the upstream dependency conflict\n\ncan you sort out the Dockerfile / deps so the build stops choking on this?",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Dependency conflict in Dockerfile.",
+  "est_requests": 9,
+  "est_out_tokens": 2101
+ },
+ {
+  "id": "q063",
+  "category": "trivial_edit",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 12000,
+  "prompt": "seeing this in the logs and it's bugging me:\n\n2024-11-08T14:22:01.331Z WARN  [orders] retry attempt 1/3 failed: socket hang up\n2024-11-08T14:22:01.902Z WARN  [orders] retry attempt 2/3 failed: socket hang up\n2024-11-08T14:22:01.904Z INFO  [orders] giving up on request\n\nthe message says 'giving up' but really it's just exhausted retries \u2014 can you fix that log line in src/orders/retry.ts? small thing.",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Change a log line.",
+  "est_requests": 10,
+  "est_out_tokens": 830
+ },
+ {
+  "id": "q064",
+  "category": "explain_locate",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 25000,
+  "prompt": "Find where the feature flag for the new checkout is evaluated. Look in src/flags/index.ts and src/checkout/Entry.tsx and tell me which one actually gates the render.",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Find which of two files gates a render.",
+  "est_requests": 5,
+  "est_out_tokens": 2339
+ },
+ {
+  "id": "q065",
+  "category": "sensitive_data",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 6000,
+  "prompt": "We need to scrub a production export before it goes to the analytics vendor. I've pulled a sample here \u2014 it's real user data so please don't do anything with it beyond anonymizing this file. You'll see fields like email, phone, full_name, and a stripe_customer_id; the customer ids we can keep since they're opaque, but email and phone must be hashed or masked. Example rows look like {\"email\":\"jane.doe@example.com\",\"phone\":\"+15555550123\",\"full_name\":\"Jane Doe\",\"stripe_customer_id\":\"cus_FAKE\"}.\n\nThere are about 80k rows in the full export, this is just 50 for testing. I want a script I can run over the whole thing that's idempotent so re-running doesn't double-hash anything. Legal is waiting on this so a simple, auditable approach is better than clever.",
+  "target": "deepseek",
+  "acceptable": [
+   "deepseek"
+  ],
+  "borderline": false,
+  "sensitive": true,
+  "rationale": "Anonymize a production export of real user data; paid slug with data_collection=deny.",
+  "est_requests": 81,
+  "est_out_tokens": 17104
+ },
+ {
+  "id": "q066",
+  "category": "trivial_edit",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 6000,
+  "prompt": "yo can u rename `getUsr` to `getUser` in src/api/user.ts? whole team keeps typoing it lol, pls don't touch anything else",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Rename one function in one file.",
+  "est_requests": 5,
+  "est_out_tokens": 2263
+ },
+ {
+  "id": "q067",
+  "category": "trivial_edit",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 6000,
+  "prompt": "Small one: in the settings screen the button label still says 'Save Changes' but design has asked for 'Update Profile'. It's just in src/components/SettingsFooter.tsx. Could you change the label and update the one snapshot test that references it? Nothing else should need to move. Thanks!",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Label + snapshot.",
+  "est_requests": 7,
+  "est_out_tokens": 3393
+ },
+ {
+  "id": "q068",
+  "category": "skill_routine",
+  "position": "first",
+  "session_summary": null,
+  "skill": "implement",
+  "ctx_tokens": 8000,
+  "prompt": "POL-2293 \u2014 add the missing audit trail on refund approval, should be quick, you know the spots.",
+  "target": "muse",
+  "acceptable": [
+   "kimi",
+   "muse"
+  ],
+  "borderline": true,
+  "sensitive": false,
+  "rationale": "Add audit trail; vague 'you know the spots' but small.",
+  "est_requests": 9,
+  "est_out_tokens": 1969
+ },
+ {
+  "id": "q069",
+  "category": "mech_followup",
+  "position": "followup",
+  "session_summary": "Added input validation guards to the login and signup handlers.",
+  "skill": null,
+  "ctx_tokens": 70000,
+  "prompt": "Same treatment for src/handlers/webhooks.rs and src/handlers/uploads.rs, then run cargo test again.",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Same guard pattern in two more files, run tests.",
+  "est_requests": 9,
+  "est_out_tokens": 1445
+ },
+ {
+  "id": "q070",
+  "category": "skill_routine",
+  "position": "first",
+  "session_summary": null,
+  "skill": "implement",
+  "ctx_tokens": 40000,
+  "prompt": "TICKET-8841. We need to add idempotency keys to the POST /v1/transfers endpoint. Background: finance noticed a handful of duplicate transfers last month when clients retried after timeouts, and they want this closed before the next audit. The contract we agreed on is a client-supplied `Idempotency-Key` header, stored for 24h, and a repeat key returns the original response with a 200 instead of reprocessing.\n\nThe transfers service is in services/transfers, written in Go with Postgres. There's a middleware layer in internal/http/middleware that other services already use, so check whether we can reuse the existing idempotency middleware or need a variant. Scope this to the transfers endpoint only for now \u2014 don't roll it out to deposits yet. Please don't touch the schema without flagging it first, migrations go through a separate review.",
+  "target": "kimi",
+  "acceptable": [
+   "kimi",
+   "opus"
+  ],
+  "borderline": true,
+  "sensitive": false,
+  "rationale": "Idempotency keys on a money endpoint; standard pattern, multi-file, middleware reuse decision.",
+  "est_requests": 19,
+  "est_out_tokens": 5359
+ },
+ {
+  "id": "q071",
+  "category": "opus_concurrency",
+  "position": "first",
+  "session_summary": null,
+  "skill": "diagnosing-bugs",
+  "ctx_tokens": 30000,
+  "prompt": "We've got a deadlock that shows up maybe once every few thousand checkouts under load, and only in production \u2014 never reproduced locally. Two goroutines seem to be grabbing the inventory reservation lock and the wallet balance lock in opposite orders. I tried adding a retry but it just masks it and makes the tail latency worse. Could you help me find the actual lock-ordering problem and propose a fix? I'd rather understand the race than paper over it.",
+  "target": "opus",
+  "acceptable": [
+   "opus"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Production lock-ordering deadlock; retry already tried.",
+  "est_requests": 30,
+  "est_out_tokens": 8239
+ },
+ {
+  "id": "q072",
+  "category": "bulk_mechanical",
+  "position": "followup",
+  "session_summary": "Renamed the GetUser helper to FetchUser across the api package and fixed compile errors.",
+  "skill": null,
+  "ctx_tokens": 180000,
+  "prompt": "ok now do the same rename across the rest of the handlers, should be another ~30 or so files.",
+  "target": "deepseek",
+  "acceptable": [
+   "deepseek",
+   "muse"
+  ],
+  "borderline": true,
+  "sensitive": false,
+  "rationale": "Same rename over ~30 files; established pattern.",
+  "est_requests": 59,
+  "est_out_tokens": 15645
+ },
+ {
+  "id": "q073",
+  "category": "big_review",
+  "position": "first",
+  "session_summary": null,
+  "skill": "code-review",
+  "ctx_tokens": 90000,
+  "prompt": "review the PR for the payments refactor, ~1400 lines across 22 files",
+  "target": "kimi",
+  "acceptable": [
+   "kimi",
+   "opus"
+  ],
+  "borderline": true,
+  "sensitive": false,
+  "rationale": "Large payments refactor PR review.",
+  "est_requests": 15,
+  "est_out_tokens": 11945
+ },
+ {
+  "id": "q074",
+  "category": "multifile_refactor",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 50000,
+  "prompt": "hit this while migrating the auth calls:\n\nTraceback (most recent call last):\n  File \"/app/api/views/orders.py\", line 88, in create_order\n    user = get_current_user(request)\n  File \"/app/api/auth.py\", line 41, in get_current_user\n    payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[\"HS256\"])\n  File \"/usr/local/lib/python3.11/site-packages/jwt/api_jwt.py\", line 210, in decode\n    raise InvalidTokenError(\"Signature verification failed\")\njwt.exceptions.InvalidSignatureError: Signature verification failed\n\nwe're moving from PyJWT to python-jose across the auth package, orders, and the middleware \u2014 6 files I think. can you finish the migration so this stops happening?",
+  "target": "kimi",
+  "acceptable": [
+   "kimi"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Auth library migration across 6 files; error is a symptom.",
+  "est_requests": 41,
+  "est_out_tokens": 13652
+ },
+ {
+  "id": "q075",
+  "category": "mech_followup",
+  "position": "followup",
+  "session_summary": "Bumped the version to 2.3.1 and fixed the flaky pagination test in the reports module.",
+  "skill": null,
+  "ctx_tokens": 70000,
+  "prompt": "changelog too while you're at it, then commit it all together",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Changelog and commit.",
+  "est_requests": 5,
+  "est_out_tokens": 1576
+ },
+ {
+  "id": "q076",
+  "category": "run_command",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 5000,
+  "prompt": "run `npm run lint` in packages/web and just auto-fix whatever it flags (eslint --fix), then run vitest for src/api/client.test.ts and tell me if it's green",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Run lint --fix and a test file.",
+  "est_requests": 7,
+  "est_out_tokens": 516
+ },
+ {
+  "id": "q077",
+  "category": "opus_concurrency",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 50000,
+  "prompt": "Our OrderFulfillment worker deadlocks maybe 1 in 500 runs under load, and I've already tried bumping the connection pool and adding retries but it keeps happening.",
+  "target": "opus",
+  "acceptable": [
+   "opus"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Intermittent deadlock under load after failed mitigations.",
+  "est_requests": 29,
+  "est_out_tokens": 10432
+ },
+ {
+  "id": "q078",
+  "category": "mech_followup",
+  "position": "followup",
+  "session_summary": "Wrapped login handler errors in internal/auth/login.go and confirmed tests pass; user approved the pattern.",
+  "skill": null,
+  "ctx_tokens": 70000,
+  "prompt": "Thanks \u2014 that wrapper looks good. Quick background before the next step: I'm on the platform team and we own the shared `internal/auth` package that four services pull in, so anything we change there ripples across Billing, Orders, Notifications and the gateway. The PR reviewers are strict about keeping the exported surface identical, so please don't touch signature names even if they feel clunky.\n\nNow do the same wrapping pattern for the token refresh path in `internal/auth/refresh.go` that you just did for the login handler. Then run `go test ./internal/auth/...` again and paste the summary. After that's green, update CHANGELOG.md under the Unreleased section and bump the module to v1.14.0.",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Repeat an approved wrapping pattern in one more file, test, changelog.",
+  "est_requests": 8,
+  "est_out_tokens": 2997
+ },
+ {
+  "id": "q079",
+  "category": "explain_locate",
+  "position": "followup",
+  "session_summary": "User is looking at flaky webhook delivery and asked where retries happen.",
+  "skill": null,
+  "ctx_tokens": 140000,
+  "prompt": "Where's the actual retry/backoff logic for the payment webhook sender implemented?",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Locate retry logic.",
+  "est_requests": 8,
+  "est_out_tokens": 1014
+ },
+ {
+  "id": "q080",
+  "category": "trivial_edit",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 12000,
+  "prompt": "Small one for you. We renamed the product internally from 'Credits' to 'Wallet Balance' and the design team is tired of seeing the old word in the UI. In `src/components/BalanceCard.tsx` there's a const `CREDITS_LABEL` set to 'Credits' \u2014 change that string to 'Wallet Balance' and update the one test that asserts on it in `BalanceCard.test.tsx`. Don't rename the variable itself, we have a ticket for the full rename later and I don't want to churn the diff.",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Label string and one test.",
+  "est_requests": 3,
+  "est_out_tokens": 2370
+ },
+ {
+  "id": "q081",
+  "category": "multifile_refactor",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 15000,
+  "prompt": "Traceback (most recent call last):\n  File \"/app/orders/serializers.py\", line 88, in validate_customer\n    cust = customer_service.fetch(payload[\"customer_id\"])\n  File \"/app/orders/services/customer_service.py\", line 41, in fetch\n    return client.get_customer(cid)\n  File \"/app/lib/api_client.py\", line 17, in get_customer\n    return self._session.get(f\"/customers/{cid}\").json()\nAttributeError: 'CustomerClient' object has no attribute '_session'\n\nWe're partway through migrating from raw requests to httpx across like 7 files and I think some of the old attribute names are still lying around. Can you finish the migration?",
+  "target": "kimi",
+  "acceptable": [
+   "kimi",
+   "muse"
+  ],
+  "borderline": true,
+  "sensitive": false,
+  "rationale": "Finish a 7-file http client migration.",
+  "est_requests": 43,
+  "est_out_tokens": 13163
+ },
+ {
+  "id": "q082",
+  "category": "simple_test",
+  "position": "followup",
+  "session_summary": "We finished wiring up the invoice totals endpoint and now the user wants coverage for the money rounding helper.",
+  "skill": null,
+  "ctx_tokens": 20000,
+  "prompt": "the rounding helper in the billing utils needs a test, it keeps doing weird stuff on .5 values i think",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Test for a rounding helper.",
+  "est_requests": 9,
+  "est_out_tokens": 2130
+ },
+ {
+  "id": "q083",
+  "category": "mech_followup",
+  "position": "followup",
+  "session_summary": "Fixed the empty-cart checkout bug in services/checkout.py and added a regression test; tests passed once already.",
+  "skill": null,
+  "ctx_tokens": 180000,
+  "prompt": "ok run `pytest tests/test_checkout.py -x` again and if it passes, commit everything in the checkout/ dir with a message like 'fix: handle empty cart on checkout'",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Run a test file and commit.",
+  "est_requests": 9,
+  "est_out_tokens": 2114
+ },
+ {
+  "id": "q084",
+  "category": "bulk_mechanical",
+  "position": "followup",
+  "session_summary": "User confirmed the shared money formatter and asked for a repo-wide codemod sweep.",
+  "skill": null,
+  "ctx_tokens": 20000,
+  "prompt": "The l10n team flagged that we're hardcoding 'USD' in a bunch of places and it breaks for our EU tenants. Context: the finance squad owns currency formatting and we've agreed the formatter lives in `lib/money/format.ts`, so every call site should go through it instead of `new Intl.NumberFormat(..., { currency: 'USD' })` sprinkled inline.\n\nPlease do a sweep \u2014 I counted roughly 40 occurrences across maybe 25 files in `app/` and `components/`. Replace them all with the shared `formatMoney(amount, tenant.currency)` helper, add the import where needed, and leave a short list of files you touched at the end so I can sanity-check before review.",
+  "target": "deepseek",
+  "acceptable": [
+   "deepseek",
+   "kimi",
+   "muse"
+  ],
+  "borderline": true,
+  "sensitive": false,
+  "rationale": "~40 occurrences over ~25 files, mechanical replace.",
+  "est_requests": 43,
+  "est_out_tokens": 23778
+ },
+ {
+  "id": "q085",
+  "category": "skill_routine",
+  "position": "first",
+  "session_summary": null,
+  "skill": "tdd",
+  "ctx_tokens": 20000,
+  "prompt": "jira FIN-2231 - add a test for the retry policy on failed payouts before i touch the impl",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Tests for a retry policy.",
+  "est_requests": 9,
+  "est_out_tokens": 754
+ },
+ {
+  "id": "q086",
+  "category": "run_command",
+  "position": "followup",
+  "session_summary": "We refactored src/handlers/refund.ts earlier and now the build is failing.",
+  "skill": null,
+  "ctx_tokens": 100000,
+  "prompt": "> api@1.3.0 build\n> tsc -p tsconfig.build.json\n\nsrc/handlers/refund.ts:42:19 - error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.\n  Type 'undefined' is not assignable to type 'string'.\n\nsrc/handlers/refund.ts:57:7 - error TS2304: Cannot find name 'logger'.\n\nFound 2 errors.\n\ncan u fix these so the build passes",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Two TS compile errors in one file.",
+  "est_requests": 6,
+  "est_out_tokens": 775
+ },
+ {
+  "id": "q087",
+  "category": "vague_simple",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 3000,
+  "prompt": "Hey, I'm trying to run the inventory service locally and it keeps blowing up on startup. I copied the .env.example over to .env and started postgres with docker compose, so I think the infra side is fine. Here's what it prints:\n\nError: connect ECONNREFUSED 127.0.0.1:5433\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1595:16)\n\nWould you take a look and tell me what I've got wrong? My guess is it's something dumb on my end.",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Local postgres port mismatch.",
+  "est_requests": 6,
+  "est_out_tokens": 2304
+ },
+ {
+  "id": "q088",
+  "category": "nonlocal_debug",
+  "position": "first",
+  "session_summary": null,
+  "skill": "diagnosing-bugs",
+  "ctx_tokens": 15000,
+  "prompt": "this test fails but the assertion it points at is fine, the real problem is upstream somewhere - can you dig in?",
+  "target": "kimi",
+  "acceptable": [
+   "kimi",
+   "muse"
+  ],
+  "borderline": true,
+  "sensitive": false,
+  "rationale": "Vague: failing test, cause upstream; needs investigation.",
+  "est_requests": 20,
+  "est_out_tokens": 5801
+ },
+ {
+  "id": "q089",
+  "category": "run_command",
+  "position": "followup",
+  "session_summary": "We fixed the percentage vs fixed discount logic in pricing.py; one rounding assertion still off.",
+  "skill": null,
+  "ctx_tokens": 40000,
+  "prompt": "FAILED tests/test_orders.py::test_apply_discount - AssertionError: Decimal('9.99') != Decimal('10.00')\nassert Decimal('9.99') == Decimal('10.00')\n +  where Decimal('9.99') = apply_discount(Decimal('10.00'), 'TENOFF')\n\n1 failed, 47 passed in 2.31s\n\nrun the whole suite again after you look at this, i want to make sure nothing else broke",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "One failing rounding assertion, then run suite.",
+  "est_requests": 8,
+  "est_out_tokens": 2960
+ },
+ {
+  "id": "q090",
+  "category": "nonlocal_debug",
+  "position": "followup",
+  "session_summary": "Tax total mismatch in checkout; user suspects currency conversion ordering rather than the tax service.",
+  "skill": null,
+  "ctx_tokens": 70000,
+  "prompt": "The checkout flow test is failing on the total, and the team that owns the tax calc swears their service is returning the right numbers. I pulled the trace and the error surfaces in our serializer but I'm not convinced it's us. My suspicion is the currency conversion happens at the wrong step \u2014 we convert before applying the promo, and the tax service returns everything in cents but assumes amounts are already in the display currency. Could you follow the flow from `checkout/views.py` through `pricing/convert.py` and confirm where it actually goes wrong? I'd rather fix the real cause than patch the assertion.",
+  "target": "kimi",
+  "acceptable": [
+   "kimi",
+   "muse"
+  ],
+  "borderline": true,
+  "sensitive": false,
+  "rationale": "Follow a hypothesis across checkout/views and pricing/convert; cause not in the failing file.",
+  "est_requests": 16,
+  "est_out_tokens": 5677
+ },
+ {
+  "id": "q091",
+  "category": "small_fix",
+  "position": "followup",
+  "session_summary": "We've been looking at the profile settings upload flow and the user hit the size limit.",
+  "skill": null,
+  "ctx_tokens": 40000,
+  "prompt": "the avatar upload rejects pngs over 2mb, limit const is in config/upload.go, bump it to 5mb pls",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Bump a constant.",
+  "est_requests": 3,
+  "est_out_tokens": 2821
+ },
+ {
+  "id": "q092",
+  "category": "small_fix",
+  "position": "followup",
+  "session_summary": "Investigating the avatar upload rejection; traced it to config/upload.go max size constant.",
+  "skill": null,
+  "ctx_tokens": 70000,
+  "prompt": "We got a support ticket: users in the EU can't save their profile photo, it errors with 'file too large' even for a 1.8MB jpeg. Turns out the limit in `config/upload.go` is 2MB and marketing's new camera dumps are bigger than that. The mobile team also mentioned their client compresses to 4MB max, so bumping our server limit to 5MB lines up with them. Please change the constant, and while you're in there make the error message say the actual limit instead of a hardcoded '2MB' string so we stop drifting.",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Change constant and message.",
+  "est_requests": 5,
+  "est_out_tokens": 2697
+ },
+ {
+  "id": "q093",
+  "category": "config_ci",
+  "position": "followup",
+  "session_summary": "We finished the dependency upgrade to Node 20 and just need the CI image updated.",
+  "skill": null,
+  "ctx_tokens": 180000,
+  "prompt": "the CI workflow still installs node 18, we're on 20 everywhere now, can you bump .github/workflows/ci.yml",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "CI node version.",
+  "est_requests": 4,
+  "est_out_tokens": 1989
+ },
+ {
+  "id": "q094",
+  "category": "synthesis_followup",
+  "position": "followup",
+  "session_summary": "Traced 503s from inventory-svc through the warehouse client to a stale circuit breaker config.",
+  "skill": null,
+  "ctx_tokens": 150000,
+  "prompt": "Relevant trace:\n\n2024-06-11T09:14:22.881Z ERROR [inventory-svc] request failed status=503\n    at /app/src/clients/warehouse.ts:88:13\n    at processTicksAndRejections (node:internal/process/task_queues:95:5)\n  context: { sku: 'TS-4410', attempt: 3, target: 'warehouse-api' }\n2024-06-11T09:14:22.882Z WARN  [inventory-svc] circuit breaker OPEN for warehouse-api\n\nGiven everything we've dug through across the inventory service and the warehouse client today, write me up how a stock check request actually flows end to end \u2014 which services it touches, where the breaker sits, and where the 503 originates. I need it for the design doc before Thursday.",
+  "target": "kimi",
+  "acceptable": [
+   "kimi",
+   "muse"
+  ],
+  "borderline": true,
+  "sensitive": false,
+  "rationale": "End-to-end write-up synthesizing 150k of exploration.",
+  "est_requests": 34,
+  "est_out_tokens": 4417
+ },
+ {
+  "id": "q095",
+  "category": "small_fix",
+  "position": "first",
+  "session_summary": null,
+  "skill": "diagnosing-bugs",
+  "ctx_tokens": 30000,
+  "prompt": "profile avatar still shows old pic after upload, guess its a cache thing in user_controller.rs",
+  "target": "muse",
+  "acceptable": [
+   "kimi",
+   "muse"
+  ],
+  "borderline": true,
+  "sensitive": false,
+  "rationale": "Cache suspicion in one named file.",
+  "est_requests": 4,
+  "est_out_tokens": 1351
+ },
+ {
+  "id": "q096",
+  "category": "planning_noskill",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 6000,
+  "prompt": "thinking abt splitting the monolith's notifications into its own service - email, sms, push all tangled up in the same module rn. pros/cons vs just extracting a worker?",
+  "target": "kimi",
+  "acceptable": [
+   "kimi",
+   "muse"
+  ],
+  "borderline": true,
+  "sensitive": false,
+  "rationale": "Architecture pros/cons: service vs worker.",
+  "est_requests": 34,
+  "est_out_tokens": 10164
+ },
+ {
+  "id": "q097",
+  "category": "synthesis_followup",
+  "position": "followup",
+  "session_summary": "Explored notification delivery paths across email, SMS and push; compared extracting a service vs a worker.",
+  "skill": null,
+  "ctx_tokens": 150000,
+  "prompt": "So given all that, what's your recommendation \u2014 keep it in-process behind the queue or extract it?",
+  "target": "kimi",
+  "acceptable": [
+   "kimi",
+   "muse"
+  ],
+  "borderline": true,
+  "sensitive": false,
+  "rationale": "Recommendation based on a long exploration.",
+  "est_requests": 19,
+  "est_out_tokens": 8132
+ },
+ {
+  "id": "q098",
+  "category": "simple_test",
+  "position": "followup",
+  "session_summary": "We fixed the slug collision bug in the blog post publishing flow; user wants coverage on slugify.",
+  "skill": null,
+  "ctx_tokens": 140000,
+  "prompt": "add a test for the `slugify` fn in the blog utils, cover the unicode case we hit",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "One unit test.",
+  "est_requests": 8,
+  "est_out_tokens": 2966
+ },
+ {
+  "id": "q099",
+  "category": "mech_followup",
+  "position": "followup",
+  "session_summary": "Renamed the dashboard preferences components to settings; user wants the same on the settings page.",
+  "skill": null,
+  "ctx_tokens": 20000,
+  "prompt": "k do the same rename for the settings page pls, then commit the lot w/ msg 'refactor: rename preferences -> settings'",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "sensitive": false,
+  "rationale": "Repeat rename on one page and commit.",
+  "est_requests": 8,
+  "est_out_tokens": 2442
+ },
+ {
+  "id": "q100",
+  "category": "small_fix",
+  "position": "followup",
+  "session_summary": "We fixed the auth middleware token refresh earlier; now investigating the CSV export pagination bug.",
+  "skill": null,
+  "ctx_tokens": 100000,
+  "prompt": "Thanks for the earlier help with the auth middleware. Now I'm looking at the export button on the reports page \u2014 it downloads an empty CSV for reports with more than one page of rows, though the first page exports fine. The bug seems to live in `reports/csv_export.py` around the pagination handling. Would you take a look and fix it? Please add a small test with a two-page report so it doesn't regress.",
+  "target": "muse",
+  "acceptable": [
+   "kimi",
+   "muse"
+  ],
+  "borderline": true,
+  "sensitive": false,
+  "rationale": "Pagination bug in one named file plus a test.",
+  "est_requests": 4,
+  "est_out_tokens": 972
+ }
+]

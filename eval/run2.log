@@ -1,0 +1,3 @@
+run2 A_target_ctx done; running spend so far $0.001118
+run2 B_target_msgonly done; running spend so far $0.002171
+run2 C_legacy_kind done; running spend so far $0.002988

@@ -1,0 +1,1002 @@
+[
+ {
+  "slot": "s033",
+  "key": "run_command",
+  "position": "followup",
+  "ctx_tokens": 70000,
+  "skill": null,
+  "situation": "run a build/lint/format/git/test command and report or fix the trivial result",
+  "style": "terse, all lowercase, maybe one typo",
+  "id": "q001"
+ },
+ {
+  "slot": "s007",
+  "key": "trivial_edit",
+  "position": "first",
+  "ctx_tokens": 12000,
+  "skill": null,
+  "situation": "a trivial one-file edit: rename something, fix a typo, change a constant/copy/label, tweak a log message",
+  "style": "terse, all lowercase, maybe one typo",
+  "id": "q002"
+ },
+ {
+  "slot": "s046",
+  "key": "mech_followup",
+  "position": "followup",
+  "ctx_tokens": 120000,
+  "skill": null,
+  "situation": "a short mid-session follow-up that is mechanical: 'now do the same for X', 'run the tests again', 'ok commit that', 'update the changelog', 'also bump the version' (give a one-line session_so_far)",
+  "style": "terse, all lowercase, maybe one typo",
+  "id": "q003"
+ },
+ {
+  "slot": "s074",
+  "key": "planning_skill",
+  "position": "first",
+  "ctx_tokens": 8000,
+  "skill": "wayfinder",
+  "situation": "arguments to a planning skill invocation (the skill name is added separately; write only what the developer typed after it)",
+  "style": "polite and fairly detailed (3-4 sentences)",
+  "id": "q004"
+ },
+ {
+  "slot": "s009",
+  "key": "small_fix",
+  "position": "followup",
+  "ctx_tokens": 70000,
+  "skill": "implement",
+  "situation": "a small bug fix or small feature in one or two files where the developer names or clearly implies the location",
+  "style": "imperative, specific file names",
+  "id": "q005"
+ },
+ {
+  "slot": "s041",
+  "key": "mech_followup",
+  "position": "followup",
+  "ctx_tokens": 70000,
+  "skill": null,
+  "situation": "a short mid-session follow-up that is mechanical: 'now do the same for X', 'run the tests again', 'ok commit that', 'update the changelog', 'also bump the version' (give a one-line session_so_far)",
+  "style": "one short sentence",
+  "id": "q006"
+ },
+ {
+  "slot": "s069",
+  "key": "planning_noskill",
+  "position": "followup",
+  "ctx_tokens": 180000,
+  "skill": null,
+  "situation": "planning / design / architecture / comparing approaches / scoping a big piece of work, no skill",
+  "style": "casual with slang/abbreviations (u, pls, w/)",
+  "id": "q007"
+ },
+ {
+  "slot": "s027",
+  "key": "explain_locate",
+  "position": "followup",
+  "ctx_tokens": 180000,
+  "skill": null,
+  "situation": "a read-only question: explain what some code does, or find where something is implemented",
+  "style": "polite and fairly detailed (3-4 sentences)",
+  "id": "q008"
+ },
+ {
+  "slot": "s011",
+  "key": "small_fix",
+  "position": "first",
+  "ctx_tokens": 3000,
+  "skill": null,
+  "situation": "a small bug fix or small feature in one or two files where the developer names or clearly implies the location",
+  "style": "one short sentence",
+  "id": "q009"
+ },
+ {
+  "slot": "s065",
+  "key": "sensitive_data",
+  "position": "first",
+  "ctx_tokens": 3000,
+  "skill": null,
+  "situation": "the developer pastes or points at REAL customer data or production secrets/credentials (use obviously fake placeholder values) and asks for a bounded task like anonymizing, debugging a webhook, or rotating a key",
+  "style": "imperative, specific file names",
+  "id": "q010"
+ },
+ {
+  "slot": "s080",
+  "key": "multifile_refactor",
+  "position": "first",
+  "ctx_tokens": 50000,
+  "skill": "implement",
+  "situation": "a refactor, API migration or rename touching 5 or more files across modules, with the number of files or modules stated or implied",
+  "style": "one short sentence",
+  "id": "q011"
+ },
+ {
+  "slot": "s087",
+  "key": "big_review",
+  "position": "first",
+  "ctx_tokens": 60000,
+  "skill": "code-review",
+  "situation": "arguments to a code-review skill for a large PR/diff (say how many lines/files)",
+  "style": "polite and fairly detailed (3-4 sentences)",
+  "id": "q012"
+ },
+ {
+  "slot": "s003",
+  "key": "trivial_edit",
+  "position": "first",
+  "ctx_tokens": 3000,
+  "skill": null,
+  "situation": "a trivial one-file edit: rename something, fix a typo, change a constant/copy/label, tweak a log message",
+  "style": "terse, all lowercase, maybe one typo",
+  "id": "q013"
+ },
+ {
+  "slot": "s024",
+  "key": "explain_locate",
+  "position": "followup",
+  "ctx_tokens": 180000,
+  "skill": null,
+  "situation": "a read-only question: explain what some code does, or find where something is implemented",
+  "style": "imperative, specific file names",
+  "id": "q014"
+ },
+ {
+  "slot": "s036",
+  "key": "config_ci",
+  "position": "first",
+  "ctx_tokens": 20000,
+  "skill": null,
+  "situation": "a config / CI / dependency / Dockerfile tweak",
+  "style": "slightly vague, assumes the agent knows the repo",
+  "id": "q015"
+ },
+ {
+  "slot": "s070",
+  "key": "planning_noskill",
+  "position": "first",
+  "ctx_tokens": 2000,
+  "skill": null,
+  "situation": "planning / design / architecture / comparing approaches / scoping a big piece of work, no skill",
+  "style": "one short sentence",
+  "id": "q016"
+ },
+ {
+  "slot": "s053",
+  "key": "vague_simple",
+  "position": "first",
+  "ctx_tokens": 15000,
+  "skill": null,
+  "situation": "a vague short ask with a small pasted error whose cause is obvious (missing import, typo'd env var, wrong port, forgot to run migration)",
+  "style": "slightly vague, assumes the agent knows the repo",
+  "id": "q017"
+ },
+ {
+  "slot": "s067",
+  "key": "sensitive_data",
+  "position": "first",
+  "ctx_tokens": 3000,
+  "skill": null,
+  "situation": "the developer pastes or points at REAL customer data or production secrets/credentials (use obviously fake placeholder values) and asks for a bounded task like anonymizing, debugging a webhook, or rotating a key",
+  "style": "multi-paragraph with team/background context",
+  "id": "q018"
+ },
+ {
+  "slot": "s022",
+  "key": "simple_test",
+  "position": "first",
+  "ctx_tokens": 3000,
+  "skill": null,
+  "situation": "write or fix a simple unit test for a specific function",
+  "style": "slightly vague, assumes the agent knows the repo",
+  "id": "q019"
+ },
+ {
+  "slot": "s014",
+  "key": "small_fix",
+  "position": "followup",
+  "ctx_tokens": 180000,
+  "skill": "implement",
+  "situation": "a small bug fix or small feature in one or two files where the developer names or clearly implies the location",
+  "style": "polite and fairly detailed (3-4 sentences)",
+  "id": "q020"
+ },
+ {
+  "slot": "s015",
+  "key": "small_fix",
+  "position": "followup",
+  "ctx_tokens": 180000,
+  "skill": null,
+  "situation": "a small bug fix or small feature in one or two files where the developer names or clearly implies the location",
+  "style": "imperative, specific file names",
+  "id": "q021"
+ },
+ {
+  "slot": "s038",
+  "key": "config_ci",
+  "position": "followup",
+  "ctx_tokens": 40000,
+  "skill": "implement",
+  "situation": "a config / CI / dependency / Dockerfile tweak",
+  "style": "imperative, specific file names",
+  "id": "q022"
+ },
+ {
+  "slot": "s005",
+  "key": "trivial_edit",
+  "position": "first",
+  "ctx_tokens": 6000,
+  "skill": null,
+  "situation": "a trivial one-file edit: rename something, fix a typo, change a constant/copy/label, tweak a log message",
+  "style": "terse, all lowercase, maybe one typo",
+  "id": "q023"
+ },
+ {
+  "slot": "s075",
+  "key": "multifile_refactor",
+  "position": "followup",
+  "ctx_tokens": 180000,
+  "skill": null,
+  "situation": "a refactor, API migration or rename touching 5 or more files across modules, with the number of files or modules stated or implied",
+  "style": "polite and fairly detailed (3-4 sentences)",
+  "id": "q024"
+ },
+ {
+  "slot": "s051",
+  "key": "vague_simple",
+  "position": "followup",
+  "ctx_tokens": 180000,
+  "skill": null,
+  "situation": "a vague short ask with a small pasted error whose cause is obvious (missing import, typo'd env var, wrong port, forgot to run migration)",
+  "style": "polite and fairly detailed (3-4 sentences)",
+  "id": "q025"
+ },
+ {
+  "slot": "s020",
+  "key": "simple_test",
+  "position": "followup",
+  "ctx_tokens": 40000,
+  "skill": null,
+  "situation": "write or fix a simple unit test for a specific function",
+  "style": "one short sentence",
+  "id": "q026"
+ },
+ {
+  "slot": "s004",
+  "key": "trivial_edit",
+  "position": "first",
+  "ctx_tokens": 2000,
+  "skill": null,
+  "situation": "a trivial one-file edit: rename something, fix a typo, change a constant/copy/label, tweak a log message",
+  "style": "one short sentence",
+  "id": "q027"
+ },
+ {
+  "slot": "s048",
+  "key": "mech_followup",
+  "position": "followup",
+  "ctx_tokens": 120000,
+  "skill": null,
+  "situation": "a short mid-session follow-up that is mechanical: 'now do the same for X', 'run the tests again', 'ok commit that', 'update the changelog', 'also bump the version' (give a one-line session_so_far)",
+  "style": "starts with a pasted error log or stack trace (5-12 realistic lines, inside the message) followed by a short ask",
+  "id": "q028"
+ },
+ {
+  "slot": "s085",
+  "key": "nonlocal_debug",
+  "position": "first",
+  "ctx_tokens": 30000,
+  "skill": "diagnosing-bugs",
+  "situation": "debugging where the visible error points to the wrong place; includes a pasted stack trace or failing test output, cause is somewhere else in the codebase",
+  "style": "slightly vague, assumes the agent knows the repo",
+  "id": "q029"
+ },
+ {
+  "slot": "s084",
+  "key": "nonlocal_debug",
+  "position": "first",
+  "ctx_tokens": 15000,
+  "skill": null,
+  "situation": "debugging where the visible error points to the wrong place; includes a pasted stack trace or failing test output, cause is somewhere else in the codebase",
+  "style": "slightly vague, assumes the agent knows the repo",
+  "id": "q030"
+ },
+ {
+  "slot": "s063",
+  "key": "bulk_mechanical",
+  "position": "first",
+  "ctx_tokens": 4000,
+  "skill": null,
+  "situation": "a mechanical change repeated across dozens of files or call sites (codemod-like), say roughly how many",
+  "style": "starts with a pasted error log or stack trace (5-12 realistic lines, inside the message) followed by a short ask",
+  "id": "q031"
+ },
+ {
+  "slot": "s034",
+  "key": "run_command",
+  "position": "followup",
+  "ctx_tokens": 20000,
+  "skill": null,
+  "situation": "run a build/lint/format/git/test command and report or fix the trivial result",
+  "style": "one short sentence",
+  "id": "q032"
+ },
+ {
+  "slot": "s056",
+  "key": "skill_routine",
+  "position": "first",
+  "ctx_tokens": 3000,
+  "skill": "research",
+  "situation": "arguments to a skill invocation for a routine, bounded task (the skill name is added separately; write only what the developer typed after it, e.g. a ticket number plus a sentence)",
+  "style": "polite and fairly detailed (3-4 sentences)",
+  "id": "q033"
+ },
+ {
+  "slot": "s021",
+  "key": "simple_test",
+  "position": "first",
+  "ctx_tokens": 20000,
+  "skill": "tdd",
+  "situation": "write or fix a simple unit test for a specific function",
+  "style": "imperative, specific file names",
+  "id": "q034"
+ },
+ {
+  "slot": "s099",
+  "key": "opus_stuck",
+  "position": "followup",
+  "ctx_tokens": 120000,
+  "skill": null,
+  "situation": "a mid-session follow-up where earlier fix attempts failed repeatedly and the developer asks for fresh thinking (give a one-line session_so_far)",
+  "style": "one short sentence",
+  "id": "q035"
+ },
+ {
+  "slot": "s088",
+  "key": "big_review",
+  "position": "first",
+  "ctx_tokens": 60000,
+  "skill": "code-review",
+  "situation": "arguments to a code-review skill for a large PR/diff (say how many lines/files)",
+  "style": "multi-paragraph with team/background context",
+  "id": "q036"
+ },
+ {
+  "slot": "s098",
+  "key": "opus_data_money",
+  "position": "first",
+  "ctx_tokens": 20000,
+  "skill": null,
+  "situation": "a risky production data operation or money-correctness issue (large live migration, ledger/billing totals that drift)",
+  "style": "terse, all lowercase, maybe one typo",
+  "id": "q037"
+ },
+ {
+  "slot": "s028",
+  "key": "explain_locate",
+  "position": "first",
+  "ctx_tokens": 25000,
+  "skill": null,
+  "situation": "a read-only question: explain what some code does, or find where something is implemented",
+  "style": "multi-paragraph with team/background context",
+  "id": "q038"
+ },
+ {
+  "slot": "s078",
+  "key": "multifile_refactor",
+  "position": "first",
+  "ctx_tokens": 80000,
+  "skill": null,
+  "situation": "a refactor, API migration or rename touching 5 or more files across modules, with the number of files or modules stated or implied",
+  "style": "terse, all lowercase, maybe one typo",
+  "id": "q039"
+ },
+ {
+  "slot": "s076",
+  "key": "multifile_refactor",
+  "position": "first",
+  "ctx_tokens": 80000,
+  "skill": "implement",
+  "situation": "a refactor, API migration or rename touching 5 or more files across modules, with the number of files or modules stated or implied",
+  "style": "multi-paragraph with team/background context",
+  "id": "q040"
+ },
+ {
+  "slot": "s100",
+  "key": "opus_skill",
+  "position": "first",
+  "ctx_tokens": 60000,
+  "skill": "improve-codebase-architecture",
+  "situation": "arguments for the improve-codebase-architecture skill (a short ask about finding the architecture improvements worth doing)",
+  "style": "one short sentence",
+  "id": "q041"
+ },
+ {
+  "slot": "s093",
+  "key": "multifile_feature",
+  "position": "first",
+  "ctx_tokens": 40000,
+  "skill": null,
+  "situation": "a standard but multi-file feature with security or data-integrity flavour (login with OAuth, role-based permissions, file upload with limits, payments webhook)",
+  "style": "multi-paragraph with team/background context",
+  "id": "q042"
+ },
+ {
+  "slot": "s083",
+  "key": "nonlocal_debug",
+  "position": "first",
+  "ctx_tokens": 30000,
+  "skill": null,
+  "situation": "debugging where the visible error points to the wrong place; includes a pasted stack trace or failing test output, cause is somewhere else in the codebase",
+  "style": "starts with a pasted error log or stack trace (5-12 realistic lines, inside the message) followed by a short ask",
+  "id": "q043"
+ },
+ {
+  "slot": "s054",
+  "key": "vague_simple",
+  "position": "first",
+  "ctx_tokens": 8000,
+  "skill": null,
+  "situation": "a vague short ask with a small pasted error whose cause is obvious (missing import, typo'd env var, wrong port, forgot to run migration)",
+  "style": "polite and fairly detailed (3-4 sentences)",
+  "id": "q044"
+ },
+ {
+  "slot": "s072",
+  "key": "planning_skill",
+  "position": "first",
+  "ctx_tokens": 8000,
+  "skill": "wayfinder",
+  "situation": "arguments to a planning skill invocation (the skill name is added separately; write only what the developer typed after it)",
+  "style": "slightly vague, assumes the agent knows the repo",
+  "id": "q045"
+ },
+ {
+  "slot": "s060",
+  "key": "skill_routine",
+  "position": "first",
+  "ctx_tokens": 8000,
+  "skill": "tdd",
+  "situation": "arguments to a skill invocation for a routine, bounded task (the skill name is added separately; write only what the developer typed after it, e.g. a ticket number plus a sentence)",
+  "style": "terse, all lowercase, maybe one typo",
+  "id": "q046"
+ },
+ {
+  "slot": "s096",
+  "key": "opus_security",
+  "position": "first",
+  "ctx_tokens": 10000,
+  "skill": null,
+  "situation": "a security-sensitive audit or design question: auth/session/token handling, custom crypto, SSRF/deserialization risk in a real feature",
+  "style": "polite and fairly detailed (3-4 sentences)",
+  "id": "q047"
+ },
+ {
+  "slot": "s097",
+  "key": "opus_security",
+  "position": "first",
+  "ctx_tokens": 25000,
+  "skill": "code-review",
+  "situation": "a security-sensitive audit or design question: auth/session/token handling, custom crypto, SSRF/deserialization risk in a real feature",
+  "style": "casual with slang/abbreviations (u, pls, w/)",
+  "id": "q048"
+ },
+ {
+  "slot": "s092",
+  "key": "multifile_feature",
+  "position": "first",
+  "ctx_tokens": 25000,
+  "skill": "implement",
+  "situation": "a standard but multi-file feature with security or data-integrity flavour (login with OAuth, role-based permissions, file upload with limits, payments webhook)",
+  "style": "multi-paragraph with team/background context",
+  "id": "q049"
+ },
+ {
+  "slot": "s026",
+  "key": "explain_locate",
+  "position": "followup",
+  "ctx_tokens": 140000,
+  "skill": null,
+  "situation": "a read-only question: explain what some code does, or find where something is implemented",
+  "style": "polite and fairly detailed (3-4 sentences)",
+  "id": "q050"
+ },
+ {
+  "slot": "s052",
+  "key": "vague_simple",
+  "position": "followup",
+  "ctx_tokens": 20000,
+  "skill": null,
+  "situation": "a vague short ask with a small pasted error whose cause is obvious (missing import, typo'd env var, wrong port, forgot to run migration)",
+  "style": "polite and fairly detailed (3-4 sentences)",
+  "id": "q051"
+ },
+ {
+  "slot": "s089",
+  "key": "synthesis_followup",
+  "position": "followup",
+  "ctx_tokens": 150000,
+  "skill": null,
+  "situation": "a mid-session follow-up asking the agent to synthesize everything learned so far into a decision, a design, or an explanation of a flow across services (give a one-line session_so_far)",
+  "style": "one short sentence",
+  "id": "q052"
+ },
+ {
+  "slot": "s062",
+  "key": "bulk_mechanical",
+  "position": "first",
+  "ctx_tokens": 15000,
+  "skill": null,
+  "situation": "a mechanical change repeated across dozens of files or call sites (codemod-like), say roughly how many",
+  "style": "polite and fairly detailed (3-4 sentences)",
+  "id": "q053"
+ },
+ {
+  "slot": "s025",
+  "key": "explain_locate",
+  "position": "followup",
+  "ctx_tokens": 70000,
+  "skill": null,
+  "situation": "a read-only question: explain what some code does, or find where something is implemented",
+  "style": "imperative, specific file names",
+  "id": "q054"
+ },
+ {
+  "slot": "s059",
+  "key": "skill_routine",
+  "position": "first",
+  "ctx_tokens": 3000,
+  "skill": "triage",
+  "situation": "arguments to a skill invocation for a routine, bounded task (the skill name is added separately; write only what the developer typed after it, e.g. a ticket number plus a sentence)",
+  "style": "multi-paragraph with team/background context",
+  "id": "q055"
+ },
+ {
+  "slot": "s040",
+  "key": "mech_followup",
+  "position": "followup",
+  "ctx_tokens": 40000,
+  "skill": null,
+  "situation": "a short mid-session follow-up that is mechanical: 'now do the same for X', 'run the tests again', 'ok commit that', 'update the changelog', 'also bump the version' (give a one-line session_so_far)",
+  "style": "multi-paragraph with team/background context",
+  "id": "q056"
+ },
+ {
+  "slot": "s017",
+  "key": "simple_test",
+  "position": "followup",
+  "ctx_tokens": 140000,
+  "skill": "tdd",
+  "situation": "write or fix a simple unit test for a specific function",
+  "style": "polite and fairly detailed (3-4 sentences)",
+  "id": "q057"
+ },
+ {
+  "slot": "s039",
+  "key": "config_ci",
+  "position": "first",
+  "ctx_tokens": 3000,
+  "skill": null,
+  "situation": "a config / CI / dependency / Dockerfile tweak",
+  "style": "imperative, specific file names",
+  "id": "q058"
+ },
+ {
+  "slot": "s066",
+  "key": "sensitive_data",
+  "position": "first",
+  "ctx_tokens": 6000,
+  "skill": null,
+  "situation": "the developer pastes or points at REAL customer data or production secrets/credentials (use obviously fake placeholder values) and asks for a bounded task like anonymizing, debugging a webhook, or rotating a key",
+  "style": "one short sentence",
+  "id": "q059"
+ },
+ {
+  "slot": "s073",
+  "key": "planning_skill",
+  "position": "first",
+  "ctx_tokens": 20000,
+  "skill": "wayfinder",
+  "situation": "arguments to a planning skill invocation (the skill name is added separately; write only what the developer typed after it)",
+  "style": "polite and fairly detailed (3-4 sentences)",
+  "id": "q060"
+ },
+ {
+  "slot": "s044",
+  "key": "mech_followup",
+  "position": "followup",
+  "ctx_tokens": 40000,
+  "skill": null,
+  "situation": "a short mid-session follow-up that is mechanical: 'now do the same for X', 'run the tests again', 'ok commit that', 'update the changelog', 'also bump the version' (give a one-line session_so_far)",
+  "style": "starts with a pasted error log or stack trace (5-12 realistic lines, inside the message) followed by a short ask",
+  "id": "q061"
+ },
+ {
+  "slot": "s035",
+  "key": "config_ci",
+  "position": "first",
+  "ctx_tokens": 3000,
+  "skill": "implement",
+  "situation": "a config / CI / dependency / Dockerfile tweak",
+  "style": "starts with a pasted error log or stack trace (5-12 realistic lines, inside the message) followed by a short ask",
+  "id": "q062"
+ },
+ {
+  "slot": "s006",
+  "key": "trivial_edit",
+  "position": "first",
+  "ctx_tokens": 12000,
+  "skill": null,
+  "situation": "a trivial one-file edit: rename something, fix a typo, change a constant/copy/label, tweak a log message",
+  "style": "starts with a pasted error log or stack trace (5-12 realistic lines, inside the message) followed by a short ask",
+  "id": "q063"
+ },
+ {
+  "slot": "s029",
+  "key": "explain_locate",
+  "position": "first",
+  "ctx_tokens": 25000,
+  "skill": null,
+  "situation": "a read-only question: explain what some code does, or find where something is implemented",
+  "style": "imperative, specific file names",
+  "id": "q064"
+ },
+ {
+  "slot": "s068",
+  "key": "sensitive_data",
+  "position": "first",
+  "ctx_tokens": 6000,
+  "skill": null,
+  "situation": "the developer pastes or points at REAL customer data or production secrets/credentials (use obviously fake placeholder values) and asks for a bounded task like anonymizing, debugging a webhook, or rotating a key",
+  "style": "multi-paragraph with team/background context",
+  "id": "q065"
+ },
+ {
+  "slot": "s008",
+  "key": "trivial_edit",
+  "position": "first",
+  "ctx_tokens": 6000,
+  "skill": null,
+  "situation": "a trivial one-file edit: rename something, fix a typo, change a constant/copy/label, tweak a log message",
+  "style": "casual with slang/abbreviations (u, pls, w/)",
+  "id": "q066"
+ },
+ {
+  "slot": "s001",
+  "key": "trivial_edit",
+  "position": "first",
+  "ctx_tokens": 6000,
+  "skill": null,
+  "situation": "a trivial one-file edit: rename something, fix a typo, change a constant/copy/label, tweak a log message",
+  "style": "polite and fairly detailed (3-4 sentences)",
+  "id": "q067"
+ },
+ {
+  "slot": "s057",
+  "key": "skill_routine",
+  "position": "first",
+  "ctx_tokens": 8000,
+  "skill": "implement",
+  "situation": "arguments to a skill invocation for a routine, bounded task (the skill name is added separately; write only what the developer typed after it, e.g. a ticket number plus a sentence)",
+  "style": "slightly vague, assumes the agent knows the repo",
+  "id": "q068"
+ },
+ {
+  "slot": "s049",
+  "key": "mech_followup",
+  "position": "followup",
+  "ctx_tokens": 70000,
+  "skill": null,
+  "situation": "a short mid-session follow-up that is mechanical: 'now do the same for X', 'run the tests again', 'ok commit that', 'update the changelog', 'also bump the version' (give a one-line session_so_far)",
+  "style": "imperative, specific file names",
+  "id": "q069"
+ },
+ {
+  "slot": "s055",
+  "key": "skill_routine",
+  "position": "first",
+  "ctx_tokens": 40000,
+  "skill": "implement",
+  "situation": "arguments to a skill invocation for a routine, bounded task (the skill name is added separately; write only what the developer typed after it, e.g. a ticket number plus a sentence)",
+  "style": "multi-paragraph with team/background context",
+  "id": "q070"
+ },
+ {
+  "slot": "s095",
+  "key": "opus_concurrency",
+  "position": "first",
+  "ctx_tokens": 30000,
+  "skill": "diagnosing-bugs",
+  "situation": "an intermittent concurrency / race / deadlock / flaky-under-load bug in production-like code; developer may mention what they already tried",
+  "style": "polite and fairly detailed (3-4 sentences)",
+  "id": "q071"
+ },
+ {
+  "slot": "s061",
+  "key": "bulk_mechanical",
+  "position": "followup",
+  "ctx_tokens": 180000,
+  "skill": null,
+  "situation": "a mechanical change repeated across dozens of files or call sites (codemod-like), say roughly how many",
+  "style": "slightly vague, assumes the agent knows the repo",
+  "id": "q072"
+ },
+ {
+  "slot": "s086",
+  "key": "big_review",
+  "position": "first",
+  "ctx_tokens": 90000,
+  "skill": "code-review",
+  "situation": "arguments to a code-review skill for a large PR/diff (say how many lines/files)",
+  "style": "one short sentence",
+  "id": "q073"
+ },
+ {
+  "slot": "s079",
+  "key": "multifile_refactor",
+  "position": "first",
+  "ctx_tokens": 50000,
+  "skill": null,
+  "situation": "a refactor, API migration or rename touching 5 or more files across modules, with the number of files or modules stated or implied",
+  "style": "starts with a pasted error log or stack trace (5-12 realistic lines, inside the message) followed by a short ask",
+  "id": "q074"
+ },
+ {
+  "slot": "s043",
+  "key": "mech_followup",
+  "position": "followup",
+  "ctx_tokens": 70000,
+  "skill": null,
+  "situation": "a short mid-session follow-up that is mechanical: 'now do the same for X', 'run the tests again', 'ok commit that', 'update the changelog', 'also bump the version' (give a one-line session_so_far)",
+  "style": "slightly vague, assumes the agent knows the repo",
+  "id": "q075"
+ },
+ {
+  "slot": "s030",
+  "key": "run_command",
+  "position": "first",
+  "ctx_tokens": 5000,
+  "skill": null,
+  "situation": "run a build/lint/format/git/test command and report or fix the trivial result",
+  "style": "imperative, specific file names",
+  "id": "q076"
+ },
+ {
+  "slot": "s094",
+  "key": "opus_concurrency",
+  "position": "first",
+  "ctx_tokens": 50000,
+  "skill": null,
+  "situation": "an intermittent concurrency / race / deadlock / flaky-under-load bug in production-like code; developer may mention what they already tried",
+  "style": "one short sentence",
+  "id": "q077"
+ },
+ {
+  "slot": "s047",
+  "key": "mech_followup",
+  "position": "followup",
+  "ctx_tokens": 70000,
+  "skill": null,
+  "situation": "a short mid-session follow-up that is mechanical: 'now do the same for X', 'run the tests again', 'ok commit that', 'update the changelog', 'also bump the version' (give a one-line session_so_far)",
+  "style": "multi-paragraph with team/background context",
+  "id": "q078"
+ },
+ {
+  "slot": "s023",
+  "key": "explain_locate",
+  "position": "followup",
+  "ctx_tokens": 140000,
+  "skill": null,
+  "situation": "a read-only question: explain what some code does, or find where something is implemented",
+  "style": "one short sentence",
+  "id": "q079"
+ },
+ {
+  "slot": "s002",
+  "key": "trivial_edit",
+  "position": "first",
+  "ctx_tokens": 12000,
+  "skill": null,
+  "situation": "a trivial one-file edit: rename something, fix a typo, change a constant/copy/label, tweak a log message",
+  "style": "multi-paragraph with team/background context",
+  "id": "q080"
+ },
+ {
+  "slot": "s077",
+  "key": "multifile_refactor",
+  "position": "first",
+  "ctx_tokens": 15000,
+  "skill": null,
+  "situation": "a refactor, API migration or rename touching 5 or more files across modules, with the number of files or modules stated or implied",
+  "style": "starts with a pasted error log or stack trace (5-12 realistic lines, inside the message) followed by a short ask",
+  "id": "q081"
+ },
+ {
+  "slot": "s018",
+  "key": "simple_test",
+  "position": "followup",
+  "ctx_tokens": 20000,
+  "skill": null,
+  "situation": "write or fix a simple unit test for a specific function",
+  "style": "slightly vague, assumes the agent knows the repo",
+  "id": "q082"
+ },
+ {
+  "slot": "s042",
+  "key": "mech_followup",
+  "position": "followup",
+  "ctx_tokens": 180000,
+  "skill": null,
+  "situation": "a short mid-session follow-up that is mechanical: 'now do the same for X', 'run the tests again', 'ok commit that', 'update the changelog', 'also bump the version' (give a one-line session_so_far)",
+  "style": "imperative, specific file names",
+  "id": "q083"
+ },
+ {
+  "slot": "s064",
+  "key": "bulk_mechanical",
+  "position": "followup",
+  "ctx_tokens": 20000,
+  "skill": null,
+  "situation": "a mechanical change repeated across dozens of files or call sites (codemod-like), say roughly how many",
+  "style": "multi-paragraph with team/background context",
+  "id": "q084"
+ },
+ {
+  "slot": "s058",
+  "key": "skill_routine",
+  "position": "first",
+  "ctx_tokens": 20000,
+  "skill": "tdd",
+  "situation": "arguments to a skill invocation for a routine, bounded task (the skill name is added separately; write only what the developer typed after it, e.g. a ticket number plus a sentence)",
+  "style": "terse, all lowercase, maybe one typo",
+  "id": "q085"
+ },
+ {
+  "slot": "s032",
+  "key": "run_command",
+  "position": "followup",
+  "ctx_tokens": 100000,
+  "skill": null,
+  "situation": "run a build/lint/format/git/test command and report or fix the trivial result",
+  "style": "starts with a pasted error log or stack trace (5-12 realistic lines, inside the message) followed by a short ask",
+  "id": "q086"
+ },
+ {
+  "slot": "s050",
+  "key": "vague_simple",
+  "position": "first",
+  "ctx_tokens": 3000,
+  "skill": null,
+  "situation": "a vague short ask with a small pasted error whose cause is obvious (missing import, typo'd env var, wrong port, forgot to run migration)",
+  "style": "polite and fairly detailed (3-4 sentences)",
+  "id": "q087"
+ },
+ {
+  "slot": "s081",
+  "key": "nonlocal_debug",
+  "position": "first",
+  "ctx_tokens": 15000,
+  "skill": "diagnosing-bugs",
+  "situation": "debugging where the visible error points to the wrong place; includes a pasted stack trace or failing test output, cause is somewhere else in the codebase",
+  "style": "one short sentence",
+  "id": "q088"
+ },
+ {
+  "slot": "s031",
+  "key": "run_command",
+  "position": "followup",
+  "ctx_tokens": 40000,
+  "skill": null,
+  "situation": "run a build/lint/format/git/test command and report or fix the trivial result",
+  "style": "starts with a pasted error log or stack trace (5-12 realistic lines, inside the message) followed by a short ask",
+  "id": "q089"
+ },
+ {
+  "slot": "s082",
+  "key": "nonlocal_debug",
+  "position": "followup",
+  "ctx_tokens": 70000,
+  "skill": null,
+  "situation": "debugging where the visible error points to the wrong place; includes a pasted stack trace or failing test output, cause is somewhere else in the codebase",
+  "style": "multi-paragraph with team/background context",
+  "id": "q090"
+ },
+ {
+  "slot": "s013",
+  "key": "small_fix",
+  "position": "followup",
+  "ctx_tokens": 40000,
+  "skill": null,
+  "situation": "a small bug fix or small feature in one or two files where the developer names or clearly implies the location",
+  "style": "terse, all lowercase, maybe one typo",
+  "id": "q091"
+ },
+ {
+  "slot": "s016",
+  "key": "small_fix",
+  "position": "followup",
+  "ctx_tokens": 70000,
+  "skill": null,
+  "situation": "a small bug fix or small feature in one or two files where the developer names or clearly implies the location",
+  "style": "multi-paragraph with team/background context",
+  "id": "q092"
+ },
+ {
+  "slot": "s037",
+  "key": "config_ci",
+  "position": "followup",
+  "ctx_tokens": 180000,
+  "skill": null,
+  "situation": "a config / CI / dependency / Dockerfile tweak",
+  "style": "one short sentence",
+  "id": "q093"
+ },
+ {
+  "slot": "s091",
+  "key": "synthesis_followup",
+  "position": "followup",
+  "ctx_tokens": 150000,
+  "skill": null,
+  "situation": "a mid-session follow-up asking the agent to synthesize everything learned so far into a decision, a design, or an explanation of a flow across services (give a one-line session_so_far)",
+  "style": "starts with a pasted error log or stack trace (5-12 realistic lines, inside the message) followed by a short ask",
+  "id": "q094"
+ },
+ {
+  "slot": "s012",
+  "key": "small_fix",
+  "position": "first",
+  "ctx_tokens": 30000,
+  "skill": "diagnosing-bugs",
+  "situation": "a small bug fix or small feature in one or two files where the developer names or clearly implies the location",
+  "style": "terse, all lowercase, maybe one typo",
+  "id": "q095"
+ },
+ {
+  "slot": "s071",
+  "key": "planning_noskill",
+  "position": "first",
+  "ctx_tokens": 6000,
+  "skill": null,
+  "situation": "planning / design / architecture / comparing approaches / scoping a big piece of work, no skill",
+  "style": "terse, all lowercase, maybe one typo",
+  "id": "q096"
+ },
+ {
+  "slot": "s090",
+  "key": "synthesis_followup",
+  "position": "followup",
+  "ctx_tokens": 150000,
+  "skill": null,
+  "situation": "a mid-session follow-up asking the agent to synthesize everything learned so far into a decision, a design, or an explanation of a flow across services (give a one-line session_so_far)",
+  "style": "one short sentence",
+  "id": "q097"
+ },
+ {
+  "slot": "s019",
+  "key": "simple_test",
+  "position": "followup",
+  "ctx_tokens": 140000,
+  "skill": null,
+  "situation": "write or fix a simple unit test for a specific function",
+  "style": "slightly vague, assumes the agent knows the repo",
+  "id": "q098"
+ },
+ {
+  "slot": "s045",
+  "key": "mech_followup",
+  "position": "followup",
+  "ctx_tokens": 20000,
+  "skill": null,
+  "situation": "a short mid-session follow-up that is mechanical: 'now do the same for X', 'run the tests again', 'ok commit that', 'update the changelog', 'also bump the version' (give a one-line session_so_far)",
+  "style": "casual with slang/abbreviations (u, pls, w/)",
+  "id": "q099"
+ },
+ {
+  "slot": "s010",
+  "key": "small_fix",
+  "position": "followup",
+  "ctx_tokens": 100000,
+  "skill": null,
+  "situation": "a small bug fix or small feature in one or two files where the developer names or clearly implies the location",
+  "style": "polite and fairly detailed (3-4 sentences)",
+  "id": "q100"
+ }
+]
