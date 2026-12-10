@@ -1,0 +1,45 @@
+{
+ "meta/muse-ember-1.1:free": {
+  "context_length": 1048576,
+  "pricing": {
+   "prompt": "0",
+   "completion": "0"
+  }
+ },
+ "moonshotai/kimi-k3.1-pro": {
+  "context_length": 1048576,
+  "pricing": {
+   "prompt": "0.000000253",
+   "completion": "0.0000081",
+   "input_cache_read": "0.00000018"
+  }
+ },
+ "deepseek/deepseek-v4.1-flash-1017": {
+  "context_length": 1048576,
+  "pricing": {
+   "prompt": "0.00000002",
+   "completion": "0.0000002",
+   "input_cache_read": "0.000000001"
+  }
+ },
+ "anthropic/claude-opus-5.5": {
+  "context_length": 1000000,
+  "pricing": {
+   "prompt": "0.000004",
+   "completion": "0.00002",
+   "web_search": "0.01",
+   "input_cache_read": "0.0000002",
+   "input_cache_write": "0.000005",
+   "input_cache_write_1h": "0.000008"
+  }
+ },
+ "typesafe/jev-1.14": {
+  "context_length": 262144,
+  "pricing": {
+   "prompt": "0.000000042",
+   "completion": "0"
+  },
+  "note": "only listed under /models?output_modalities=all"
+ },
+ "_snapshot": "OpenRouter GET /api/v1/models, 2026-12-10 16:35 America/Caracas"
+}

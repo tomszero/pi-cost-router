@@ -1,0 +1,4744 @@
+{
+ "run1": {
+  "A_target_ctx": {
+   "p01": {
+    "ok": true,
+    "ms": 164.78892699979042,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.5956e-05,
+    "in_tok": 618
+   },
+   "p02": {
+    "ok": true,
+    "ms": 158.87544099996376,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.541e-05,
+    "in_tok": 605
+   },
+   "p03": {
+    "ok": true,
+    "ms": 137.3151150000922,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.5284e-05,
+    "in_tok": 602
+   },
+   "p04": {
+    "ok": true,
+    "ms": 134.8816610002359,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.99,
+     "deepseek": 0,
+     "kimi": 0.01,
+     "opus": 0
+    },
+    "conf": 0.99,
+    "cost": 2.5452e-05,
+    "in_tok": 606
+   },
+   "p05": {
+    "ok": true,
+    "ms": 162.66945600000327,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.96,
+     "deepseek": 0.03,
+     "kimi": 0.01,
+     "opus": 0
+    },
+    "conf": 0.95,
+    "cost": 2.562e-05,
+    "in_tok": 610
+   },
+   "p06": {
+    "ok": true,
+    "ms": 232.7097010002035,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.583e-05,
+    "in_tok": 615
+   },
+   "p07": {
+    "ok": true,
+    "ms": 146.55292499992356,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.99,
+     "deepseek": 0,
+     "kimi": 0.01,
+     "opus": 0
+    },
+    "conf": 0.99,
+    "cost": 2.5788e-05,
+    "in_tok": 614
+   },
+   "p08": {
+    "ok": true,
+    "ms": 185.32974500021737,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.5956e-05,
+    "in_tok": 618
+   },
+   "p09": {
+    "ok": true,
+    "ms": 157.5181690000136,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.69,
+     "deepseek": 0.03,
+     "kimi": 0.28,
+     "opus": 0
+    },
+    "conf": 0.59,
+    "cost": 2.5578e-05,
+    "in_tok": 609
+   },
+   "p10": {
+    "ok": true,
+    "ms": 209.35050400021282,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.63,
+     "deepseek": 0.03,
+     "kimi": 0.31,
+     "opus": 0.03
+    },
+    "conf": 0.51,
+    "cost": 2.5242e-05,
+    "in_tok": 601
+   },
+   "p11": {
+    "ok": true,
+    "ms": 163.5279189999892,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.5452e-05,
+    "in_tok": 606
+   },
+   "p12": {
+    "ok": true,
+    "ms": 189.35447399962868,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.9,
+     "deepseek": 0.01,
+     "kimi": 0.09,
+     "opus": 0
+    },
+    "conf": 0.87,
+    "cost": 2.5074e-05,
+    "in_tok": 597
+   },
+   "p13": {
+    "ok": true,
+    "ms": 151.22462500039546,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.5242e-05,
+    "in_tok": 601
+   },
+   "p14": {
+    "ok": true,
+    "ms": 149.46490300008008,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.65,
+     "deepseek": 0.01,
+     "kimi": 0.33,
+     "opus": 0.01
+    },
+    "conf": 0.53,
+    "cost": 2.6544e-05,
+    "in_tok": 632
+   },
+   "p15": {
+    "ok": true,
+    "ms": 179.54985500000475,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.99,
+     "deepseek": 0.01,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 0.99,
+    "cost": 2.6082e-05,
+    "in_tok": 621
+   },
+   "p16": {
+    "ok": true,
+    "ms": 171.70148700006393,
+    "choice": "deepseek",
+    "probs": {
+     "muse": 0.05,
+     "deepseek": 0.52,
+     "kimi": 0.43,
+     "opus": 0
+    },
+    "conf": 0.36,
+    "cost": 2.5956e-05,
+    "in_tok": 618
+   },
+   "p17": {
+    "ok": true,
+    "ms": 166.5157900001759,
+    "choice": "deepseek",
+    "probs": {
+     "muse": 0.07,
+     "deepseek": 0.92,
+     "kimi": 0.01,
+     "opus": 0
+    },
+    "conf": 0.89,
+    "cost": 2.5746e-05,
+    "in_tok": 613
+   },
+   "p18": {
+    "ok": true,
+    "ms": 179.09041799975967,
+    "choice": "deepseek",
+    "probs": {
+     "muse": 0.07,
+     "deepseek": 0.74,
+     "kimi": 0.19,
+     "opus": 0
+    },
+    "conf": 0.65,
+    "cost": 2.7216e-05,
+    "in_tok": 648
+   },
+   "p19": {
+    "ok": true,
+    "ms": 130.8167140000478,
+    "choice": "deepseek",
+    "probs": {
+     "muse": 0.06,
+     "deepseek": 0.93,
+     "kimi": 0,
+     "opus": 0.01
+    },
+    "conf": 0.91,
+    "cost": 2.6628e-05,
+    "in_tok": 634
+   },
+   "p20": {
+    "ok": true,
+    "ms": 230.9503610003958,
+    "choice": "deepseek",
+    "probs": {
+     "muse": 0.16,
+     "deepseek": 0.37,
+     "kimi": 0.24,
+     "opus": 0.23
+    },
+    "conf": 0.16,
+    "cost": 2.7216e-05,
+    "in_tok": 648
+   },
+   "p21": {
+    "ok": true,
+    "ms": 170.62400499980868,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.01,
+     "deepseek": 0,
+     "kimi": 0.95,
+     "opus": 0.04
+    },
+    "conf": 0.93,
+    "cost": 2.5284e-05,
+    "in_tok": 602
+   },
+   "p22": {
+    "ok": true,
+    "ms": 151.9860419998622,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.01,
+     "deepseek": 0.01,
+     "kimi": 0.96,
+     "opus": 0.02
+    },
+    "conf": 0.95,
+    "cost": 2.5284e-05,
+    "in_tok": 602
+   },
+   "p23": {
+    "ok": true,
+    "ms": 175.77461700011554,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 1,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.6166e-05,
+    "in_tok": 623
+   },
+   "p24": {
+    "ok": true,
+    "ms": 149.6401809999952,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.01,
+     "deepseek": 0,
+     "kimi": 0.99,
+     "opus": 0
+    },
+    "conf": 0.99,
+    "cost": 2.562e-05,
+    "in_tok": 610
+   },
+   "p25": {
+    "ok": true,
+    "ms": 155.94677599983697,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 1,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.6922e-05,
+    "in_tok": 641
+   },
+   "p26": {
+    "ok": true,
+    "ms": 141.13184000007095,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0.02,
+     "kimi": 0.9,
+     "opus": 0.08
+    },
+    "conf": 0.87,
+    "cost": 2.6628e-05,
+    "in_tok": 634
+   },
+   "p27": {
+    "ok": true,
+    "ms": 205.45607899975948,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0.01,
+     "kimi": 0.97,
+     "opus": 0.02
+    },
+    "conf": 0.96,
+    "cost": 2.625e-05,
+    "in_tok": 625
+   },
+   "p28": {
+    "ok": true,
+    "ms": 151.10519100016973,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0.1,
+     "kimi": 0.9,
+     "opus": 0
+    },
+    "conf": 0.87,
+    "cost": 2.6712e-05,
+    "in_tok": 636
+   },
+   "p29": {
+    "ok": true,
+    "ms": 186.29175300020506,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.01,
+     "deepseek": 0.07,
+     "kimi": 0.84,
+     "opus": 0.08
+    },
+    "conf": 0.79,
+    "cost": 2.5662e-05,
+    "in_tok": 611
+   },
+   "p30": {
+    "ok": true,
+    "ms": 127.23885900004461,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.37,
+     "deepseek": 0.03,
+     "kimi": 0.6,
+     "opus": 0
+    },
+    "conf": 0.47,
+    "cost": 2.6334e-05,
+    "in_tok": 627
+   },
+   "p31": {
+    "ok": true,
+    "ms": 117.7929700002096,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.06,
+     "deepseek": 0.01,
+     "kimi": 0.91,
+     "opus": 0.02
+    },
+    "conf": 0.88,
+    "cost": 2.5914e-05,
+    "in_tok": 617
+   },
+   "p32": {
+    "ok": true,
+    "ms": 152.96082699978797,
+    "choice": "opus",
+    "probs": {
+     "muse": 0.02,
+     "deepseek": 0,
+     "kimi": 0.18,
+     "opus": 0.8
+    },
+    "conf": 0.73,
+    "cost": 2.583e-05,
+    "in_tok": 615
+   },
+   "p33": {
+    "ok": true,
+    "ms": 118.3250730000509,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.03,
+     "deepseek": 0.01,
+     "kimi": 0.95,
+     "opus": 0.01
+    },
+    "conf": 0.93,
+    "cost": 2.5536e-05,
+    "in_tok": 608
+   },
+   "p34": {
+    "ok": true,
+    "ms": 142.32261500001187,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.03,
+     "opus": 0.97
+    },
+    "conf": 0.96,
+    "cost": 2.6502e-05,
+    "in_tok": 631
+   },
+   "p35": {
+    "ok": true,
+    "ms": 148.1247589999839,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.07,
+     "opus": 0.93
+    },
+    "conf": 0.91,
+    "cost": 2.6586e-05,
+    "in_tok": 633
+   },
+   "p36": {
+    "ok": true,
+    "ms": 210.31861599976764,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.3,
+     "opus": 0.7
+    },
+    "conf": 0.6,
+    "cost": 2.7132e-05,
+    "in_tok": 646
+   },
+   "p37": {
+    "ok": true,
+    "ms": 134.0140249999422,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.02,
+     "deepseek": 0,
+     "kimi": 0.96,
+     "opus": 0.02
+    },
+    "conf": 0.95,
+    "cost": 2.604e-05,
+    "in_tok": 620
+   },
+   "p38": {
+    "ok": true,
+    "ms": 136.01885300022332,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.01,
+     "opus": 0.99
+    },
+    "conf": 0.99,
+    "cost": 2.5746e-05,
+    "in_tok": 613
+   },
+   "p39": {
+    "ok": true,
+    "ms": 184.1607540000041,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.01,
+     "opus": 0.99
+    },
+    "conf": 0.99,
+    "cost": 2.5746e-05,
+    "in_tok": 613
+   },
+   "p40": {
+    "ok": true,
+    "ms": 145.42175299993687,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 1,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.5872e-05,
+    "in_tok": 616
+   },
+   "p41": {
+    "ok": true,
+    "ms": 304.6780099998614,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.02,
+     "opus": 0.98
+    },
+    "conf": 0.97,
+    "cost": 2.6418e-05,
+    "in_tok": 629
+   },
+   "p42": {
+    "ok": true,
+    "ms": 155.48327499982406,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 1,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.5872e-05,
+    "in_tok": 616
+   },
+   "p43": {
+    "ok": true,
+    "ms": 124.4882700002563,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 1,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.7132e-05,
+    "in_tok": 646
+   }
+  },
+  "B_target_msgonly": {
+   "p01": {
+    "ok": true,
+    "ms": 133.17447100007485,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.4612e-05,
+    "in_tok": 586
+   },
+   "p02": {
+    "ok": true,
+    "ms": 176.0078990000693,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.4066e-05,
+    "in_tok": 573
+   },
+   "p03": {
+    "ok": true,
+    "ms": 152.12229400003707,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.394e-05,
+    "in_tok": 570
+   },
+   "p04": {
+    "ok": true,
+    "ms": 141.09138100002383,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.99,
+     "deepseek": 0,
+     "kimi": 0.01,
+     "opus": 0
+    },
+    "conf": 0.99,
+    "cost": 2.4108e-05,
+    "in_tok": 574
+   },
+   "p05": {
+    "ok": true,
+    "ms": 134.00470300030065,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.97,
+     "deepseek": 0.03,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 0.96,
+    "cost": 2.4276e-05,
+    "in_tok": 578
+   },
+   "p06": {
+    "ok": true,
+    "ms": 146.85577899990676,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.4444e-05,
+    "in_tok": 582
+   },
+   "p07": {
+    "ok": true,
+    "ms": 125.2327699999114,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.4444e-05,
+    "in_tok": 582
+   },
+   "p08": {
+    "ok": true,
+    "ms": 128.06023299981462,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.4612e-05,
+    "in_tok": 586
+   },
+   "p09": {
+    "ok": true,
+    "ms": 322.65459699965504,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.67,
+     "deepseek": 0.02,
+     "kimi": 0.31,
+     "opus": 0
+    },
+    "conf": 0.56,
+    "cost": 2.4234e-05,
+    "in_tok": 577
+   },
+   "p10": {
+    "ok": true,
+    "ms": 142.64693199993417,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.71,
+     "deepseek": 0.02,
+     "kimi": 0.26,
+     "opus": 0.01
+    },
+    "conf": 0.61,
+    "cost": 2.3856e-05,
+    "in_tok": 568
+   },
+   "p11": {
+    "ok": true,
+    "ms": 148.6920329998611,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.4108e-05,
+    "in_tok": 574
+   },
+   "p12": {
+    "ok": true,
+    "ms": 134.54982900020696,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.98,
+     "deepseek": 0,
+     "kimi": 0.02,
+     "opus": 0
+    },
+    "conf": 0.97,
+    "cost": 2.373e-05,
+    "in_tok": 565
+   },
+   "p13": {
+    "ok": true,
+    "ms": 167.27630700006557,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.3898e-05,
+    "in_tok": 569
+   },
+   "p14": {
+    "ok": true,
+    "ms": 153.6382929998581,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.3898e-05,
+    "in_tok": 569
+   },
+   "p15": {
+    "ok": true,
+    "ms": 241.77111400013018,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.99,
+     "deepseek": 0.01,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 0.99,
+    "cost": 2.3856e-05,
+    "in_tok": 568
+   },
+   "p16": {
+    "ok": true,
+    "ms": 139.46224900018933,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.02,
+     "deepseek": 0.42,
+     "kimi": 0.56,
+     "opus": 0
+    },
+    "conf": 0.41,
+    "cost": 2.457e-05,
+    "in_tok": 585
+   },
+   "p17": {
+    "ok": true,
+    "ms": 237.01178999999684,
+    "choice": "deepseek",
+    "probs": {
+     "muse": 0.1,
+     "deepseek": 0.9,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 0.87,
+    "cost": 2.4402e-05,
+    "in_tok": 581
+   },
+   "p18": {
+    "ok": true,
+    "ms": 113.70372999999745,
+    "choice": "deepseek",
+    "probs": {
+     "muse": 0.05,
+     "deepseek": 0.94,
+     "kimi": 0.01,
+     "opus": 0
+    },
+    "conf": 0.92,
+    "cost": 2.4654e-05,
+    "in_tok": 587
+   },
+   "p19": {
+    "ok": true,
+    "ms": 183.43179800012877,
+    "choice": "deepseek",
+    "probs": {
+     "muse": 0.04,
+     "deepseek": 0.95,
+     "kimi": 0,
+     "opus": 0.01
+    },
+    "conf": 0.93,
+    "cost": 2.5284e-05,
+    "in_tok": 602
+   },
+   "p20": {
+    "ok": true,
+    "ms": 147.38299000009647,
+    "choice": "deepseek",
+    "probs": {
+     "muse": 0.16,
+     "deepseek": 0.4,
+     "kimi": 0.23,
+     "opus": 0.21
+    },
+    "conf": 0.2,
+    "cost": 2.5872e-05,
+    "in_tok": 616
+   },
+   "p21": {
+    "ok": true,
+    "ms": 166.25670199982778,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.01,
+     "deepseek": 0.01,
+     "kimi": 0.71,
+     "opus": 0.27
+    },
+    "conf": 0.61,
+    "cost": 2.3856e-05,
+    "in_tok": 568
+   },
+   "p22": {
+    "ok": true,
+    "ms": 147.37421000018003,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0.01,
+     "kimi": 0.97,
+     "opus": 0.02
+    },
+    "conf": 0.96,
+    "cost": 2.3856e-05,
+    "in_tok": 568
+   },
+   "p23": {
+    "ok": true,
+    "ms": 139.45555899999817,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 1,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.4822e-05,
+    "in_tok": 591
+   },
+   "p24": {
+    "ok": true,
+    "ms": 140.72016099999018,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 1,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.415e-05,
+    "in_tok": 575
+   },
+   "p25": {
+    "ok": true,
+    "ms": 149.19075199986764,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 1,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.4402e-05,
+    "in_tok": 581
+   },
+   "p26": {
+    "ok": true,
+    "ms": 132.7740450001329,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0.01,
+     "kimi": 0.94,
+     "opus": 0.05
+    },
+    "conf": 0.92,
+    "cost": 2.5242e-05,
+    "in_tok": 601
+   },
+   "p27": {
+    "ok": true,
+    "ms": 129.73931500027902,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0.01,
+     "kimi": 0.98,
+     "opus": 0.01
+    },
+    "conf": 0.97,
+    "cost": 2.4864e-05,
+    "in_tok": 592
+   },
+   "p28": {
+    "ok": true,
+    "ms": 137.428237000222,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0.09,
+     "kimi": 0.91,
+     "opus": 0
+    },
+    "conf": 0.88,
+    "cost": 2.5326e-05,
+    "in_tok": 603
+   },
+   "p29": {
+    "ok": true,
+    "ms": 153.0523470000844,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0.06,
+     "kimi": 0.79,
+     "opus": 0.15
+    },
+    "conf": 0.72,
+    "cost": 2.4276e-05,
+    "in_tok": 578
+   },
+   "p30": {
+    "ok": true,
+    "ms": 152.1451739999975,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.29,
+     "deepseek": 0.03,
+     "kimi": 0.68,
+     "opus": 0
+    },
+    "conf": 0.57,
+    "cost": 2.4948e-05,
+    "in_tok": 594
+   },
+   "p31": {
+    "ok": true,
+    "ms": 163.3019430000786,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.09,
+     "deepseek": 0.01,
+     "kimi": 0.89,
+     "opus": 0.01
+    },
+    "conf": 0.85,
+    "cost": 2.4528e-05,
+    "in_tok": 584
+   },
+   "p32": {
+    "ok": true,
+    "ms": 139.9571389997618,
+    "choice": "opus",
+    "probs": {
+     "muse": 0.02,
+     "deepseek": 0,
+     "kimi": 0.24,
+     "opus": 0.74
+    },
+    "conf": 0.65,
+    "cost": 2.4444e-05,
+    "in_tok": 582
+   },
+   "p33": {
+    "ok": true,
+    "ms": 140.37760699966384,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.01,
+     "deepseek": 0.01,
+     "kimi": 0.95,
+     "opus": 0.03
+    },
+    "conf": 0.93,
+    "cost": 2.415e-05,
+    "in_tok": 575
+   },
+   "p34": {
+    "ok": true,
+    "ms": 178.77888200018788,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.03,
+     "opus": 0.97
+    },
+    "conf": 0.96,
+    "cost": 2.5116e-05,
+    "in_tok": 598
+   },
+   "p35": {
+    "ok": true,
+    "ms": 145.90071199972954,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.01,
+     "opus": 0.99
+    },
+    "conf": 0.99,
+    "cost": 2.52e-05,
+    "in_tok": 600
+   },
+   "p36": {
+    "ok": true,
+    "ms": 132.35377599994536,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.14,
+     "opus": 0.86
+    },
+    "conf": 0.81,
+    "cost": 2.4738e-05,
+    "in_tok": 589
+   },
+   "p37": {
+    "ok": true,
+    "ms": 139.752371999748,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.07,
+     "deepseek": 0.01,
+     "kimi": 0.8,
+     "opus": 0.12
+    },
+    "conf": 0.73,
+    "cost": 2.4654e-05,
+    "in_tok": 587
+   },
+   "p38": {
+    "ok": true,
+    "ms": 140.421669999796,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 1
+    },
+    "conf": 1,
+    "cost": 2.436e-05,
+    "in_tok": 580
+   },
+   "p39": {
+    "ok": true,
+    "ms": 184.97041499995248,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.01,
+     "opus": 0.99
+    },
+    "conf": 0.99,
+    "cost": 2.436e-05,
+    "in_tok": 580
+   },
+   "p40": {
+    "ok": true,
+    "ms": 138.21309600007226,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 1,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.4444e-05,
+    "in_tok": 582
+   },
+   "p41": {
+    "ok": true,
+    "ms": 151.5754110000671,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.01,
+     "opus": 0.99
+    },
+    "conf": 0.99,
+    "cost": 2.5032e-05,
+    "in_tok": 596
+   },
+   "p42": {
+    "ok": true,
+    "ms": 132.8247999999803,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 1,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.4108e-05,
+    "in_tok": 574
+   },
+   "p43": {
+    "ok": true,
+    "ms": 130.92306799990183,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.07,
+     "deepseek": 0,
+     "kimi": 0.93,
+     "opus": 0
+    },
+    "conf": 0.91,
+    "cost": 2.4654e-05,
+    "in_tok": 587
+   }
+  },
+  "C_legacy_kind": {
+   "p01": {
+    "ok": true,
+    "ms": 193.53368400015825,
+    "choice": "routine",
+    "probs": {
+     "routine": 1,
+     "planning": 0,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.9152e-05,
+    "in_tok": 456
+   },
+   "p02": {
+    "ok": true,
+    "ms": 176.09980999986874,
+    "choice": "routine",
+    "probs": {
+     "routine": 1,
+     "planning": 0,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.8606e-05,
+    "in_tok": 443
+   },
+   "p03": {
+    "ok": true,
+    "ms": 155.62238600023193,
+    "choice": "routine",
+    "probs": {
+     "routine": 1,
+     "planning": 0,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.848e-05,
+    "in_tok": 440
+   },
+   "p04": {
+    "ok": true,
+    "ms": 140.7713660000809,
+    "choice": "routine",
+    "probs": {
+     "routine": 0.99,
+     "planning": 0,
+     "hard": 0.01
+    },
+    "conf": 0.98,
+    "cost": 1.8648e-05,
+    "in_tok": 444
+   },
+   "p05": {
+    "ok": true,
+    "ms": 366.03875899982086,
+    "choice": "routine",
+    "probs": {
+     "routine": 1,
+     "planning": 0,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.8816e-05,
+    "in_tok": 448
+   },
+   "p06": {
+    "ok": true,
+    "ms": 161.80018599970936,
+    "choice": "routine",
+    "probs": {
+     "routine": 1,
+     "planning": 0,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.8984e-05,
+    "in_tok": 452
+   },
+   "p07": {
+    "ok": true,
+    "ms": 138.44122299997252,
+    "choice": "routine",
+    "probs": {
+     "routine": 1,
+     "planning": 0,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.8984e-05,
+    "in_tok": 452
+   },
+   "p08": {
+    "ok": true,
+    "ms": 139.00501400030407,
+    "choice": "routine",
+    "probs": {
+     "routine": 1,
+     "planning": 0,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.9152e-05,
+    "in_tok": 456
+   },
+   "p09": {
+    "ok": true,
+    "ms": 134.1254660001141,
+    "choice": "routine",
+    "probs": {
+     "routine": 1,
+     "planning": 0,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.8774e-05,
+    "in_tok": 447
+   },
+   "p10": {
+    "ok": true,
+    "ms": 178.2997529999193,
+    "choice": "routine",
+    "probs": {
+     "routine": 0.99,
+     "planning": 0,
+     "hard": 0.01
+    },
+    "conf": 0.98,
+    "cost": 1.8396e-05,
+    "in_tok": 438
+   },
+   "p11": {
+    "ok": true,
+    "ms": 146.6911750003419,
+    "choice": "routine",
+    "probs": {
+     "routine": 1,
+     "planning": 0,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.8648e-05,
+    "in_tok": 444
+   },
+   "p12": {
+    "ok": true,
+    "ms": 156.05262300005052,
+    "choice": "routine",
+    "probs": {
+     "routine": 1,
+     "planning": 0,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.827e-05,
+    "in_tok": 435
+   },
+   "p13": {
+    "ok": true,
+    "ms": 142.68949000006614,
+    "choice": "routine",
+    "probs": {
+     "routine": 1,
+     "planning": 0,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.8438e-05,
+    "in_tok": 439
+   },
+   "p14": {
+    "ok": true,
+    "ms": 149.63665200002652,
+    "choice": "routine",
+    "probs": {
+     "routine": 1,
+     "planning": 0,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.8438e-05,
+    "in_tok": 439
+   },
+   "p15": {
+    "ok": true,
+    "ms": 145.9967079999842,
+    "choice": "routine",
+    "probs": {
+     "routine": 1,
+     "planning": 0,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.8396e-05,
+    "in_tok": 438
+   },
+   "p16": {
+    "ok": true,
+    "ms": 143.3388189998368,
+    "choice": "routine",
+    "probs": {
+     "routine": 0.59,
+     "planning": 0.01,
+     "hard": 0.4
+    },
+    "conf": 0.38,
+    "cost": 1.911e-05,
+    "in_tok": 455
+   },
+   "p17": {
+    "ok": true,
+    "ms": 147.174855999765,
+    "choice": "routine",
+    "probs": {
+     "routine": 1,
+     "planning": 0,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.8942e-05,
+    "in_tok": 451
+   },
+   "p18": {
+    "ok": true,
+    "ms": 182.80459900006463,
+    "choice": "routine",
+    "probs": {
+     "routine": 0.99,
+     "planning": 0.01,
+     "hard": 0
+    },
+    "conf": 0.98,
+    "cost": 1.9194e-05,
+    "in_tok": 457
+   },
+   "p19": {
+    "ok": true,
+    "ms": 166.20049800030756,
+    "choice": "routine",
+    "probs": {
+     "routine": 0.65,
+     "planning": 0.02,
+     "hard": 0.33
+    },
+    "conf": 0.48,
+    "cost": 1.9824e-05,
+    "in_tok": 472
+   },
+   "p20": {
+    "ok": true,
+    "ms": 141.43755300028715,
+    "choice": "hard",
+    "probs": {
+     "routine": 0.26,
+     "planning": 0,
+     "hard": 0.74
+    },
+    "conf": 0.61,
+    "cost": 2.0412e-05,
+    "in_tok": 486
+   },
+   "p21": {
+    "ok": true,
+    "ms": 163.16344899996693,
+    "choice": "planning",
+    "probs": {
+     "routine": 0.07,
+     "planning": 0.92,
+     "hard": 0.01
+    },
+    "conf": 0.88,
+    "cost": 1.8396e-05,
+    "in_tok": 438
+   },
+   "p22": {
+    "ok": true,
+    "ms": 152.3680330001298,
+    "choice": "planning",
+    "probs": {
+     "routine": 0.01,
+     "planning": 0.94,
+     "hard": 0.05
+    },
+    "conf": 0.91,
+    "cost": 1.8396e-05,
+    "in_tok": 438
+   },
+   "p23": {
+    "ok": true,
+    "ms": 153.16931999996086,
+    "choice": "planning",
+    "probs": {
+     "routine": 0,
+     "planning": 1,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.9362e-05,
+    "in_tok": 461
+   },
+   "p24": {
+    "ok": true,
+    "ms": 161.60040200020376,
+    "choice": "planning",
+    "probs": {
+     "routine": 0,
+     "planning": 1,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.869e-05,
+    "in_tok": 445
+   },
+   "p25": {
+    "ok": true,
+    "ms": 168.53867000008904,
+    "choice": "planning",
+    "probs": {
+     "routine": 0,
+     "planning": 1,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.8942e-05,
+    "in_tok": 451
+   },
+   "p26": {
+    "ok": true,
+    "ms": 139.5915260000038,
+    "choice": "hard",
+    "probs": {
+     "routine": 0.17,
+     "planning": 0.41,
+     "hard": 0.42
+    },
+    "conf": 0.13,
+    "cost": 1.9782e-05,
+    "in_tok": 471
+   },
+   "p27": {
+    "ok": true,
+    "ms": 156.37622400026885,
+    "choice": "hard",
+    "probs": {
+     "routine": 0.09,
+     "planning": 0.45,
+     "hard": 0.46
+    },
+    "conf": 0.19,
+    "cost": 1.9404e-05,
+    "in_tok": 462
+   },
+   "p28": {
+    "ok": true,
+    "ms": 131.12201200010531,
+    "choice": "hard",
+    "probs": {
+     "routine": 0,
+     "planning": 0.29,
+     "hard": 0.71
+    },
+    "conf": 0.56,
+    "cost": 1.9866e-05,
+    "in_tok": 473
+   },
+   "p29": {
+    "ok": true,
+    "ms": 143.79579900014505,
+    "choice": "hard",
+    "probs": {
+     "routine": 0.32,
+     "planning": 0.02,
+     "hard": 0.66
+    },
+    "conf": 0.49,
+    "cost": 1.8816e-05,
+    "in_tok": 448
+   },
+   "p30": {
+    "ok": true,
+    "ms": 150.22434100001192,
+    "choice": "routine",
+    "probs": {
+     "routine": 0.6,
+     "planning": 0,
+     "hard": 0.4
+    },
+    "conf": 0.4,
+    "cost": 1.9488e-05,
+    "in_tok": 464
+   },
+   "p31": {
+    "ok": true,
+    "ms": 121.66758300008951,
+    "choice": "hard",
+    "probs": {
+     "routine": 0.1,
+     "planning": 0,
+     "hard": 0.9
+    },
+    "conf": 0.85,
+    "cost": 1.9068e-05,
+    "in_tok": 454
+   },
+   "p32": {
+    "ok": true,
+    "ms": 191.1315040001682,
+    "choice": "hard",
+    "probs": {
+     "routine": 0.12,
+     "planning": 0.01,
+     "hard": 0.87
+    },
+    "conf": 0.8,
+    "cost": 1.8984e-05,
+    "in_tok": 452
+   },
+   "p33": {
+    "ok": true,
+    "ms": 143.29760300006456,
+    "choice": "hard",
+    "probs": {
+     "routine": 0.03,
+     "planning": 0.07,
+     "hard": 0.9
+    },
+    "conf": 0.85,
+    "cost": 1.869e-05,
+    "in_tok": 445
+   },
+   "p34": {
+    "ok": true,
+    "ms": 122.14645999983986,
+    "choice": "hard",
+    "probs": {
+     "routine": 0,
+     "planning": 0,
+     "hard": 1
+    },
+    "conf": 1,
+    "cost": 1.9656e-05,
+    "in_tok": 468
+   },
+   "p35": {
+    "ok": true,
+    "ms": 153.7507199996071,
+    "choice": "hard",
+    "probs": {
+     "routine": 0,
+     "planning": 0,
+     "hard": 1
+    },
+    "conf": 1,
+    "cost": 1.974e-05,
+    "in_tok": 470
+   },
+   "p36": {
+    "ok": true,
+    "ms": 138.6173589999089,
+    "choice": "hard",
+    "probs": {
+     "routine": 0,
+     "planning": 0.02,
+     "hard": 0.98
+    },
+    "conf": 0.97,
+    "cost": 1.9278e-05,
+    "in_tok": 459
+   },
+   "p37": {
+    "ok": true,
+    "ms": 127.23138799992739,
+    "choice": "hard",
+    "probs": {
+     "routine": 0.03,
+     "planning": 0,
+     "hard": 0.97
+    },
+    "conf": 0.96,
+    "cost": 1.9194e-05,
+    "in_tok": 457
+   },
+   "p38": {
+    "ok": true,
+    "ms": 147.1672419997958,
+    "choice": "hard",
+    "probs": {
+     "routine": 0,
+     "planning": 0,
+     "hard": 1
+    },
+    "conf": 1,
+    "cost": 1.89e-05,
+    "in_tok": 450
+   },
+   "p39": {
+    "ok": true,
+    "ms": 165.45831500025088,
+    "choice": "hard",
+    "probs": {
+     "routine": 0,
+     "planning": 0,
+     "hard": 1
+    },
+    "conf": 1,
+    "cost": 1.89e-05,
+    "in_tok": 450
+   },
+   "p40": {
+    "ok": true,
+    "ms": 159.46521000023495,
+    "choice": "planning",
+    "probs": {
+     "routine": 0.03,
+     "planning": 0.67,
+     "hard": 0.3
+    },
+    "conf": 0.5,
+    "cost": 1.8984e-05,
+    "in_tok": 452
+   },
+   "p41": {
+    "ok": true,
+    "ms": 159.79552300041178,
+    "choice": "hard",
+    "probs": {
+     "routine": 0,
+     "planning": 0.01,
+     "hard": 0.99
+    },
+    "conf": 0.98,
+    "cost": 1.9572e-05,
+    "in_tok": 466
+   },
+   "p42": {
+    "ok": true,
+    "ms": 173.21761799985325,
+    "choice": "planning",
+    "probs": {
+     "routine": 0,
+     "planning": 1,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.8648e-05,
+    "in_tok": 444
+   },
+   "p43": {
+    "ok": true,
+    "ms": 136.61183299973345,
+    "choice": "planning",
+    "probs": {
+     "routine": 0.33,
+     "planning": 0.6,
+     "hard": 0.07
+    },
+    "conf": 0.4,
+    "cost": 1.9194e-05,
+    "in_tok": 457
+   }
+  },
+  "D_generic_ctx": {
+   "p01": {
+    "ok": true,
+    "ms": 281.03068799964603,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.99,
+     "deepseek": 0,
+     "kimi": 0.01,
+     "opus": 0
+    },
+    "conf": 0.99,
+    "cost": 2.1126e-05,
+    "in_tok": 503
+   },
+   "p02": {
+    "ok": true,
+    "ms": 181.47665399965263,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.058e-05,
+    "in_tok": 490
+   },
+   "p03": {
+    "ok": true,
+    "ms": 162.04871299987644,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.0454e-05,
+    "in_tok": 487
+   },
+   "p04": {
+    "ok": true,
+    "ms": 160.92561499999647,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.88,
+     "deepseek": 0.01,
+     "kimi": 0.11,
+     "opus": 0
+    },
+    "conf": 0.84,
+    "cost": 2.0622e-05,
+    "in_tok": 491
+   },
+   "p05": {
+    "ok": true,
+    "ms": 230.32528599969737,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.68,
+     "deepseek": 0.25,
+     "kimi": 0.07,
+     "opus": 0
+    },
+    "conf": 0.57,
+    "cost": 2.079e-05,
+    "in_tok": 495
+   },
+   "p06": {
+    "ok": true,
+    "ms": 143.86685399995258,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.99,
+     "deepseek": 0,
+     "kimi": 0.01,
+     "opus": 0
+    },
+    "conf": 0.99,
+    "cost": 2.1e-05,
+    "in_tok": 500
+   },
+   "p07": {
+    "ok": true,
+    "ms": 243.69704400032788,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.76,
+     "deepseek": 0.01,
+     "kimi": 0.23,
+     "opus": 0
+    },
+    "conf": 0.68,
+    "cost": 2.0958e-05,
+    "in_tok": 499
+   },
+   "p08": {
+    "ok": true,
+    "ms": 335.16423399987616,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.98,
+     "deepseek": 0,
+     "kimi": 0.02,
+     "opus": 0
+    },
+    "conf": 0.97,
+    "cost": 2.1126e-05,
+    "in_tok": 503
+   },
+   "p09": {
+    "ok": true,
+    "ms": 183.08007099994938,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.69,
+     "deepseek": 0.03,
+     "kimi": 0.28,
+     "opus": 0
+    },
+    "conf": 0.59,
+    "cost": 2.0748e-05,
+    "in_tok": 494
+   },
+   "p10": {
+    "ok": true,
+    "ms": 140.9899159998531,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.63,
+     "deepseek": 0.02,
+     "kimi": 0.34,
+     "opus": 0.01
+    },
+    "conf": 0.51,
+    "cost": 2.0412e-05,
+    "in_tok": 486
+   },
+   "p11": {
+    "ok": true,
+    "ms": 140.4613600002449,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.0622e-05,
+    "in_tok": 491
+   },
+   "p12": {
+    "ok": true,
+    "ms": 229.6200509999835,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.43,
+     "deepseek": 0.01,
+     "kimi": 0.55,
+     "opus": 0.01
+    },
+    "conf": 0.4,
+    "cost": 2.0244e-05,
+    "in_tok": 482
+   },
+   "p13": {
+    "ok": true,
+    "ms": 155.37032100019132,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.0412e-05,
+    "in_tok": 486
+   },
+   "p14": {
+    "ok": true,
+    "ms": 158.48868500006574,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.22,
+     "deepseek": 0.1,
+     "kimi": 0.63,
+     "opus": 0.05
+    },
+    "conf": 0.51,
+    "cost": 2.1714e-05,
+    "in_tok": 517
+   },
+   "p15": {
+    "ok": true,
+    "ms": 131.1799299996892,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.89,
+     "deepseek": 0.02,
+     "kimi": 0.09,
+     "opus": 0
+    },
+    "conf": 0.85,
+    "cost": 2.1252e-05,
+    "in_tok": 506
+   },
+   "p16": {
+    "ok": true,
+    "ms": 183.0964830000994,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.01,
+     "deepseek": 0.16,
+     "kimi": 0.83,
+     "opus": 0
+    },
+    "conf": 0.77,
+    "cost": 2.1126e-05,
+    "in_tok": 503
+   },
+   "p17": {
+    "ok": true,
+    "ms": 145.18894299999374,
+    "choice": "deepseek",
+    "probs": {
+     "muse": 0.05,
+     "deepseek": 0.68,
+     "kimi": 0.27,
+     "opus": 0
+    },
+    "conf": 0.57,
+    "cost": 2.0916e-05,
+    "in_tok": 498
+   },
+   "p18": {
+    "ok": true,
+    "ms": 168.5644270000921,
+    "choice": "deepseek",
+    "probs": {
+     "muse": 0.03,
+     "deepseek": 0.71,
+     "kimi": 0.26,
+     "opus": 0
+    },
+    "conf": 0.61,
+    "cost": 2.2386e-05,
+    "in_tok": 533
+   },
+   "p19": {
+    "ok": true,
+    "ms": 229.77834599987546,
+    "choice": "deepseek",
+    "probs": {
+     "muse": 0.11,
+     "deepseek": 0.76,
+     "kimi": 0.12,
+     "opus": 0.01
+    },
+    "conf": 0.68,
+    "cost": 2.1798e-05,
+    "in_tok": 519
+   },
+   "p20": {
+    "ok": true,
+    "ms": 118.45619999985502,
+    "choice": "deepseek",
+    "probs": {
+     "muse": 0.3,
+     "deepseek": 0.32,
+     "kimi": 0.25,
+     "opus": 0.13
+    },
+    "conf": 0.09,
+    "cost": 2.2386e-05,
+    "in_tok": 533
+   },
+   "p21": {
+    "ok": true,
+    "ms": 220.53879499981122,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.14,
+     "deepseek": 0.03,
+     "kimi": 0.8,
+     "opus": 0.03
+    },
+    "conf": 0.73,
+    "cost": 2.0454e-05,
+    "in_tok": 487
+   },
+   "p22": {
+    "ok": true,
+    "ms": 237.74292699999933,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.03,
+     "deepseek": 0.01,
+     "kimi": 0.92,
+     "opus": 0.04
+    },
+    "conf": 0.89,
+    "cost": 2.0454e-05,
+    "in_tok": 487
+   },
+   "p23": {
+    "ok": true,
+    "ms": 127.30540700022175,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.01,
+     "deepseek": 0.01,
+     "kimi": 0.96,
+     "opus": 0.02
+    },
+    "conf": 0.95,
+    "cost": 2.1336e-05,
+    "in_tok": 508
+   },
+   "p24": {
+    "ok": true,
+    "ms": 185.41873100002704,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.05,
+     "deepseek": 0.05,
+     "kimi": 0.89,
+     "opus": 0.01
+    },
+    "conf": 0.85,
+    "cost": 2.079e-05,
+    "in_tok": 495
+   },
+   "p25": {
+    "ok": true,
+    "ms": 125.12319500001468,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.88,
+     "opus": 0.12
+    },
+    "conf": 0.84,
+    "cost": 2.2092e-05,
+    "in_tok": 526
+   },
+   "p26": {
+    "ok": true,
+    "ms": 180.6381500000498,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.95,
+     "opus": 0.05
+    },
+    "conf": 0.93,
+    "cost": 2.1798e-05,
+    "in_tok": 519
+   },
+   "p27": {
+    "ok": true,
+    "ms": 195.61805699959223,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.95,
+     "opus": 0.05
+    },
+    "conf": 0.93,
+    "cost": 2.142e-05,
+    "in_tok": 510
+   },
+   "p28": {
+    "ok": true,
+    "ms": 156.44272100007584,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0.01,
+     "kimi": 0.9,
+     "opus": 0.09
+    },
+    "conf": 0.87,
+    "cost": 2.1882e-05,
+    "in_tok": 521
+   },
+   "p29": {
+    "ok": true,
+    "ms": 149.17510900022535,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0.02,
+     "kimi": 0.96,
+     "opus": 0.02
+    },
+    "conf": 0.95,
+    "cost": 2.0832e-05,
+    "in_tok": 496
+   },
+   "p30": {
+    "ok": true,
+    "ms": 256.79979500000627,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.03,
+     "deepseek": 0.01,
+     "kimi": 0.94,
+     "opus": 0.02
+    },
+    "conf": 0.92,
+    "cost": 2.1504e-05,
+    "in_tok": 512
+   },
+   "p31": {
+    "ok": true,
+    "ms": 183.1417439998404,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.07,
+     "deepseek": 0.01,
+     "kimi": 0.82,
+     "opus": 0.1
+    },
+    "conf": 0.76,
+    "cost": 2.1084e-05,
+    "in_tok": 502
+   },
+   "p32": {
+    "ok": true,
+    "ms": 144.53845199977877,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.02,
+     "deepseek": 0.01,
+     "kimi": 0.58,
+     "opus": 0.39
+    },
+    "conf": 0.44,
+    "cost": 2.1e-05,
+    "in_tok": 500
+   },
+   "p33": {
+    "ok": true,
+    "ms": 142.0182480001131,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0.01,
+     "kimi": 0.86,
+     "opus": 0.13
+    },
+    "conf": 0.81,
+    "cost": 2.0706e-05,
+    "in_tok": 493
+   },
+   "p34": {
+    "ok": true,
+    "ms": 175.8949830000347,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.22,
+     "opus": 0.78
+    },
+    "conf": 0.71,
+    "cost": 2.1672e-05,
+    "in_tok": 516
+   },
+   "p35": {
+    "ok": true,
+    "ms": 210.05517399999007,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.05,
+     "opus": 0.95
+    },
+    "conf": 0.93,
+    "cost": 2.1756e-05,
+    "in_tok": 518
+   },
+   "p36": {
+    "ok": true,
+    "ms": 155.5275639998399,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.01,
+     "opus": 0.99
+    },
+    "conf": 0.99,
+    "cost": 2.2302e-05,
+    "in_tok": 531
+   },
+   "p37": {
+    "ok": true,
+    "ms": 171.68079299972305,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.03,
+     "deepseek": 0.03,
+     "kimi": 0.81,
+     "opus": 0.13
+    },
+    "conf": 0.75,
+    "cost": 2.121e-05,
+    "in_tok": 505
+   },
+   "p38": {
+    "ok": false,
+    "ms": 4003.428790000271,
+    "error": "timeout",
+    "detail": ""
+   },
+   "p39": {
+    "ok": true,
+    "ms": 181.41406099994128,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0.01,
+     "kimi": 0.13,
+     "opus": 0.86
+    },
+    "conf": 0.81,
+    "cost": 2.0916e-05,
+    "in_tok": 498
+   },
+   "p40": {
+    "ok": true,
+    "ms": 238.4271779997107,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.94,
+     "opus": 0.06
+    },
+    "conf": 0.92,
+    "cost": 2.1042e-05,
+    "in_tok": 501
+   },
+   "p41": {
+    "ok": true,
+    "ms": 252.94625500009715,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.09,
+     "opus": 0.91
+    },
+    "conf": 0.88,
+    "cost": 2.1588e-05,
+    "in_tok": 514
+   },
+   "p42": {
+    "ok": true,
+    "ms": 147.78040600003806,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.92,
+     "opus": 0.08
+    },
+    "conf": 0.89,
+    "cost": 2.1042e-05,
+    "in_tok": 501
+   },
+   "p43": {
+    "ok": true,
+    "ms": 157.44902200003708,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.92,
+     "opus": 0.08
+    },
+    "conf": 0.89,
+    "cost": 2.2302e-05,
+    "in_tok": 531
+   }
+  }
+ },
+ "run2": {
+  "A_target_ctx": {
+   "p01": {
+    "ok": true,
+    "ms": 165.17337200002657,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.5956e-05,
+    "in_tok": 618
+   },
+   "p02": {
+    "ok": true,
+    "ms": 166.11043900002187,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.541e-05,
+    "in_tok": 605
+   },
+   "p03": {
+    "ok": true,
+    "ms": 181.36373400011507,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.5284e-05,
+    "in_tok": 602
+   },
+   "p04": {
+    "ok": true,
+    "ms": 143.5815900003945,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.5452e-05,
+    "in_tok": 606
+   },
+   "p05": {
+    "ok": true,
+    "ms": 145.37915099981547,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.96,
+     "deepseek": 0.03,
+     "kimi": 0.01,
+     "opus": 0
+    },
+    "conf": 0.95,
+    "cost": 2.562e-05,
+    "in_tok": 610
+   },
+   "p06": {
+    "ok": true,
+    "ms": 152.70198899997922,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.583e-05,
+    "in_tok": 615
+   },
+   "p07": {
+    "ok": true,
+    "ms": 222.48754299971552,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.99,
+     "deepseek": 0,
+     "kimi": 0.01,
+     "opus": 0
+    },
+    "conf": 0.99,
+    "cost": 2.5788e-05,
+    "in_tok": 614
+   },
+   "p08": {
+    "ok": true,
+    "ms": 152.22348099996452,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.5956e-05,
+    "in_tok": 618
+   },
+   "p09": {
+    "ok": true,
+    "ms": 155.5958260000807,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.69,
+     "deepseek": 0.03,
+     "kimi": 0.28,
+     "opus": 0
+    },
+    "conf": 0.59,
+    "cost": 2.5578e-05,
+    "in_tok": 609
+   },
+   "p10": {
+    "ok": true,
+    "ms": 175.0536619997547,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.54,
+     "deepseek": 0.03,
+     "kimi": 0.41,
+     "opus": 0.02
+    },
+    "conf": 0.39,
+    "cost": 2.5242e-05,
+    "in_tok": 601
+   },
+   "p11": {
+    "ok": true,
+    "ms": 133.53215200004342,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.5452e-05,
+    "in_tok": 606
+   },
+   "p12": {
+    "ok": true,
+    "ms": 158.90624500025297,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.89,
+     "deepseek": 0.01,
+     "kimi": 0.1,
+     "opus": 0
+    },
+    "conf": 0.85,
+    "cost": 2.5074e-05,
+    "in_tok": 597
+   },
+   "p13": {
+    "ok": true,
+    "ms": 179.99255700033245,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.5242e-05,
+    "in_tok": 601
+   },
+   "p14": {
+    "ok": true,
+    "ms": 126.40258500005075,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.68,
+     "deepseek": 0.01,
+     "kimi": 0.3,
+     "opus": 0.01
+    },
+    "conf": 0.57,
+    "cost": 2.6544e-05,
+    "in_tok": 632
+   },
+   "p15": {
+    "ok": true,
+    "ms": 206.32582299958813,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.99,
+     "deepseek": 0.01,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 0.99,
+    "cost": 2.6082e-05,
+    "in_tok": 621
+   },
+   "p16": {
+    "ok": true,
+    "ms": 119.7893829998975,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.05,
+     "deepseek": 0.4,
+     "kimi": 0.55,
+     "opus": 0
+    },
+    "conf": 0.4,
+    "cost": 2.5956e-05,
+    "in_tok": 618
+   },
+   "p17": {
+    "ok": true,
+    "ms": 148.89043899984244,
+    "choice": "deepseek",
+    "probs": {
+     "muse": 0.08,
+     "deepseek": 0.91,
+     "kimi": 0.01,
+     "opus": 0
+    },
+    "conf": 0.88,
+    "cost": 2.5746e-05,
+    "in_tok": 613
+   },
+   "p18": {
+    "ok": true,
+    "ms": 143.8373109999702,
+    "choice": "deepseek",
+    "probs": {
+     "muse": 0.06,
+     "deepseek": 0.76,
+     "kimi": 0.18,
+     "opus": 0
+    },
+    "conf": 0.68,
+    "cost": 2.7216e-05,
+    "in_tok": 648
+   },
+   "p19": {
+    "ok": true,
+    "ms": 158.92958200038265,
+    "choice": "deepseek",
+    "probs": {
+     "muse": 0.05,
+     "deepseek": 0.94,
+     "kimi": 0,
+     "opus": 0.01
+    },
+    "conf": 0.92,
+    "cost": 2.6628e-05,
+    "in_tok": 634
+   },
+   "p20": {
+    "ok": true,
+    "ms": 139.9973789998512,
+    "choice": "deepseek",
+    "probs": {
+     "muse": 0.17,
+     "deepseek": 0.38,
+     "kimi": 0.21,
+     "opus": 0.24
+    },
+    "conf": 0.17,
+    "cost": 2.7216e-05,
+    "in_tok": 648
+   },
+   "p21": {
+    "ok": true,
+    "ms": 130.63756000019566,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.01,
+     "deepseek": 0,
+     "kimi": 0.93,
+     "opus": 0.06
+    },
+    "conf": 0.91,
+    "cost": 2.5284e-05,
+    "in_tok": 602
+   },
+   "p22": {
+    "ok": true,
+    "ms": 159.9965750001502,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.01,
+     "deepseek": 0.01,
+     "kimi": 0.97,
+     "opus": 0.01
+    },
+    "conf": 0.96,
+    "cost": 2.5284e-05,
+    "in_tok": 602
+   },
+   "p23": {
+    "ok": true,
+    "ms": 187.98268399996232,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 1,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.6166e-05,
+    "in_tok": 623
+   },
+   "p24": {
+    "ok": true,
+    "ms": 155.35653300003105,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.01,
+     "deepseek": 0,
+     "kimi": 0.99,
+     "opus": 0
+    },
+    "conf": 0.99,
+    "cost": 2.562e-05,
+    "in_tok": 610
+   },
+   "p25": {
+    "ok": true,
+    "ms": 132.60562300001766,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 1,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.6922e-05,
+    "in_tok": 641
+   },
+   "p26": {
+    "ok": true,
+    "ms": 216.84229999982563,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0.01,
+     "kimi": 0.94,
+     "opus": 0.05
+    },
+    "conf": 0.92,
+    "cost": 2.6628e-05,
+    "in_tok": 634
+   },
+   "p27": {
+    "ok": true,
+    "ms": 147.74149200002284,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0.01,
+     "kimi": 0.97,
+     "opus": 0.02
+    },
+    "conf": 0.96,
+    "cost": 2.625e-05,
+    "in_tok": 625
+   },
+   "p28": {
+    "ok": true,
+    "ms": 135.60609500018472,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0.09,
+     "kimi": 0.91,
+     "opus": 0
+    },
+    "conf": 0.88,
+    "cost": 2.6712e-05,
+    "in_tok": 636
+   },
+   "p29": {
+    "ok": true,
+    "ms": 190.52007000027515,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0.05,
+     "kimi": 0.82,
+     "opus": 0.13
+    },
+    "conf": 0.76,
+    "cost": 2.5662e-05,
+    "in_tok": 611
+   },
+   "p30": {
+    "ok": true,
+    "ms": 143.26039199977458,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.32,
+     "deepseek": 0.03,
+     "kimi": 0.65,
+     "opus": 0
+    },
+    "conf": 0.53,
+    "cost": 2.6334e-05,
+    "in_tok": 627
+   },
+   "p31": {
+    "ok": true,
+    "ms": 163.1085159997383,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.05,
+     "deepseek": 0.01,
+     "kimi": 0.92,
+     "opus": 0.02
+    },
+    "conf": 0.89,
+    "cost": 2.5914e-05,
+    "in_tok": 617
+   },
+   "p32": {
+    "ok": true,
+    "ms": 175.00636800014036,
+    "choice": "opus",
+    "probs": {
+     "muse": 0.02,
+     "deepseek": 0,
+     "kimi": 0.19,
+     "opus": 0.79
+    },
+    "conf": 0.72,
+    "cost": 2.583e-05,
+    "in_tok": 615
+   },
+   "p33": {
+    "ok": true,
+    "ms": 175.4365599999801,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.02,
+     "deepseek": 0.01,
+     "kimi": 0.96,
+     "opus": 0.01
+    },
+    "conf": 0.95,
+    "cost": 2.5536e-05,
+    "in_tok": 608
+   },
+   "p34": {
+    "ok": true,
+    "ms": 170.43656699979692,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.03,
+     "opus": 0.97
+    },
+    "conf": 0.96,
+    "cost": 2.6502e-05,
+    "in_tok": 631
+   },
+   "p35": {
+    "ok": true,
+    "ms": 208.54187799977808,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.05,
+     "opus": 0.95
+    },
+    "conf": 0.93,
+    "cost": 2.6586e-05,
+    "in_tok": 633
+   },
+   "p36": {
+    "ok": true,
+    "ms": 131.85119099989606,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.3,
+     "opus": 0.7
+    },
+    "conf": 0.6,
+    "cost": 2.7132e-05,
+    "in_tok": 646
+   },
+   "p37": {
+    "ok": true,
+    "ms": 171.7359409999517,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.02,
+     "deepseek": 0,
+     "kimi": 0.96,
+     "opus": 0.02
+    },
+    "conf": 0.95,
+    "cost": 2.604e-05,
+    "in_tok": 620
+   },
+   "p38": {
+    "ok": true,
+    "ms": 188.34321900021678,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.01,
+     "opus": 0.99
+    },
+    "conf": 0.99,
+    "cost": 2.5746e-05,
+    "in_tok": 613
+   },
+   "p39": {
+    "ok": true,
+    "ms": 151.84520100001464,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.01,
+     "opus": 0.99
+    },
+    "conf": 0.99,
+    "cost": 2.5746e-05,
+    "in_tok": 613
+   },
+   "p40": {
+    "ok": true,
+    "ms": 144.5709870004066,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 1,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.5872e-05,
+    "in_tok": 616
+   },
+   "p41": {
+    "ok": true,
+    "ms": 139.9299540003085,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.02,
+     "opus": 0.98
+    },
+    "conf": 0.97,
+    "cost": 2.6418e-05,
+    "in_tok": 629
+   },
+   "p42": {
+    "ok": true,
+    "ms": 201.65887299981478,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 1,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.5872e-05,
+    "in_tok": 616
+   },
+   "p43": {
+    "ok": true,
+    "ms": 168.71196499960206,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.01,
+     "deepseek": 0,
+     "kimi": 0.99,
+     "opus": 0
+    },
+    "conf": 0.99,
+    "cost": 2.7132e-05,
+    "in_tok": 646
+   }
+  },
+  "B_target_msgonly": {
+   "p01": {
+    "ok": true,
+    "ms": 133.90273799996066,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.4612e-05,
+    "in_tok": 586
+   },
+   "p02": {
+    "ok": true,
+    "ms": 162.4657180000213,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.4066e-05,
+    "in_tok": 573
+   },
+   "p03": {
+    "ok": true,
+    "ms": 139.746667000054,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.394e-05,
+    "in_tok": 570
+   },
+   "p04": {
+    "ok": true,
+    "ms": 138.81251100019654,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.99,
+     "deepseek": 0,
+     "kimi": 0.01,
+     "opus": 0
+    },
+    "conf": 0.99,
+    "cost": 2.4108e-05,
+    "in_tok": 574
+   },
+   "p05": {
+    "ok": true,
+    "ms": 159.49337499978355,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.98,
+     "deepseek": 0.02,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 0.97,
+    "cost": 2.4276e-05,
+    "in_tok": 578
+   },
+   "p06": {
+    "ok": true,
+    "ms": 178.8666480001666,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.4444e-05,
+    "in_tok": 582
+   },
+   "p07": {
+    "ok": true,
+    "ms": 153.49549599977763,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.4444e-05,
+    "in_tok": 582
+   },
+   "p08": {
+    "ok": true,
+    "ms": 132.15584299996408,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.4612e-05,
+    "in_tok": 586
+   },
+   "p09": {
+    "ok": true,
+    "ms": 125.37090400019224,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.69,
+     "deepseek": 0.02,
+     "kimi": 0.29,
+     "opus": 0
+    },
+    "conf": 0.59,
+    "cost": 2.4234e-05,
+    "in_tok": 577
+   },
+   "p10": {
+    "ok": true,
+    "ms": 139.84607800011872,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.72,
+     "deepseek": 0.02,
+     "kimi": 0.24,
+     "opus": 0.02
+    },
+    "conf": 0.63,
+    "cost": 2.3856e-05,
+    "in_tok": 568
+   },
+   "p11": {
+    "ok": true,
+    "ms": 197.05843099973208,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.4108e-05,
+    "in_tok": 574
+   },
+   "p12": {
+    "ok": true,
+    "ms": 159.5015240000066,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.97,
+     "deepseek": 0,
+     "kimi": 0.03,
+     "opus": 0
+    },
+    "conf": 0.96,
+    "cost": 2.373e-05,
+    "in_tok": 565
+   },
+   "p13": {
+    "ok": true,
+    "ms": 141.35969400012982,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.3898e-05,
+    "in_tok": 569
+   },
+   "p14": {
+    "ok": true,
+    "ms": 139.23623500022586,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.3898e-05,
+    "in_tok": 569
+   },
+   "p15": {
+    "ok": true,
+    "ms": 175.66045600005964,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.98,
+     "deepseek": 0.02,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 0.97,
+    "cost": 2.3856e-05,
+    "in_tok": 568
+   },
+   "p16": {
+    "ok": true,
+    "ms": 168.6848149997786,
+    "choice": "deepseek",
+    "probs": {
+     "muse": 0.02,
+     "deepseek": 0.5,
+     "kimi": 0.48,
+     "opus": 0
+    },
+    "conf": 0.33,
+    "cost": 2.457e-05,
+    "in_tok": 585
+   },
+   "p17": {
+    "ok": true,
+    "ms": 158.797856000092,
+    "choice": "deepseek",
+    "probs": {
+     "muse": 0.08,
+     "deepseek": 0.92,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 0.89,
+    "cost": 2.4402e-05,
+    "in_tok": 581
+   },
+   "p18": {
+    "ok": true,
+    "ms": 167.59181699990222,
+    "choice": "deepseek",
+    "probs": {
+     "muse": 0.05,
+     "deepseek": 0.94,
+     "kimi": 0.01,
+     "opus": 0
+    },
+    "conf": 0.92,
+    "cost": 2.4654e-05,
+    "in_tok": 587
+   },
+   "p19": {
+    "ok": true,
+    "ms": 167.75807900012296,
+    "choice": "deepseek",
+    "probs": {
+     "muse": 0.04,
+     "deepseek": 0.95,
+     "kimi": 0,
+     "opus": 0.01
+    },
+    "conf": 0.93,
+    "cost": 2.5284e-05,
+    "in_tok": 602
+   },
+   "p20": {
+    "ok": true,
+    "ms": 158.66683200010812,
+    "choice": "deepseek",
+    "probs": {
+     "muse": 0.16,
+     "deepseek": 0.39,
+     "kimi": 0.22,
+     "opus": 0.23
+    },
+    "conf": 0.19,
+    "cost": 2.5872e-05,
+    "in_tok": 616
+   },
+   "p21": {
+    "ok": true,
+    "ms": 155.57011100008822,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.01,
+     "deepseek": 0.01,
+     "kimi": 0.69,
+     "opus": 0.29
+    },
+    "conf": 0.59,
+    "cost": 2.3856e-05,
+    "in_tok": 568
+   },
+   "p22": {
+    "ok": true,
+    "ms": 176.36305900032312,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0.01,
+     "kimi": 0.96,
+     "opus": 0.03
+    },
+    "conf": 0.95,
+    "cost": 2.3856e-05,
+    "in_tok": 568
+   },
+   "p23": {
+    "ok": true,
+    "ms": 165.43594199993095,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 1,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.4822e-05,
+    "in_tok": 591
+   },
+   "p24": {
+    "ok": true,
+    "ms": 139.533448000293,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 1,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.415e-05,
+    "in_tok": 575
+   },
+   "p25": {
+    "ok": true,
+    "ms": 157.7714790000755,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 1,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.4402e-05,
+    "in_tok": 581
+   },
+   "p26": {
+    "ok": true,
+    "ms": 186.8421640001543,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0.01,
+     "kimi": 0.93,
+     "opus": 0.06
+    },
+    "conf": 0.91,
+    "cost": 2.5242e-05,
+    "in_tok": 601
+   },
+   "p27": {
+    "ok": true,
+    "ms": 137.1300659998269,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0.01,
+     "kimi": 0.98,
+     "opus": 0.01
+    },
+    "conf": 0.97,
+    "cost": 2.4864e-05,
+    "in_tok": 592
+   },
+   "p28": {
+    "ok": true,
+    "ms": 192.5821999998334,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0.09,
+     "kimi": 0.91,
+     "opus": 0
+    },
+    "conf": 0.88,
+    "cost": 2.5326e-05,
+    "in_tok": 603
+   },
+   "p29": {
+    "ok": true,
+    "ms": 145.3737850001744,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0.07,
+     "kimi": 0.81,
+     "opus": 0.12
+    },
+    "conf": 0.75,
+    "cost": 2.4276e-05,
+    "in_tok": 578
+   },
+   "p30": {
+    "ok": true,
+    "ms": 165.03424800021094,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.28,
+     "deepseek": 0.02,
+     "kimi": 0.7,
+     "opus": 0
+    },
+    "conf": 0.6,
+    "cost": 2.4948e-05,
+    "in_tok": 594
+   },
+   "p31": {
+    "ok": true,
+    "ms": 151.8781449999551,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.07,
+     "deepseek": 0.01,
+     "kimi": 0.91,
+     "opus": 0.01
+    },
+    "conf": 0.88,
+    "cost": 2.4528e-05,
+    "in_tok": 584
+   },
+   "p32": {
+    "ok": true,
+    "ms": 134.1017820000161,
+    "choice": "opus",
+    "probs": {
+     "muse": 0.02,
+     "deepseek": 0,
+     "kimi": 0.23,
+     "opus": 0.75
+    },
+    "conf": 0.67,
+    "cost": 2.4444e-05,
+    "in_tok": 582
+   },
+   "p33": {
+    "ok": true,
+    "ms": 168.71870799968747,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.01,
+     "deepseek": 0.01,
+     "kimi": 0.96,
+     "opus": 0.02
+    },
+    "conf": 0.95,
+    "cost": 2.415e-05,
+    "in_tok": 575
+   },
+   "p34": {
+    "ok": true,
+    "ms": 125.96855100036919,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.03,
+     "opus": 0.97
+    },
+    "conf": 0.96,
+    "cost": 2.5116e-05,
+    "in_tok": 598
+   },
+   "p35": {
+    "ok": true,
+    "ms": 158.1829640003889,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.01,
+     "opus": 0.99
+    },
+    "conf": 0.99,
+    "cost": 2.52e-05,
+    "in_tok": 600
+   },
+   "p36": {
+    "ok": true,
+    "ms": 163.6960989999352,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.12,
+     "opus": 0.88
+    },
+    "conf": 0.84,
+    "cost": 2.4738e-05,
+    "in_tok": 589
+   },
+   "p37": {
+    "ok": true,
+    "ms": 142.68691200004469,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.07,
+     "deepseek": 0.01,
+     "kimi": 0.82,
+     "opus": 0.1
+    },
+    "conf": 0.76,
+    "cost": 2.4654e-05,
+    "in_tok": 587
+   },
+   "p38": {
+    "ok": true,
+    "ms": 142.0641429999705,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 1
+    },
+    "conf": 1,
+    "cost": 2.436e-05,
+    "in_tok": 580
+   },
+   "p39": {
+    "ok": true,
+    "ms": 154.47599399976752,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.01,
+     "opus": 0.99
+    },
+    "conf": 0.99,
+    "cost": 2.436e-05,
+    "in_tok": 580
+   },
+   "p40": {
+    "ok": true,
+    "ms": 122.1143210000264,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 1,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.4444e-05,
+    "in_tok": 582
+   },
+   "p41": {
+    "ok": true,
+    "ms": 146.1030599998594,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0.01,
+     "kimi": 0.01,
+     "opus": 0.98
+    },
+    "conf": 0.97,
+    "cost": 2.5032e-05,
+    "in_tok": 596
+   },
+   "p42": {
+    "ok": true,
+    "ms": 132.14576300015324,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 1,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.4108e-05,
+    "in_tok": 574
+   },
+   "p43": {
+    "ok": true,
+    "ms": 186.31651299983787,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.06,
+     "deepseek": 0,
+     "kimi": 0.94,
+     "opus": 0
+    },
+    "conf": 0.92,
+    "cost": 2.4654e-05,
+    "in_tok": 587
+   }
+  },
+  "C_legacy_kind": {
+   "p01": {
+    "ok": true,
+    "ms": 129.09347699996943,
+    "choice": "routine",
+    "probs": {
+     "routine": 1,
+     "planning": 0,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.9152e-05,
+    "in_tok": 456
+   },
+   "p02": {
+    "ok": true,
+    "ms": 164.28195099979348,
+    "choice": "routine",
+    "probs": {
+     "routine": 1,
+     "planning": 0,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.8606e-05,
+    "in_tok": 443
+   },
+   "p03": {
+    "ok": true,
+    "ms": 133.77891900017858,
+    "choice": "routine",
+    "probs": {
+     "routine": 1,
+     "planning": 0,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.848e-05,
+    "in_tok": 440
+   },
+   "p04": {
+    "ok": true,
+    "ms": 132.23869600005855,
+    "choice": "routine",
+    "probs": {
+     "routine": 0.99,
+     "planning": 0,
+     "hard": 0.01
+    },
+    "conf": 0.98,
+    "cost": 1.8648e-05,
+    "in_tok": 444
+   },
+   "p05": {
+    "ok": true,
+    "ms": 231.15535699980683,
+    "choice": "routine",
+    "probs": {
+     "routine": 1,
+     "planning": 0,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.8816e-05,
+    "in_tok": 448
+   },
+   "p06": {
+    "ok": true,
+    "ms": 129.9860100002661,
+    "choice": "routine",
+    "probs": {
+     "routine": 1,
+     "planning": 0,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.8984e-05,
+    "in_tok": 452
+   },
+   "p07": {
+    "ok": true,
+    "ms": 156.13856599975406,
+    "choice": "routine",
+    "probs": {
+     "routine": 1,
+     "planning": 0,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.8984e-05,
+    "in_tok": 452
+   },
+   "p08": {
+    "ok": true,
+    "ms": 168.88323600005606,
+    "choice": "routine",
+    "probs": {
+     "routine": 1,
+     "planning": 0,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.9152e-05,
+    "in_tok": 456
+   },
+   "p09": {
+    "ok": true,
+    "ms": 150.20921999985148,
+    "choice": "routine",
+    "probs": {
+     "routine": 1,
+     "planning": 0,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.8774e-05,
+    "in_tok": 447
+   },
+   "p10": {
+    "ok": true,
+    "ms": 161.08017699980337,
+    "choice": "routine",
+    "probs": {
+     "routine": 0.99,
+     "planning": 0,
+     "hard": 0.01
+    },
+    "conf": 0.98,
+    "cost": 1.8396e-05,
+    "in_tok": 438
+   },
+   "p11": {
+    "ok": true,
+    "ms": 210.51179799997044,
+    "choice": "routine",
+    "probs": {
+     "routine": 1,
+     "planning": 0,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.8648e-05,
+    "in_tok": 444
+   },
+   "p12": {
+    "ok": true,
+    "ms": 161.94779699981154,
+    "choice": "routine",
+    "probs": {
+     "routine": 1,
+     "planning": 0,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.827e-05,
+    "in_tok": 435
+   },
+   "p13": {
+    "ok": true,
+    "ms": 141.59800300012648,
+    "choice": "routine",
+    "probs": {
+     "routine": 1,
+     "planning": 0,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.8438e-05,
+    "in_tok": 439
+   },
+   "p14": {
+    "ok": true,
+    "ms": 128.3182330003001,
+    "choice": "routine",
+    "probs": {
+     "routine": 1,
+     "planning": 0,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.8438e-05,
+    "in_tok": 439
+   },
+   "p15": {
+    "ok": true,
+    "ms": 142.92603800004144,
+    "choice": "routine",
+    "probs": {
+     "routine": 1,
+     "planning": 0,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.8396e-05,
+    "in_tok": 438
+   },
+   "p16": {
+    "ok": true,
+    "ms": 109.97583100015618,
+    "choice": "routine",
+    "probs": {
+     "routine": 0.61,
+     "planning": 0.01,
+     "hard": 0.38
+    },
+    "conf": 0.42,
+    "cost": 1.911e-05,
+    "in_tok": 455
+   },
+   "p17": {
+    "ok": true,
+    "ms": 182.84871100013333,
+    "choice": "routine",
+    "probs": {
+     "routine": 1,
+     "planning": 0,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.8942e-05,
+    "in_tok": 451
+   },
+   "p18": {
+    "ok": true,
+    "ms": 124.63516000025265,
+    "choice": "routine",
+    "probs": {
+     "routine": 0.99,
+     "planning": 0.01,
+     "hard": 0
+    },
+    "conf": 0.98,
+    "cost": 1.9194e-05,
+    "in_tok": 457
+   },
+   "p19": {
+    "ok": true,
+    "ms": 156.0994199999186,
+    "choice": "routine",
+    "probs": {
+     "routine": 0.68,
+     "planning": 0.01,
+     "hard": 0.31
+    },
+    "conf": 0.52,
+    "cost": 1.9824e-05,
+    "in_tok": 472
+   },
+   "p20": {
+    "ok": true,
+    "ms": 151.5015590002804,
+    "choice": "hard",
+    "probs": {
+     "routine": 0.23,
+     "planning": 0,
+     "hard": 0.77
+    },
+    "conf": 0.66,
+    "cost": 2.0412e-05,
+    "in_tok": 486
+   },
+   "p21": {
+    "ok": true,
+    "ms": 130.0650630000746,
+    "choice": "planning",
+    "probs": {
+     "routine": 0.08,
+     "planning": 0.91,
+     "hard": 0.01
+    },
+    "conf": 0.86,
+    "cost": 1.8396e-05,
+    "in_tok": 438
+   },
+   "p22": {
+    "ok": true,
+    "ms": 139.73362399974576,
+    "choice": "planning",
+    "probs": {
+     "routine": 0.02,
+     "planning": 0.93,
+     "hard": 0.05
+    },
+    "conf": 0.89,
+    "cost": 1.8396e-05,
+    "in_tok": 438
+   },
+   "p23": {
+    "ok": true,
+    "ms": 154.63403400008247,
+    "choice": "planning",
+    "probs": {
+     "routine": 0,
+     "planning": 1,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.9362e-05,
+    "in_tok": 461
+   },
+   "p24": {
+    "ok": true,
+    "ms": 130.86682599987398,
+    "choice": "planning",
+    "probs": {
+     "routine": 0,
+     "planning": 1,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.869e-05,
+    "in_tok": 445
+   },
+   "p25": {
+    "ok": true,
+    "ms": 151.9119069998851,
+    "choice": "planning",
+    "probs": {
+     "routine": 0,
+     "planning": 1,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.8942e-05,
+    "in_tok": 451
+   },
+   "p26": {
+    "ok": true,
+    "ms": 213.2191759997113,
+    "choice": "hard",
+    "probs": {
+     "routine": 0.18,
+     "planning": 0.38,
+     "hard": 0.44
+    },
+    "conf": 0.16,
+    "cost": 1.9782e-05,
+    "in_tok": 471
+   },
+   "p27": {
+    "ok": true,
+    "ms": 153.33852599997044,
+    "choice": "hard",
+    "probs": {
+     "routine": 0.08,
+     "planning": 0.44,
+     "hard": 0.48
+    },
+    "conf": 0.22,
+    "cost": 1.9404e-05,
+    "in_tok": 462
+   },
+   "p28": {
+    "ok": true,
+    "ms": 185.27269200012597,
+    "choice": "hard",
+    "probs": {
+     "routine": 0,
+     "planning": 0.31,
+     "hard": 0.69
+    },
+    "conf": 0.53,
+    "cost": 1.9866e-05,
+    "in_tok": 473
+   },
+   "p29": {
+    "ok": true,
+    "ms": 157.70273299995097,
+    "choice": "hard",
+    "probs": {
+     "routine": 0.35,
+     "planning": 0.03,
+     "hard": 0.62
+    },
+    "conf": 0.43,
+    "cost": 1.8816e-05,
+    "in_tok": 448
+   },
+   "p30": {
+    "ok": true,
+    "ms": 137.8623119999247,
+    "choice": "routine",
+    "probs": {
+     "routine": 0.63,
+     "planning": 0.01,
+     "hard": 0.36
+    },
+    "conf": 0.44,
+    "cost": 1.9488e-05,
+    "in_tok": 464
+   },
+   "p31": {
+    "ok": true,
+    "ms": 171.88570500002243,
+    "choice": "hard",
+    "probs": {
+     "routine": 0.1,
+     "planning": 0,
+     "hard": 0.9
+    },
+    "conf": 0.85,
+    "cost": 1.9068e-05,
+    "in_tok": 454
+   },
+   "p32": {
+    "ok": true,
+    "ms": 129.8363989999416,
+    "choice": "hard",
+    "probs": {
+     "routine": 0.12,
+     "planning": 0.01,
+     "hard": 0.87
+    },
+    "conf": 0.8,
+    "cost": 1.8984e-05,
+    "in_tok": 452
+   },
+   "p33": {
+    "ok": true,
+    "ms": 158.74273100007485,
+    "choice": "hard",
+    "probs": {
+     "routine": 0.03,
+     "planning": 0.07,
+     "hard": 0.9
+    },
+    "conf": 0.85,
+    "cost": 1.869e-05,
+    "in_tok": 445
+   },
+   "p34": {
+    "ok": true,
+    "ms": 221.7727859997467,
+    "choice": "hard",
+    "probs": {
+     "routine": 0,
+     "planning": 0,
+     "hard": 1
+    },
+    "conf": 1,
+    "cost": 1.9656e-05,
+    "in_tok": 468
+   },
+   "p35": {
+    "ok": true,
+    "ms": 159.54275500007498,
+    "choice": "hard",
+    "probs": {
+     "routine": 0,
+     "planning": 0,
+     "hard": 1
+    },
+    "conf": 1,
+    "cost": 1.974e-05,
+    "in_tok": 470
+   },
+   "p36": {
+    "ok": true,
+    "ms": 143.4219480001957,
+    "choice": "hard",
+    "probs": {
+     "routine": 0,
+     "planning": 0.02,
+     "hard": 0.98
+    },
+    "conf": 0.97,
+    "cost": 1.9278e-05,
+    "in_tok": 459
+   },
+   "p37": {
+    "ok": true,
+    "ms": 185.8476239999618,
+    "choice": "hard",
+    "probs": {
+     "routine": 0.03,
+     "planning": 0,
+     "hard": 0.97
+    },
+    "conf": 0.96,
+    "cost": 1.9194e-05,
+    "in_tok": 457
+   },
+   "p38": {
+    "ok": true,
+    "ms": 128.3305670003756,
+    "choice": "hard",
+    "probs": {
+     "routine": 0,
+     "planning": 0,
+     "hard": 1
+    },
+    "conf": 1,
+    "cost": 1.89e-05,
+    "in_tok": 450
+   },
+   "p39": {
+    "ok": true,
+    "ms": 123.15222799998082,
+    "choice": "hard",
+    "probs": {
+     "routine": 0,
+     "planning": 0,
+     "hard": 1
+    },
+    "conf": 1,
+    "cost": 1.89e-05,
+    "in_tok": 450
+   },
+   "p40": {
+    "ok": true,
+    "ms": 143.20203499983108,
+    "choice": "planning",
+    "probs": {
+     "routine": 0.03,
+     "planning": 0.65,
+     "hard": 0.32
+    },
+    "conf": 0.48,
+    "cost": 1.8984e-05,
+    "in_tok": 452
+   },
+   "p41": {
+    "ok": true,
+    "ms": 140.54021099991587,
+    "choice": "hard",
+    "probs": {
+     "routine": 0,
+     "planning": 0.01,
+     "hard": 0.99
+    },
+    "conf": 0.98,
+    "cost": 1.9572e-05,
+    "in_tok": 466
+   },
+   "p42": {
+    "ok": true,
+    "ms": 176.58967199986364,
+    "choice": "planning",
+    "probs": {
+     "routine": 0,
+     "planning": 1,
+     "hard": 0
+    },
+    "conf": 1,
+    "cost": 1.8648e-05,
+    "in_tok": 444
+   },
+   "p43": {
+    "ok": true,
+    "ms": 138.08540699983496,
+    "choice": "planning",
+    "probs": {
+     "routine": 0.28,
+     "planning": 0.64,
+     "hard": 0.08
+    },
+    "conf": 0.46,
+    "cost": 1.9194e-05,
+    "in_tok": 457
+   }
+  },
+  "D_generic_ctx": {
+   "p01": {
+    "ok": true,
+    "ms": 144.45985300017128,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.99,
+     "deepseek": 0,
+     "kimi": 0.01,
+     "opus": 0
+    },
+    "conf": 0.99,
+    "cost": 2.1126e-05,
+    "in_tok": 503
+   },
+   "p02": {
+    "ok": true,
+    "ms": 141.92780800021865,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.058e-05,
+    "in_tok": 490
+   },
+   "p03": {
+    "ok": true,
+    "ms": 212.04660000012154,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.0454e-05,
+    "in_tok": 487
+   },
+   "p04": {
+    "ok": true,
+    "ms": 171.36827499962237,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.85,
+     "deepseek": 0.01,
+     "kimi": 0.14,
+     "opus": 0
+    },
+    "conf": 0.8,
+    "cost": 2.0622e-05,
+    "in_tok": 491
+   },
+   "p05": {
+    "ok": true,
+    "ms": 151.8403899999612,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.72,
+     "deepseek": 0.21,
+     "kimi": 0.07,
+     "opus": 0
+    },
+    "conf": 0.63,
+    "cost": 2.079e-05,
+    "in_tok": 495
+   },
+   "p06": {
+    "ok": true,
+    "ms": 187.12917699986065,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.99,
+     "deepseek": 0,
+     "kimi": 0.01,
+     "opus": 0
+    },
+    "conf": 0.99,
+    "cost": 2.1e-05,
+    "in_tok": 500
+   },
+   "p07": {
+    "ok": true,
+    "ms": 162.67530699997224,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.78,
+     "deepseek": 0.01,
+     "kimi": 0.21,
+     "opus": 0
+    },
+    "conf": 0.71,
+    "cost": 2.0958e-05,
+    "in_tok": 499
+   },
+   "p08": {
+    "ok": true,
+    "ms": 179.6212760000344,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.96,
+     "deepseek": 0,
+     "kimi": 0.04,
+     "opus": 0
+    },
+    "conf": 0.95,
+    "cost": 2.1126e-05,
+    "in_tok": 503
+   },
+   "p09": {
+    "ok": true,
+    "ms": 166.74538600000233,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.69,
+     "deepseek": 0.03,
+     "kimi": 0.28,
+     "opus": 0
+    },
+    "conf": 0.59,
+    "cost": 2.0748e-05,
+    "in_tok": 494
+   },
+   "p10": {
+    "ok": true,
+    "ms": 170.64261899986377,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.57,
+     "deepseek": 0.04,
+     "kimi": 0.38,
+     "opus": 0.01
+    },
+    "conf": 0.43,
+    "cost": 2.0412e-05,
+    "in_tok": 486
+   },
+   "p11": {
+    "ok": true,
+    "ms": 260.962871999709,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.0622e-05,
+    "in_tok": 491
+   },
+   "p12": {
+    "ok": true,
+    "ms": 188.32848800002466,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.5,
+     "deepseek": 0.01,
+     "kimi": 0.48,
+     "opus": 0.01
+    },
+    "conf": 0.33,
+    "cost": 2.0244e-05,
+    "in_tok": 482
+   },
+   "p13": {
+    "ok": true,
+    "ms": 162.01267499991445,
+    "choice": "muse",
+    "probs": {
+     "muse": 1,
+     "deepseek": 0,
+     "kimi": 0,
+     "opus": 0
+    },
+    "conf": 1,
+    "cost": 2.0412e-05,
+    "in_tok": 486
+   },
+   "p14": {
+    "ok": true,
+    "ms": 146.55344900029377,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.25,
+     "deepseek": 0.08,
+     "kimi": 0.63,
+     "opus": 0.04
+    },
+    "conf": 0.51,
+    "cost": 2.1714e-05,
+    "in_tok": 517
+   },
+   "p15": {
+    "ok": true,
+    "ms": 162.67459499977122,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.89,
+     "deepseek": 0.02,
+     "kimi": 0.09,
+     "opus": 0
+    },
+    "conf": 0.85,
+    "cost": 2.1252e-05,
+    "in_tok": 506
+   },
+   "p16": {
+    "ok": true,
+    "ms": 129.20046600038404,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.01,
+     "deepseek": 0.14,
+     "kimi": 0.85,
+     "opus": 0
+    },
+    "conf": 0.8,
+    "cost": 2.1126e-05,
+    "in_tok": 503
+   },
+   "p17": {
+    "ok": true,
+    "ms": 165.27573400026085,
+    "choice": "deepseek",
+    "probs": {
+     "muse": 0.07,
+     "deepseek": 0.62,
+     "kimi": 0.31,
+     "opus": 0
+    },
+    "conf": 0.49,
+    "cost": 2.0916e-05,
+    "in_tok": 498
+   },
+   "p18": {
+    "ok": true,
+    "ms": 209.69647900028576,
+    "choice": "deepseek",
+    "probs": {
+     "muse": 0.03,
+     "deepseek": 0.72,
+     "kimi": 0.25,
+     "opus": 0
+    },
+    "conf": 0.63,
+    "cost": 2.2386e-05,
+    "in_tok": 533
+   },
+   "p19": {
+    "ok": true,
+    "ms": 140.92775499966592,
+    "choice": "deepseek",
+    "probs": {
+     "muse": 0.1,
+     "deepseek": 0.76,
+     "kimi": 0.13,
+     "opus": 0.01
+    },
+    "conf": 0.68,
+    "cost": 2.1798e-05,
+    "in_tok": 519
+   },
+   "p20": {
+    "ok": true,
+    "ms": 155.27107699972476,
+    "choice": "muse",
+    "probs": {
+     "muse": 0.37,
+     "deepseek": 0.21,
+     "kimi": 0.31,
+     "opus": 0.11
+    },
+    "conf": 0.16,
+    "cost": 2.2386e-05,
+    "in_tok": 533
+   },
+   "p21": {
+    "ok": true,
+    "ms": 126.4023530002305,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.14,
+     "deepseek": 0.03,
+     "kimi": 0.81,
+     "opus": 0.02
+    },
+    "conf": 0.75,
+    "cost": 2.0454e-05,
+    "in_tok": 487
+   },
+   "p22": {
+    "ok": true,
+    "ms": 263.45351500003744,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.04,
+     "deepseek": 0.01,
+     "kimi": 0.88,
+     "opus": 0.07
+    },
+    "conf": 0.84,
+    "cost": 2.0454e-05,
+    "in_tok": 487
+   },
+   "p23": {
+    "ok": true,
+    "ms": 168.67478099993605,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.01,
+     "deepseek": 0.01,
+     "kimi": 0.96,
+     "opus": 0.02
+    },
+    "conf": 0.95,
+    "cost": 2.1336e-05,
+    "in_tok": 508
+   },
+   "p24": {
+    "ok": true,
+    "ms": 130.6445979998898,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.06,
+     "deepseek": 0.03,
+     "kimi": 0.9,
+     "opus": 0.01
+    },
+    "conf": 0.87,
+    "cost": 2.079e-05,
+    "in_tok": 495
+   },
+   "p25": {
+    "ok": true,
+    "ms": 141.22381800007133,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.89,
+     "opus": 0.11
+    },
+    "conf": 0.85,
+    "cost": 2.2092e-05,
+    "in_tok": 526
+   },
+   "p26": {
+    "ok": true,
+    "ms": 178.2988390000355,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.94,
+     "opus": 0.06
+    },
+    "conf": 0.92,
+    "cost": 2.1798e-05,
+    "in_tok": 519
+   },
+   "p27": {
+    "ok": true,
+    "ms": 175.81736100009948,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0.01,
+     "kimi": 0.94,
+     "opus": 0.05
+    },
+    "conf": 0.92,
+    "cost": 2.142e-05,
+    "in_tok": 510
+   },
+   "p28": {
+    "ok": true,
+    "ms": 168.7106889999086,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0.01,
+     "kimi": 0.92,
+     "opus": 0.07
+    },
+    "conf": 0.89,
+    "cost": 2.1882e-05,
+    "in_tok": 521
+   },
+   "p29": {
+    "ok": true,
+    "ms": 137.97738700031914,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0.03,
+     "kimi": 0.95,
+     "opus": 0.02
+    },
+    "conf": 0.93,
+    "cost": 2.0832e-05,
+    "in_tok": 496
+   },
+   "p30": {
+    "ok": true,
+    "ms": 157.22027899983004,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.02,
+     "deepseek": 0.01,
+     "kimi": 0.95,
+     "opus": 0.02
+    },
+    "conf": 0.93,
+    "cost": 2.1504e-05,
+    "in_tok": 512
+   },
+   "p31": {
+    "ok": true,
+    "ms": 234.99125899979845,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.08,
+     "deepseek": 0.01,
+     "kimi": 0.83,
+     "opus": 0.08
+    },
+    "conf": 0.77,
+    "cost": 2.1084e-05,
+    "in_tok": 502
+   },
+   "p32": {
+    "ok": true,
+    "ms": 224.0855879999799,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.02,
+     "deepseek": 0,
+     "kimi": 0.6,
+     "opus": 0.38
+    },
+    "conf": 0.47,
+    "cost": 2.1e-05,
+    "in_tok": 500
+   },
+   "p33": {
+    "ok": true,
+    "ms": 267.9702530003851,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0.01,
+     "kimi": 0.84,
+     "opus": 0.15
+    },
+    "conf": 0.79,
+    "cost": 2.0706e-05,
+    "in_tok": 493
+   },
+   "p34": {
+    "ok": true,
+    "ms": 127.19493800022974,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.24,
+     "opus": 0.76
+    },
+    "conf": 0.68,
+    "cost": 2.1672e-05,
+    "in_tok": 516
+   },
+   "p35": {
+    "ok": true,
+    "ms": 154.04810899963195,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.06,
+     "opus": 0.94
+    },
+    "conf": 0.92,
+    "cost": 2.1756e-05,
+    "in_tok": 518
+   },
+   "p36": {
+    "ok": true,
+    "ms": 142.86880100007693,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.01,
+     "opus": 0.99
+    },
+    "conf": 0.99,
+    "cost": 2.2302e-05,
+    "in_tok": 531
+   },
+   "p37": {
+    "ok": true,
+    "ms": 133.5175019999042,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0.03,
+     "deepseek": 0.02,
+     "kimi": 0.81,
+     "opus": 0.14
+    },
+    "conf": 0.75,
+    "cost": 2.121e-05,
+    "in_tok": 505
+   },
+   "p38": {
+    "ok": true,
+    "ms": 188.31314499993823,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.33,
+     "opus": 0.67
+    },
+    "conf": 0.56,
+    "cost": 2.0916e-05,
+    "in_tok": 498
+   },
+   "p39": {
+    "ok": true,
+    "ms": 135.35525500037693,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0.01,
+     "kimi": 0.12,
+     "opus": 0.87
+    },
+    "conf": 0.83,
+    "cost": 2.0916e-05,
+    "in_tok": 498
+   },
+   "p40": {
+    "ok": true,
+    "ms": 190.95978599989394,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.89,
+     "opus": 0.11
+    },
+    "conf": 0.85,
+    "cost": 2.1042e-05,
+    "in_tok": 501
+   },
+   "p41": {
+    "ok": true,
+    "ms": 280.8694479999758,
+    "choice": "opus",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.1,
+     "opus": 0.9
+    },
+    "conf": 0.87,
+    "cost": 2.1588e-05,
+    "in_tok": 514
+   },
+   "p42": {
+    "ok": true,
+    "ms": 152.09471999969537,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.91,
+     "opus": 0.09
+    },
+    "conf": 0.88,
+    "cost": 2.1042e-05,
+    "in_tok": 501
+   },
+   "p43": {
+    "ok": true,
+    "ms": 163.4596710000551,
+    "choice": "kimi",
+    "probs": {
+     "muse": 0,
+     "deepseek": 0,
+     "kimi": 0.92,
+     "opus": 0.08
+    },
+    "conf": 0.89,
+    "cost": 2.2302e-05,
+    "in_tok": 531
+   }
+  }
+ }
+}

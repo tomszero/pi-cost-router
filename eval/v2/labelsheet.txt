@@ -1,0 +1,532 @@
+### q001 [followup, 70k, skill=None]
+  SO FAR: Added a slug field to the Article model; migrations written and run.
+npm run lint fix teh warnings pls
+
+### q002 [first, 12k, skill=None]
+rename the `calcTotal` fn in src/cart/pricing.ts to `computeOrderTotal`, only the one callsite in CartSummary.tsx too
+
+### q003 [followup, 120k, skill=None]
+  SO FAR: Fixed the off-by-one in paginate() and verified tests pass.
+ok commit that
+
+### q004 [first, 8k, skill=wayfinder]
+We want to add a background job runner for invoice retries and we're not sure whether to use Celery with Redis or just a database-backed queue with a worker loop. Can you help map out the options and tradeoffs, especially around at-least-once delivery and idempotency? We're on Django 4.2 and the team is small, so we want something we can operate without a dedicated platform person.
+
+I'd also like a rough phased plan so we can ship retries in the next two sprints without blocking on a full queue migration.
+
+### q005 [followup, 70k, skill=implement]
+  SO FAR: Reviewed the webhook route, identified the signature verification code path.
+in src/api/webhooks/stripe.ts the `constructEvent` call is using the wrong secret env var — it reads STRIPE_WEBHOOK_SECRET but the route is for the connect endpoint, should be STRIPE_CONNECT_WEBHOOK_SECRET. fix that and make the 400 path log the sig header presence.
+
+### q006 [followup, 70k, skill=None]
+  SO FAR: Refactored the tax calculator to take a region param; tests updated.
+run the tests again
+
+### q007 [followup, 180k, skill=None]
+  SO FAR: We need a plan to migrate notifications off Kafka to Postgres LISTEN/NOTIFY.
+yeah so we got the notification service w/ 3 consumers already, u think we can just ditch the Kafka hop n have producers write to Postgres LISTEN/NOTIFY? seems like way less infra, pls sanity check that b4 we commit
+
+### q008 [followup, 180k, skill=None]
+  SO FAR: Looked at the auth middleware chain and traced the request context setup.
+Could you walk me through what `resolveTenant` in internal/auth/tenant.go actually does when the header is missing? I want to understand whether it falls back to the default tenant or errors out. Also curious where the middleware is wired up in the router, I couldn't find it. Thanks!
+
+### q009 [first, 3k, skill=None]
+the null check in GetUserByEmail in user_repo.go is inverted, fix it.
+
+### q010 [first, 3k, skill=None]
+Paste from our prod audit log — customer hit an error on checkout, here's the payload we captured:
+
+{
+  "event": "checkout.session.completed",
+  "email": "jane.doe@example.com",
+  "card_last4": "4242",
+  "stripe_key": "sk_live_FAKE51Hxxxxxxxxxxxxxxxxxxxxxx",
+  "amount": 12800,
+  "currency": "usd"
+}
+
+We need to figure out why our webhook handler 500s on this but works on test cards. Anonymize the PII first, then trace the handler in src/webhooks/checkout.ts and tell me what's choking.
+
+### q011 [first, 50k, skill=implement]
+rename the `Account` struct to `CustomerAccount` across services/billing, api/, and the shared types package (think ~11 files).
+
+### q012 [first, 60k, skill=code-review]
+I've got a PR that's gotten a bit large — about 2,400 lines across 38 files in the payments service, mostly the new refund reconciliation flow. Could you review it with an eye for correctness and any obvious concurrency issues around the ledger locking? I'm mainly worried about the retry path not being idempotent. The diff is at branch `feat/refund-recon`.
+
+### q013 [first, 3k, skill=None]
+change the retry log msg in lib/http/retry.ts from 'retrying...' to say how many attempts left
+
+### q014 [followup, 180k, skill=None]
+  SO FAR: Debugging duplicate ledger entries on webhook retries; found applyDoubleEntry in the write path.
+in pkg/payments/ledger.go can u explain what `applyDoubleEntry` does with the idempotency key — does it dedupe before or after the balance update? need to know for the retry fix
+
+### q015 [first, 20k, skill=None]
+the docker build is slow as hell in CI, can you make it cache the deps layer properly? also pin the node base image
+
+### q016 [first, 2k, skill=None]
+Should we split the monolith or just modularize first?
+
+### q017 [first, 15k, skill=None]
+app won't start, getting this:
+
+  File "/app/main.py", line 3, in <module>
+    from app.routers import users
+ModuleNotFoundError: No module named 'app.routers'
+
+whats up
+
+### q018 [first, 3k, skill=None]
+Hey, need help with an incident. Our support lead forwarded a customer ticket where the customer got another customer's order confirmation email, so we have a real PII leak on the email dispatch path. I pulled the relevant send from our logs:
+
+2024-06-11T14:32:07.918Z INFO  email-dispatcher [order-88213] sending confirmation to "jane.doe@example.com" (customer_id=cus_FAKE9x2k1), smtp_user="AKIAFAKEKEY123456" smtp_pass="wJalrFAKEsecretEXAMPLEKEY"
+2024-06-11T14:32:07.920Z INFO  email-dispatcher [order-88213] resolved template order_confirmation_v3
+
+The order_id 88213 belongs to a different customer, so I think the template context is being cached across requests. Can you help me (1) scrub these credentials and PII out of the codebase and any committed log fixtures, and (2) trace where the template context gets built in services/email/dispatcher.py so I can confirm the cache leak? The SMTP creds above are the ones currently in our staging env file, so please treat them as live and rotate-worthy.
+
+### q019 [first, 3k, skill=None]
+add a test for the `applyDiscount` fn, i think it has a bug with negative quantities anyway
+
+### q020 [followup, 180k, skill=implement]
+  SO FAR: Added discount helper and tests; reviewing edge cases now.
+There's a small bug in the `applyDiscount` helper in src/pricing/discount.ts — when quantity is exactly 0 it still divides by zero and returns NaN. Could you fix that and make sure the unit test in discount.test.ts covers the zero case? I'd rather it return 0 than throw. Thanks!
+
+### q021 [followup, 180k, skill=None]
+  SO FAR: Investigating the flaky invoice reminder spec.
+in app/services/invoice_reminder.rb the `days_overdue` is using Date.today but the spec stubs Dates with Timecop, switch it to Date.current so the test stops flaking
+
+### q022 [followup, 40k, skill=implement]
+  SO FAR: Migrating linting from flake8 to ruff across the repo.
+update .github/workflows/ci.yml and pyproject.toml — bump the ruff pin to 0.5.x and drop the legacy flake8 config, we're fully on ruff now. also add the new `test-integration` job to the required checks in the workflow.
+
+### q023 [first, 6k, skill=None]
+fix typo in README: 'recieve' -> 'receive', only line 42
+
+### q024 [followup, 180k, skill=None]
+  SO FAR: Renamed Account to CustomerAccount; now migrating remaining callers in billing and API modules.
+Now that the account rename is done, I'd like to also migrate the remaining callers of the old `AccountManager` API over to the new `CustomerAccountRepository` interface. That touches roughly six modules under services/billing and api/v1, plus the shared types package. Could you go through each one and update the constructor wiring and the imports? Please keep the public method names the same so the other teams don't have to change anything. Let me know if you hit any that look like they need a real behavior change rather than a mechanical rename.
+
+### q025 [followup, 180k, skill=None]
+  SO FAR: Deploying the new worker to staging; it crashes on startup.
+The staging worker won't come up, it's dying with this on boot:
+
+  File "/srv/app/worker.py", line 8, in <module>
+    REDIS_URL = os.environ["REDIS_URL"]
+KeyError: 'REDIS_URL'
+
+I'm pretty sure I set it but maybe in the wrong place. Could you take a look at the worker config and the systemd unit to see where it's supposed to come from? I don't want to just hardcode it in the file.
+
+### q026 [followup, 40k, skill=None]
+  SO FAR: Added unit tests for the invoice line total helper in billing/invoice_test.go.
+now write the same kind of test for calculateProRataRefund in refunds.ts
+
+### q027 [first, 2k, skill=None]
+the retry log in src/queue/worker.ts says attempt but it's actually the retry count, rename it to retryCount
+
+### q028 [followup, 120k, skill=None]
+  SO FAR: Fixed the CSV export job to coerce 'N/A' strings to null before writing parquet.
+2024-11-08T14:22:09.881Z ERROR worker/export: job 8f2a failed
+Traceback (most recent call last):
+  File "/app/worker/export_job.py", line 88, in run
+    df.to_parquet(dest)
+  File "/usr/local/lib/python3.11/site-packages/pandas/core/frame.py", line 2827, in to_parquet
+    return parquet_writer.write(df)
+  File "/usr/local/lib/python3.11/site-packages/pyarrow/parquet/core.py", line 1203, in write
+    self.writer.write_table(table, row_group_size=row_group_size)
+pyarrow.lib.ArrowInvalid: Could not convert 'N/A' with type str: tried to convert to int64
+
+ok so that's the second job type, same thing as before
+
+### q029 [first, 30k, skill=diagnosing-bugs]
+checkout flow dies on prod with this, but the trace is all amazon pay sdk internals so the real problem is probably one of ours upstream. can you hunt it down?
+
+2024-10-02 09:14:33,551 ERROR [checkout-service] c.m.payment.AmazonPayHandler - capture failed
+java.lang.NullPointerException: Cannot invoke "com.amazon.pay.types.Currency.getAmount()" because "currency" is null
+	at com.amazon.pay.response.model.AuthorizationDetails.<init>(AuthorizationDetails.java:142)
+	at com.amazon.pay.response.parser.AuthorizeResponseParser.parse(AuthorizeResponseParser.java:88)
+	at com.marketplace.payment.AmazonPayHandler.capture(AmazonPayHandler.java:203)
+	at com.marketplace.payment.PaymentRouter.capture(PaymentRouter.java:117)
+	at com.marketplace.checkout.OrderFinalizer.complete(OrderFinalizer.java:64)
+	at com.marketplace.checkout.CheckoutController.submit(CheckoutController.java:41)
+
+### q030 [first, 15k, skill=None]
+this test fails intermittently in CI but passes locally every time. the frame it points at is just the await so i dont think thats really where it is
+
+  ● AuthService › refreshSession › rotates the token
+
+    expect(received).toBe(expected)
+
+    Expected: "tok_9f3ac1"
+    Received: "tok_9f3ac1_old"
+
+      at Object.<anonymous> (src/auth/authService.test.ts:142:28)
+      at processTicksAndRejections (node:internal/process/task_queues:95:5)
+
+### q031 [first, 4k, skill=None]
+DeprecationWarning: `client.query` is deprecated, use `client.execute` instead
+  at Pool.query (lib/db/pool.js:214:13)
+  at UserRepo.findById (services/user/repo.js:31:18)
+  at Object.getProfile (routes/profile.js:12:9)
+
+i need to swap every .query( call over to the new execute signature. probably ~60 call sites across the services folder, some take params arrays some dont
+
+### q032 [followup, 20k, skill=None]
+  SO FAR: Implemented the CSV export and got the worker tests green.
+run the linter and fix whatever comes up
+
+### q033 [first, 3k, skill=research]
+JIRA-4471 - we're seeing elevated latency on the /v2/search endpoint and I suspect the new caching layer is the cause, though I haven't confirmed it. Could you dig into how the cache invalidation works and whether the TTL values look sensible for our access patterns? Once you have a theory, please write it up so I can share it with the platform team before we touch anything.
+
+### q034 [first, 20k, skill=tdd]
+write failing tests first for parseAmountRange in src/format/parse.ts, cover the empty-string and reversed-range cases before touching the impl
+
+### q035 [followup, 120k, skill=None]
+  SO FAR: Three attempts at fixing the flaky retry test have all failed, each fix broke something else.
+we've been going in circles, step back and think about this fresh
+
+### q036 [first, 60k, skill=code-review]
+Backstory: we're splitting the monolith orders service out into its own module before the Q1 freeze, and this PR is the first big chunk. It's mostly moving code but there's a bit of actual logic change around how shipping estimates get calculated, which is the part I care about.
+
+The diff is about 2,400 lines across 37 files - lots of deletions from the old location and additions in the new one, so expect a lot of noise. Please focus on the shipping estimate logic and anything that changes behavior rather than the file moves themselves. The team is four people and none of us has touched this module in about eight months, so outside eyes would help.
+
+I've left the PR at github.com/fake-org/shipping-service/pull/812 if you can pull it, otherwise the patch is in /tmp/shipping-split.diff.
+
+### q037 [first, 20k, skill=None]
+need to backfill account_balance_cents on 12m rows in prod, and our ledger totals are already drifting by a few cents on some accounts. whats the safest way, dont want to lock the table
+
+### q038 [first, 25k, skill=None]
+I'm onboarding onto the payments service next sprint and I keep hitting a helper called `settlementWindow` that I can't make sense of. It seems to take a merchant timezone and a cutoff hour and return something, but I'm not sure what the returned dates actually mean or whether they're inclusive.
+
+Could you walk me through what it does and where it's used? Also, if there's a second implementation of similar logic somewhere else in the repo, I'd like to know, because I have a feeling there's duplication we've been living with.
+
+### q039 [first, 80k, skill=None]
+rename the FeatureFlags class to FlagClient across the whole repo, 8 files i think, and the module path changes too
+
+### q040 [first, 80k, skill=implement]
+We're moving our config loading off the old `ConfigLoader` singleton onto the new dependency-injected `AppConfig` provider, and it's been deferred twice already so I'd like to get it done properly this time.
+
+Right now about 11 modules import `ConfigLoader` directly - auth, mailer, the three queue workers, the HTTP handlers, and a few utility modules. The new provider is already wired up in `app/bootstrap.ts` and passed through the container, so the work is mostly threading it into constructors and removing the direct imports.
+
+Please don't change behavior while you're in there - if something looks like it should be refactored further, leave it and note it for me. The existing tests should all still pass when you're done; if any test needs updating just to construct the new dependency, that's fine, but I don't want test expectations changed.
+
+### q041 [first, 60k, skill=improve-codebase-architecture]
+where should we start - what are the highest-leverage architecture improvements in this codebase right now?
+
+### q042 [first, 40k, skill=None]
+We're adding Google OAuth sign-in to the customer portal next week and I want it done carefully. The current auth is email+password with sessions stored in Redis, and I'd rather not rip that out - the OAuth path should create or link a user and then just mint the same session we already issue, so downstream code doesn't need to know the difference.
+
+The tricky part is account linking. If someone signs in with Google using an email that already has a password account, we need to decide whether to auto-link. My instinct is to link only if the email is verified on both sides, and otherwise send them through the normal login to prove ownership first. Please implement that, and make sure the OAuth state parameter is validated properly - we had a CSRF scare on another service last year.
+
+Also the callback needs to handle the case where Google returns no email (it happens with some workspace configs) without a 500. Tests for the linking branches would be great.
+
+### q043 [first, 30k, skill=None]
+2024-09-17T11:03:44.219Z  WARN  [Nest] 21871  - SchedulerService  queue job stalled
+Error: Connection lost: The server closed the connection.
+    at /app/node_modules/mysql2/lib/connection.js:808:13
+    at Socket.<anonymous> (/app/node_modules/mysql2/lib/connection.js:92:10)
+    at Socket.emit (node:events:519:35)
+    at TCP.<anonymous> (node:net:766:12)
+    at SchedulerService.flushPending (/app/dist/scheduler/scheduler.service.js:114:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+
+this smells like the pool, not the scheduler, can you look
+
+### q044 [first, 8k, skill=None]
+Could you take a quick look at why the app won't boot locally? It was working yesterday and I haven't changed much, just pulled the latest. This is what I get:
+
+Traceback (most recent call last):
+  File "manage.py", line 22, in <module>
+    execute_from_command_line(sys.argv)
+  File "/app/venv/lib/python3.12/site-packages/django/core/management/__init__.py", line 442, in execute_from_command_line
+    utility.execute()
+  File "/app/venv/lib/python3.12/site-packages/django/db/migrations/executor.py", line 103, in migrate
+    raise OperationalError(f"relation \"orders_order\" does not exist")
+django.db.utils.OperationalError: relation "orders_order" does not exist
+
+I'm pretty sure it's something small on my end but I can't spot it.
+
+### q045 [first, 8k, skill=wayfinder]
+we need to get the notification fan-out rework planned out, it's been sitting in the backlog and keeps getting half-done. map out the pieces and the order to do them in
+
+### q046 [first, 8k, skill=tdd]
+PROD-2291, add tests for the inventory reservation expiry sweeper before i refactor it
+
+### q047 [first, 10k, skill=None]
+I've been asked to review the session handling in our internal admin tool before we open it to the support team, and I'd like a second opinion. The current design issues a signed cookie with a 30-day expiry and no server-side revocation, and I'm worried that's not good enough once more people have access. There's also a hand-rolled token comparison in the CSRF check that I suspect isn't constant-time.
+
+Could you look at how sessions and tokens are handled end to end and tell me where the real risks are? I'm most interested in revocation and whether the cookie signing is being done safely. I don't need a full pen-test, just a focused read of the auth path.
+
+### q048 [first, 25k, skill=code-review]
+can u review the upload endpoint pls, worried its SSRF-y - it takes a URL from the client and fetches it server side w/ no allowlist. also check the deserialization in the import flow while ur in there
+
+### q049 [first, 25k, skill=implement]
+We need the role-based permissions for the new billing console before the finance team gets access. Right now everyone with an account can see every invoice and change plan settings, which is obviously not going to fly.
+
+The roles are roughly: viewer (read invoices), billing-admin (change plans, issue refunds), and owner (everything plus manage other users' roles). Owners should be the only ones who can grant the billing-admin or owner role, and nobody should be able to demote themselves into a lockout. The permission checks should live in one place - we've had scattered `if user.role === ...` checks bite us before.
+
+Please also make sure the refund endpoint is locked down to billing-admin and up, and log every role change with who did it. I'd like tests for the self-lockout case and the escalation case specifically.
+
+### q050 [followup, 140k, skill=None]
+  SO FAR: Fixed the parquet export coercion and the flaky auth token rotation test; both green now.
+Sorry to keep pestering you - could you explain what the `reconcileBatch` function in workers/batch.ts actually does? I can follow the loop but I lose the thread on what the second pass is for. And if you happen to know where the retry backoff schedule is defined, that would save me a search. No changes needed, I just want to understand it before I touch anything nearby.
+
+### q051 [followup, 20k, skill=None]
+  SO FAR: Built a Fastify orders endpoint and ran it locally; wiring up client calls now.
+hmm getting a weird one now. was trying to hit the local api and it just refuses to connect:
+
+Error: connect ECONNREFUSED 127.0.0.1:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1595:16)
+
+I'm pretty sure the server's supposed to be on 3000, right? did we change the port somewhere and I missed it?
+
+### q052 [followup, 150k, skill=None]
+  SO FAR: Traced order creation through inventory reservation and the Stripe webhook handler.
+Given all the ordering-service and payment-service pieces we've looked at, walk me through the full checkout flow end to end and where it can break.
+
+### q053 [first, 15k, skill=None]
+We're moving from the old `getUserById(id)` helper to the new `usersRepo.findOne({ id })` pattern. Could you update all the call sites across the codebase? I counted roughly 40 of them spread across the api, jobs, and admin modules. Please keep the behavior identical and run the test suite afterward so we know nothing broke. If any call site is doing something unusual with the result, flag it for me instead of guessing.
+
+### q054 [followup, 70k, skill=None]
+In src/billing/invoice_service.py, explain what reconcile_ledger() actually does and where the rounding correction kicks in.
+
+### q055 [first, 3k, skill=triage]
+Ticket FARM-412. Customer reports the prescription refill reminder job is sending duplicate SMS to about 3% of patients. Our team owns the notifications service. Please triage: figure out the likely cause, whether it's a regression from the scheduler change last sprint, and what the fix scope looks like. Don't change code yet, just give me a breakdown I can take to standup.
+
+### q056 [followup, 40k, skill=None]
+  SO FAR: Refactored the ingest worker to use the new retry policy and confirmed tests pass.
+Good, that matches what I expected. Now the boring part — can you update the changelog with everything we just did and bump the patch version in Cargo.toml? Nothing fancy, just a bullet list under Unreleased that I can clean up later.
+
+### q057 [followup, 140k, skill=tdd]
+  SO FAR: Reviewed the late-fee calculation and confirmed the grace-period logic.
+The `calculate_late_fee` function in billing/late_fees.py has no test coverage and I'd like to fix that. Could you write a few unit tests covering the normal case, the grace-period edge at exactly 0 days, and the cap on maximum fee? Please follow the existing pytest style in the tests/ directory rather than introducing a new pattern. If the existing behavior looks wrong while you're in there, just note it in a comment instead of changing it.
+
+### q058 [first, 3k, skill=None]
+Update .github/workflows/ci.yml so the test job uses actions/setup-node@v4 and caches npm. Also pin the postgres service image to postgres:16.4 in .github/workflows/ci.yml.
+
+### q059 [first, 6k, skill=None]
+Here's a webhook we got from Stripe that's failing to verify, can you figure out why? payload: {"id":"evt_FAKE123","type":"payment_intent.succeeded","data":{"object":{"id":"pi_FAKE","amount":4999,"customer":"cus_FAKE","email":"jane.doe@example.com"}}} and the endpoint secret in our staging .env is whsec_FAKE_DO_NOT_USE_REAL.  it returns 400 every time
+
+### q060 [first, 20k, skill=wayfinder]
+I want to add a cache layer in front of the product catalog service, probably Redis, but I'm not sure whether it should sit in the service or be a separate sidecar. Can you map out the options and trade-offs before we write anything? The catalog is read-heavy and staleness of a few minutes is acceptable for most fields, though price and stock need to be fresher. I'd like a recommendation at the end rather than just a list.
+
+### q061 [followup, 40k, skill=None]
+  SO FAR: Renamed the lib/utils folder to lib/shared and fixed imports across the dashboard module.
+tests pass but the build is broken now:
+
+ERROR in ./src/pages/Dashboard.tsx:14:23
+TS2307: Cannot find module '@/lib/analytics' or its corresponding type declarations.
+  12 | import { track } from '@/lib/analytics';
+     |                       ^^^^^^^^^^^^^^
+
+Found 1 error in 3 files.
+
+same fix as before?
+
+### q062 [first, 3k, skill=implement]
+getting this when docker build runs:
+
+#12 [build 5/6] RUN npm ci --omit=dev
+#12 0.412 npm ERR! code ERESOLVE
+#12 0.415 npm ERR! ERESOLVE unable to resolve dependency tree
+#12 0.418 npm ERR! While resolving: api@1.4.0
+#12 0.419 npm ERR! Found: react@18.3.1
+#12 0.421 npm ERR! Could not resolve dependency:
+#12 0.421 npm ERR! peer react@"^17.0.0" from react-helmet@6.1.0
+#12 0.423 npm ERR! Fix the upstream dependency conflict
+
+can you sort out the Dockerfile / deps so the build stops choking on this?
+
+### q063 [first, 12k, skill=None]
+seeing this in the logs and it's bugging me:
+
+2024-11-08T14:22:01.331Z WARN  [orders] retry attempt 1/3 failed: socket hang up
+2024-11-08T14:22:01.902Z WARN  [orders] retry attempt 2/3 failed: socket hang up
+2024-11-08T14:22:01.904Z INFO  [orders] giving up on request
+
+the message says 'giving up' but really it's just exhausted retries — can you fix that log line in src/orders/retry.ts? small thing.
+
+### q064 [first, 25k, skill=None]
+Find where the feature flag for the new checkout is evaluated. Look in src/flags/index.ts and src/checkout/Entry.tsx and tell me which one actually gates the render.
+
+### q065 [first, 6k, skill=None]
+We need to scrub a production export before it goes to the analytics vendor. I've pulled a sample here — it's real user data so please don't do anything with it beyond anonymizing this file. You'll see fields like email, phone, full_name, and a stripe_customer_id; the customer ids we can keep since they're opaque, but email and phone must be hashed or masked. Example rows look like {"email":"jane.doe@example.com","phone":"+15555550123","full_name":"Jane Doe","stripe_customer_id":"cus_FAKE"}.
+
+There are about 80k rows in the full export, this is just 50 for testing. I want a script I can run over the whole thing that's idempotent so re-running doesn't double-hash anything. Legal is waiting on this so a simple, auditable approach is better than clever.
+
+### q066 [first, 6k, skill=None]
+yo can u rename `getUsr` to `getUser` in src/api/user.ts? whole team keeps typoing it lol, pls don't touch anything else
+
+### q067 [first, 6k, skill=None]
+Small one: in the settings screen the button label still says 'Save Changes' but design has asked for 'Update Profile'. It's just in src/components/SettingsFooter.tsx. Could you change the label and update the one snapshot test that references it? Nothing else should need to move. Thanks!
+
+### q068 [first, 8k, skill=implement]
+POL-2293 — add the missing audit trail on refund approval, should be quick, you know the spots.
+
+### q069 [followup, 70k, skill=None]
+  SO FAR: Added input validation guards to the login and signup handlers.
+Same treatment for src/handlers/webhooks.rs and src/handlers/uploads.rs, then run cargo test again.
+
+### q070 [first, 40k, skill=implement]
+TICKET-8841. We need to add idempotency keys to the POST /v1/transfers endpoint. Background: finance noticed a handful of duplicate transfers last month when clients retried after timeouts, and they want this closed before the next audit. The contract we agreed on is a client-supplied `Idempotency-Key` header, stored for 24h, and a repeat key returns the original response with a 200 instead of reprocessing.
+
+The transfers service is in services/transfers, written in Go with Postgres. There's a middleware layer in internal/http/middleware that other services already use, so check whether we can reuse the existing idempotency middleware or need a variant. Scope this to the transfers endpoint only for now — don't roll it out to deposits yet. Please don't touch the schema without flagging it first, migrations go through a separate review.
+
+### q071 [first, 30k, skill=diagnosing-bugs]
+We've got a deadlock that shows up maybe once every few thousand checkouts under load, and only in production — never reproduced locally. Two goroutines seem to be grabbing the inventory reservation lock and the wallet balance lock in opposite orders. I tried adding a retry but it just masks it and makes the tail latency worse. Could you help me find the actual lock-ordering problem and propose a fix? I'd rather understand the race than paper over it.
+
+### q072 [followup, 180k, skill=None]
+  SO FAR: Renamed the GetUser helper to FetchUser across the api package and fixed compile errors.
+ok now do the same rename across the rest of the handlers, should be another ~30 or so files.
+
+### q073 [first, 90k, skill=code-review]
+review the PR for the payments refactor, ~1400 lines across 22 files
+
+### q074 [first, 50k, skill=None]
+hit this while migrating the auth calls:
+
+Traceback (most recent call last):
+  File "/app/api/views/orders.py", line 88, in create_order
+    user = get_current_user(request)
+  File "/app/api/auth.py", line 41, in get_current_user
+    payload = jwt.decode(token, settings.SECRET_KEY, algorithms=["HS256"])
+  File "/usr/local/lib/python3.11/site-packages/jwt/api_jwt.py", line 210, in decode
+    raise InvalidTokenError("Signature verification failed")
+jwt.exceptions.InvalidSignatureError: Signature verification failed
+
+we're moving from PyJWT to python-jose across the auth package, orders, and the middleware — 6 files I think. can you finish the migration so this stops happening?
+
+### q075 [followup, 70k, skill=None]
+  SO FAR: Bumped the version to 2.3.1 and fixed the flaky pagination test in the reports module.
+changelog too while you're at it, then commit it all together
+
+### q076 [first, 5k, skill=None]
+run `npm run lint` in packages/web and just auto-fix whatever it flags (eslint --fix), then run vitest for src/api/client.test.ts and tell me if it's green
+
+### q077 [first, 50k, skill=None]
+Our OrderFulfillment worker deadlocks maybe 1 in 500 runs under load, and I've already tried bumping the connection pool and adding retries but it keeps happening.
+
+### q078 [followup, 70k, skill=None]
+  SO FAR: Wrapped login handler errors in internal/auth/login.go and confirmed tests pass; user approved the pattern.
+Thanks — that wrapper looks good. Quick background before the next step: I'm on the platform team and we own the shared `internal/auth` package that four services pull in, so anything we change there ripples across Billing, Orders, Notifications and the gateway. The PR reviewers are strict about keeping the exported surface identical, so please don't touch signature names even if they feel clunky.
+
+Now do the same wrapping pattern for the token refresh path in `internal/auth/refresh.go` that you just did for the login handler. Then run `go test ./internal/auth/...` again and paste the summary. After that's green, update CHANGELOG.md under the Unreleased section and bump the module to v1.14.0.
+
+### q079 [followup, 140k, skill=None]
+  SO FAR: User is looking at flaky webhook delivery and asked where retries happen.
+Where's the actual retry/backoff logic for the payment webhook sender implemented?
+
+### q080 [first, 12k, skill=None]
+Small one for you. We renamed the product internally from 'Credits' to 'Wallet Balance' and the design team is tired of seeing the old word in the UI. In `src/components/BalanceCard.tsx` there's a const `CREDITS_LABEL` set to 'Credits' — change that string to 'Wallet Balance' and update the one test that asserts on it in `BalanceCard.test.tsx`. Don't rename the variable itself, we have a ticket for the full rename later and I don't want to churn the diff.
+
+### q081 [first, 15k, skill=None]
+Traceback (most recent call last):
+  File "/app/orders/serializers.py", line 88, in validate_customer
+    cust = customer_service.fetch(payload["customer_id"])
+  File "/app/orders/services/customer_service.py", line 41, in fetch
+    return client.get_customer(cid)
+  File "/app/lib/api_client.py", line 17, in get_customer
+    return self._session.get(f"/customers/{cid}").json()
+AttributeError: 'CustomerClient' object has no attribute '_session'
+
+We're partway through migrating from raw requests to httpx across like 7 files and I think some of the old attribute names are still lying around. Can you finish the migration?
+
+### q082 [followup, 20k, skill=None]
+  SO FAR: We finished wiring up the invoice totals endpoint and now the user wants coverage for the money rounding helper.
+the rounding helper in the billing utils needs a test, it keeps doing weird stuff on .5 values i think
+
+### q083 [followup, 180k, skill=None]
+  SO FAR: Fixed the empty-cart checkout bug in services/checkout.py and added a regression test; tests passed once already.
+ok run `pytest tests/test_checkout.py -x` again and if it passes, commit everything in the checkout/ dir with a message like 'fix: handle empty cart on checkout'
+
+### q084 [followup, 20k, skill=None]
+  SO FAR: User confirmed the shared money formatter and asked for a repo-wide codemod sweep.
+The l10n team flagged that we're hardcoding 'USD' in a bunch of places and it breaks for our EU tenants. Context: the finance squad owns currency formatting and we've agreed the formatter lives in `lib/money/format.ts`, so every call site should go through it instead of `new Intl.NumberFormat(..., { currency: 'USD' })` sprinkled inline.
+
+Please do a sweep — I counted roughly 40 occurrences across maybe 25 files in `app/` and `components/`. Replace them all with the shared `formatMoney(amount, tenant.currency)` helper, add the import where needed, and leave a short list of files you touched at the end so I can sanity-check before review.
+
+### q085 [first, 20k, skill=tdd]
+jira FIN-2231 - add a test for the retry policy on failed payouts before i touch the impl
+
+### q086 [followup, 100k, skill=None]
+  SO FAR: We refactored src/handlers/refund.ts earlier and now the build is failing.
+> api@1.3.0 build
+> tsc -p tsconfig.build.json
+
+src/handlers/refund.ts:42:19 - error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+
+src/handlers/refund.ts:57:7 - error TS2304: Cannot find name 'logger'.
+
+Found 2 errors.
+
+can u fix these so the build passes
+
+### q087 [first, 3k, skill=None]
+Hey, I'm trying to run the inventory service locally and it keeps blowing up on startup. I copied the .env.example over to .env and started postgres with docker compose, so I think the infra side is fine. Here's what it prints:
+
+Error: connect ECONNREFUSED 127.0.0.1:5433
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1595:16)
+
+Would you take a look and tell me what I've got wrong? My guess is it's something dumb on my end.
+
+### q088 [first, 15k, skill=diagnosing-bugs]
+this test fails but the assertion it points at is fine, the real problem is upstream somewhere - can you dig in?
+
+### q089 [followup, 40k, skill=None]
+  SO FAR: We fixed the percentage vs fixed discount logic in pricing.py; one rounding assertion still off.
+FAILED tests/test_orders.py::test_apply_discount - AssertionError: Decimal('9.99') != Decimal('10.00')
+assert Decimal('9.99') == Decimal('10.00')
+ +  where Decimal('9.99') = apply_discount(Decimal('10.00'), 'TENOFF')
+
+1 failed, 47 passed in 2.31s
+
+run the whole suite again after you look at this, i want to make sure nothing else broke
+
+### q090 [followup, 70k, skill=None]
+  SO FAR: Tax total mismatch in checkout; user suspects currency conversion ordering rather than the tax service.
+The checkout flow test is failing on the total, and the team that owns the tax calc swears their service is returning the right numbers. I pulled the trace and the error surfaces in our serializer but I'm not convinced it's us. My suspicion is the currency conversion happens at the wrong step — we convert before applying the promo, and the tax service returns everything in cents but assumes amounts are already in the display currency. Could you follow the flow from `checkout/views.py` through `pricing/convert.py` and confirm where it actually goes wrong? I'd rather fix the real cause than patch the assertion.
+
+### q091 [followup, 40k, skill=None]
+  SO FAR: We've been looking at the profile settings upload flow and the user hit the size limit.
+the avatar upload rejects pngs over 2mb, limit const is in config/upload.go, bump it to 5mb pls
+
+### q092 [followup, 70k, skill=None]
+  SO FAR: Investigating the avatar upload rejection; traced it to config/upload.go max size constant.
+We got a support ticket: users in the EU can't save their profile photo, it errors with 'file too large' even for a 1.8MB jpeg. Turns out the limit in `config/upload.go` is 2MB and marketing's new camera dumps are bigger than that. The mobile team also mentioned their client compresses to 4MB max, so bumping our server limit to 5MB lines up with them. Please change the constant, and while you're in there make the error message say the actual limit instead of a hardcoded '2MB' string so we stop drifting.
+
+### q093 [followup, 180k, skill=None]
+  SO FAR: We finished the dependency upgrade to Node 20 and just need the CI image updated.
+the CI workflow still installs node 18, we're on 20 everywhere now, can you bump .github/workflows/ci.yml
+
+### q094 [followup, 150k, skill=None]
+  SO FAR: Traced 503s from inventory-svc through the warehouse client to a stale circuit breaker config.
+Relevant trace:
+
+2024-06-11T09:14:22.881Z ERROR [inventory-svc] request failed status=503
+    at /app/src/clients/warehouse.ts:88:13
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+  context: { sku: 'TS-4410', attempt: 3, target: 'warehouse-api' }
+2024-06-11T09:14:22.882Z WARN  [inventory-svc] circuit breaker OPEN for warehouse-api
+
+Given everything we've dug through across the inventory service and the warehouse client today, write me up how a stock check request actually flows end to end — which services it touches, where the breaker sits, and where the 503 originates. I need it for the design doc before Thursday.
+
+### q095 [first, 30k, skill=diagnosing-bugs]
+profile avatar still shows old pic after upload, guess its a cache thing in user_controller.rs
+
+### q096 [first, 6k, skill=None]
+thinking abt splitting the monolith's notifications into its own service - email, sms, push all tangled up in the same module rn. pros/cons vs just extracting a worker?
+
+### q097 [followup, 150k, skill=None]
+  SO FAR: Explored notification delivery paths across email, SMS and push; compared extracting a service vs a worker.
+So given all that, what's your recommendation — keep it in-process behind the queue or extract it?
+
+### q098 [followup, 140k, skill=None]
+  SO FAR: We fixed the slug collision bug in the blog post publishing flow; user wants coverage on slugify.
+add a test for the `slugify` fn in the blog utils, cover the unicode case we hit
+
+### q099 [followup, 20k, skill=None]
+  SO FAR: Renamed the dashboard preferences components to settings; user wants the same on the settings page.
+k do the same rename for the settings page pls, then commit the lot w/ msg 'refactor: rename preferences -> settings'
+
+### q100 [followup, 100k, skill=None]
+  SO FAR: We fixed the auth middleware token refresh earlier; now investigating the CSV export pagination bug.
+Thanks for the earlier help with the auth middleware. Now I'm looking at the export button on the reports page — it downloads an empty CSV for reports with more than one page of rows, though the first page exports fine. The bug seems to live in `reports/csv_export.py` around the pagination handling. Would you take a look and fix it? Please add a small test with a two-page report so it doesn't regress.

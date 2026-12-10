@@ -1,0 +1,784 @@
+{
+ "q001": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "Mechanical lint-fix follow-up; the 70k context doesn't matter since the task is just running lint and fixing warnings.",
+  "cost": 0.000669377,
+  "out_tokens": 48
+ },
+ "q002": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "A simple, localized rename of a function and its single callsite across two files is a mechanical task with shallow reasoning.",
+  "cost": 0.0024336,
+  "out_tokens": 47
+ },
+ "q003": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "Mechanical follow-up to commit an already-fixed and verified change; large context does not change the trivial new request.",
+  "cost": 0.0024066,
+  "out_tokens": 46
+ },
+ "q004": {
+  "label": "kimi",
+  "acceptable": [],
+  "reason": "Wayfinder planning request comparing queue architectures, delivery/idempotency tradeoffs, and a phased implementation plan.",
+  "cost": 0.0025488,
+  "out_tokens": 44
+ },
+ "q005": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "A local, mechanical env-var rename plus a small logging tweak in one known file, with errors cheap to spot.",
+  "cost": 0.00279,
+  "out_tokens": 46
+ },
+ "q006": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "Mechanical follow-up to run tests again; large session context does not change the trivial nature of the request.",
+  "cost": 0.002668,
+  "out_tokens": 45
+ },
+ "q007": {
+  "label": "kimi",
+  "acceptable": [
+   "opus"
+  ],
+  "reason": "Architecture sanity check of a Kafka-to-LISTEN/NOTIFY migration with delivery-semantics tradeoffs, needing synthesis over a large session context.",
+  "cost": 0.00075936,
+  "out_tokens": 62
+ },
+ "q008": {
+  "label": "muse",
+  "acceptable": [
+   "kimi"
+  ],
+  "reason": "Read-only explanation of a known function and locating router wiring is shallow, and the large context is not required for the answer.",
+  "cost": 0.002884,
+  "out_tokens": 56
+ },
+ "q009": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "A single inverted null check in one named function is a trivial local fix that tests or a quick read will verify.",
+  "cost": 0.00303422,
+  "out_tokens": 46
+ },
+ "q010": {
+  "label": "deepseek",
+  "acceptable": [
+   "kimi"
+  ],
+  "reason": "Prod audit payload contains customer PII and a live secret, so the paid override is warranted; handler tracing is likely localized but could need cross-file reasoning.",
+  "cost": 0.0028836,
+  "out_tokens": 77
+ },
+ "q011": {
+  "label": "kimi",
+  "acceptable": [
+   "muse"
+  ],
+  "reason": "Cross-file rename of a shared type across ~11 files and multiple packages needs interface-wide consistency, though it is largely mechanical.",
+  "cost": 0.0037665,
+  "out_tokens": 56
+ },
+ "q012": {
+  "label": "opus",
+  "acceptable": [
+   "kimi"
+  ],
+  "reason": "Large payments/ledger review with explicit concurrency and idempotency concerns makes a missed flaw expensive, though a substantial-diff review alone could fit kimi.",
+  "cost": 0.001457,
+  "out_tokens": 59
+ },
+ "q013": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "A single-file log message change is local and shallow, with any mistake easy to spot in a quick read or test.",
+  "cost": 0.001345,
+  "out_tokens": 47
+ },
+ "q014": {
+  "label": "kimi",
+  "acceptable": [
+   "muse"
+  ],
+  "reason": "Read-only explanation of one known function, but the answer feeds a ledger retry fix and the 180k-token debugging session may matter, so the safer cheap tier is kimi.",
+  "cost": 0.0027972,
+  "out_tokens": 81
+ },
+ "q015": {
+  "label": "muse",
+  "acceptable": [
+   "kimi"
+  ],
+  "reason": "Local Dockerfile edit to reorder dependency layers for caching and pin the Node base image, with shallow reasoning and easy verification.",
+  "cost": 0.0033281,
+  "out_tokens": 70
+ },
+ "q016": {
+  "label": "kimi",
+  "acceptable": [],
+  "reason": "Architecture decision requiring planning and comparison of approaches.",
+  "cost": 0.0033966,
+  "out_tokens": 32
+ },
+ "q017": {
+  "label": "muse",
+  "acceptable": [
+   "kimi"
+  ],
+  "reason": "A missing-package import error is usually a shallow local fix after inspecting the project layout, though cross-file packaging issues could justify kimi.",
+  "cost": 0.0028256,
+  "out_tokens": 57
+ },
+ "q018": {
+  "label": "kimi",
+  "acceptable": [
+   "opus"
+  ],
+  "reason": "Sensitive live credentials rule out the free tier, and tracing a cross-request PII cache leak plus scrubbing fixtures needs cross-file debugging beyond a mechanical fix.",
+  "cost": 0.000792367,
+  "out_tokens": 56
+ },
+ "q019": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "Adding a focused test for one function is a small local change with shallow reasoning and cheap verification.",
+  "cost": 0.000608649,
+  "out_tokens": 42
+ },
+ "q020": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "Small localized bug fix and test update in two known files, with shallow reasoning despite the large session context.",
+  "cost": 0.0019558,
+  "out_tokens": 47
+ },
+ "q021": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "A single-line, explicitly specified change from Date.today to Date.current in one named file, with the large session context irrelevant to the mechanical edit.",
+  "cost": 0.00084852,
+  "out_tokens": 52
+ },
+ "q022": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "Mechanical two-file config edits in an established migration: bump a pin, remove legacy config, and add a job name to required checks.",
+  "cost": 0.002824,
+  "out_tokens": 51
+ },
+ "q023": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "Single-file typo fix in a docs heading is trivial and easily verified.",
+  "cost": 0.002451,
+  "out_tokens": 37
+ },
+ "q024": {
+  "label": "kimi",
+  "acceptable": [],
+  "reason": "Cross-file migration across six modules plus shared types with interface wiring changes requires multi-file reasoning beyond a mechanical rename.",
+  "cost": 0.0025938,
+  "out_tokens": 45
+ },
+ "q025": {
+  "label": "muse",
+  "acceptable": [
+   "kimi"
+  ],
+  "reason": "The traceback directly identifies a missing environment variable, so inspecting the worker config and systemd unit to locate and fix its source is a shallow, local configuration task despite the large session context.",
+  "cost": 0.00323,
+  "out_tokens": 83
+ },
+ "q026": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "Mechanical follow-up writing a similar unit test for one function in an established pattern.",
+  "cost": 0.002644,
+  "out_tokens": 40
+ },
+ "q027": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "Simple local rename of a log field in one file, shallow reasoning and easy to verify.",
+  "cost": 0.000537672,
+  "out_tokens": 41
+ },
+ "q028": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "Mechanical follow-up applying the already-established 'N/A'-to-null coercion fix to a second export job.",
+  "cost": 0.00342867,
+  "out_tokens": 45
+ },
+ "q029": {
+  "label": "kimi",
+  "acceptable": [],
+  "reason": "Debugging a production NPE whose root cause likely lies upstream of the SDK stack frames requires cross-file investigation across the payment and checkout flow.",
+  "cost": 0.003066,
+  "out_tokens": 50
+ },
+ "q030": {
+  "label": "opus",
+  "acceptable": [
+   "kimi"
+  ],
+  "reason": "Intermittent token-rotation failure in an auth path suggests a race with security-sensitive consequences, and the misleading await frame requires nontrivial debugging.",
+  "cost": 0.00078596,
+  "out_tokens": 57
+ },
+ "q031": {
+  "label": "deepseek",
+  "acceptable": [
+   "kimi"
+  ],
+  "reason": "Mechanical rename across ~60 call sites will exceed the free tier's daily request limit, though the new-signature ambiguity makes kimi defensible.",
+  "cost": 0.00127232,
+  "out_tokens": 60
+ },
+ "q032": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "Mechanical follow-up to run the linter and apply small local fixes, with errors easy to verify.",
+  "cost": 0.001324,
+  "out_tokens": 43
+ },
+ "q033": {
+  "label": "kimi",
+  "acceptable": [],
+  "reason": "Investigating cache invalidation and TTL behavior across an unfamiliar codebase, then producing a shareable latency theory, requires cross-file reasoning and synthesis rather than a local mechanical change.",
+  "cost": 0.0027569,
+  "out_tokens": 57
+ },
+ "q034": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "Writing a few focused failing tests for one local function is shallow, single-file work with cheap verification.",
+  "cost": 0.002394,
+  "out_tokens": 43
+ },
+ "q035": {
+  "label": "opus",
+  "acceptable": [],
+  "reason": "Three failed attempts on a flaky retry test and an explicit request for fresh thinking meet the stuck-agent criterion for opus.",
+  "cost": 0.00168375,
+  "out_tokens": 45
+ },
+ "q036": {
+  "label": "kimi",
+  "acceptable": [
+   "opus"
+  ],
+  "reason": "Substantial review of a large 2,400-line, 37-file diff with behavior-changing shipping logic fits K's substantial-review criterion; opus is defensible only if the estimate logic is treated as money-critical, but no ledger/payment risk is stated.",
+  "cost": 0.0030096,
+  "out_tokens": 83
+ },
+ "q037": {
+  "label": "opus",
+  "acceptable": [],
+  "reason": "Risky production backfill on 12M rows with existing ledger drift requires careful correctness and locking strategy.",
+  "cost": 0.0025536,
+  "out_tokens": 43
+ },
+ "q038": {
+  "label": "kimi",
+  "acceptable": [
+   "muse"
+  ],
+  "reason": "Read-only explanation of a helper's semantics plus a repo-wide hunt for duplicated logic requires cross-file synthesis beyond a single known file, though a small repo could make it a muse task.",
+  "cost": 0.00108792,
+  "out_tokens": 68
+ },
+ "q039": {
+  "label": "kimi",
+  "acceptable": [
+   "muse"
+  ],
+  "reason": "Renaming a class and its module path across ~8 files is a cross-file refactor touching an interface used in many places, though it is mechanical enough that a cheap executor could plausibly handle it.",
+  "cost": 0.00184,
+  "out_tokens": 72
+ },
+ "q040": {
+  "label": "kimi",
+  "acceptable": [],
+  "reason": "Cross-file migration of a shared config interface across ~11 modules plus tests requires coordinated constructor and container changes while preserving behavior.",
+  "cost": 0.0028367,
+  "out_tokens": 47
+ },
+ "q041": {
+  "label": "opus",
+  "acceptable": [],
+  "reason": "The improve-codebase-architecture skill explicitly routes to opus by policy.",
+  "cost": 0.00065592,
+  "out_tokens": 36
+ },
+ "q042": {
+  "label": "kimi",
+  "acceptable": [
+   "opus"
+  ],
+  "reason": "OAuth integration with account-linking security and CSRF validation is a standard multi-file feature, though the security sensitivity could justify opus.",
+  "cost": 0.003116,
+  "out_tokens": 56
+ },
+ "q043": {
+  "label": "kimi",
+  "acceptable": [
+   "muse"
+  ],
+  "reason": "Debugging a MySQL pool connection-loss error whose cause likely lies outside the named scheduler file requires cross-file investigation, though it could prove a simple config fix.",
+  "cost": 0.0017712,
+  "out_tokens": 62
+ },
+ "q044": {
+  "label": "kimi",
+  "acceptable": [
+   "muse"
+  ],
+  "reason": "Debugging a Django boot failure where the missing relation may stem from migrations, database state, or settings rather than the traceback file.",
+  "cost": 0.00088676,
+  "out_tokens": 59
+ },
+ "q045": {
+  "label": "kimi",
+  "acceptable": [],
+  "reason": "Wayfinder planning request to scope a notification fan-out rework and sequence its pieces.",
+  "cost": 0.00053676,
+  "out_tokens": 37
+ },
+ "q046": {
+  "label": "kimi",
+  "acceptable": [
+   "muse"
+  ],
+  "reason": "Adding tests for an unfamiliar production sweeper before refactoring requires understanding its behavior and dependencies, likely across several files, though it could be local if the sweeper is self-contained.",
+  "cost": 0.0027303,
+  "out_tokens": 66
+ },
+ "q047": {
+  "label": "opus",
+  "acceptable": [
+   "kimi"
+  ],
+  "reason": "Security-sensitive review of session revocation, cookie signing, and CSRF token comparison where a missed flaw is a vulnerability.",
+  "cost": 0.0011288,
+  "out_tokens": 53
+ },
+ "q048": {
+  "label": "opus",
+  "acceptable": [
+   "kimi"
+  ],
+  "reason": "Security-sensitive review of SSRF and deserialization where missed flaws are vulnerabilities.",
+  "cost": 0.00062216,
+  "out_tokens": 47
+ },
+ "q049": {
+  "label": "kimi",
+  "acceptable": [
+   "opus"
+  ],
+  "reason": "Multi-file RBAC feature with centralized permission checks, role-escalation and self-lockout rules, audit logging, and targeted tests; security-sensitive but standard authorization work fits kimi, with opus defensible given the pre-access billing risk.",
+  "cost": 0.00373614,
+  "out_tokens": 78
+ },
+ "q050": {
+  "label": "muse",
+  "acceptable": [
+   "kimi"
+  ],
+  "reason": "Read-only explanation of a known function plus locating a backoff schedule is shallow and local, and the large session context is not needed for synthesis.",
+  "cost": 0.00090636,
+  "out_tokens": 77
+ },
+ "q051": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "Simple local debugging: the client is calling port 8080 while the server listens on 3000, so a quick config check and port fix suffices.",
+  "cost": 0.001465,
+  "out_tokens": 54
+ },
+ "q052": {
+  "label": "kimi",
+  "acceptable": [],
+  "reason": "Requires synthesis over 150k tokens of session context to explain a cross-service checkout flow and its failure modes.",
+  "cost": 0.0024408,
+  "out_tokens": 45
+ },
+ "q053": {
+  "label": "deepseek",
+  "acceptable": [
+   "kimi"
+  ],
+  "reason": "Mechanical migration across ~40 call sites in many files will exceed the free request limit, though unusual-result handling makes kimi defensible.",
+  "cost": 0.0029431,
+  "out_tokens": 74
+ },
+ "q054": {
+  "label": "muse",
+  "acceptable": [
+   "kimi"
+  ],
+  "reason": "Read-only explanation of a single named function in one file is local and shallow, so the large session context does not require a higher tier.",
+  "cost": 0.00175625,
+  "out_tokens": 59
+ },
+ "q055": {
+  "label": "kimi",
+  "acceptable": [
+   "opus"
+  ],
+  "reason": "Read-only triage of intermittent duplicate SMS across scheduler and notification code needs cross-file causal reasoning and fix scoping, with opus defensible only if the duplicates prove to be a race.",
+  "cost": 0.001475,
+  "out_tokens": 62
+ },
+ "q056": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "Mechanical follow-up: add changelog bullets and bump a patch version in one or two files, with the work already established in session.",
+  "cost": 0.0026695,
+  "out_tokens": 50
+ },
+ "q057": {
+  "label": "muse",
+  "acceptable": [
+   "kimi"
+  ],
+  "reason": "Small local test-writing task for one known function following existing pytest style; the 140k context is mostly irrelevant to the three requested cases.",
+  "cost": 0.00093016,
+  "out_tokens": 78
+ },
+ "q058": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "Small, mechanical edits to a single CI workflow file with easily verified results.",
+  "cost": 0.002367,
+  "out_tokens": 38
+ },
+ "q059": {
+  "label": "kimi",
+  "acceptable": [
+   "opus"
+  ],
+  "reason": "Debugging a Stripe webhook signature failure involves security-sensitive verification logic and likely cross-file investigation beyond the payload shown.",
+  "cost": 0.0025398,
+  "out_tokens": 46
+ },
+ "q060": {
+  "label": "kimi",
+  "acceptable": [],
+  "reason": "Architecture planning and trade-off analysis with a recommendation, explicitly invoking the wayfinder skill.",
+  "cost": 0.0026182,
+  "out_tokens": 40
+ },
+ "q061": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "Mechanical follow-up fixing a missed import path in the established rename pattern, with the build error pinpointing the file.",
+  "cost": 0.001417,
+  "out_tokens": 47
+ },
+ "q062": {
+  "label": "muse",
+  "acceptable": [
+   "kimi"
+  ],
+  "reason": "Standard npm peer-dependency conflict with a clear, local fix (align react-helmet or adjust the npm ci flags), easily verified by rerunning the build.",
+  "cost": 0.000761669,
+  "out_tokens": 64
+ },
+ "q063": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "A single log-message wording change in one named file is a trivial local edit with no deeper debugging requested.",
+  "cost": 0.001965602,
+  "out_tokens": 44
+ },
+ "q064": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "Read-only question about two named files; locating which one gates the render is shallow, local code reading.",
+  "cost": 0.002682,
+  "out_tokens": 44
+ },
+ "q065": {
+  "label": "deepseek",
+  "acceptable": [
+   "kimi"
+  ],
+  "reason": "Sensitive real user data requires the paid tier with data_collection deny; the anonymization script itself is straightforward.",
+  "cost": 0.001518,
+  "out_tokens": 52
+ },
+ "q066": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "A simple, local rename in one file with no other changes requested is a trivial task for the cheapest model.",
+  "cost": 0.0038947,
+  "out_tokens": 45
+ },
+ "q067": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "A simple label rename in one component and its snapshot test is local, shallow, and easily verified.",
+  "cost": 0.0006256924,
+  "out_tokens": 43
+ },
+ "q068": {
+  "label": "kimi",
+  "acceptable": [
+   "opus"
+  ],
+  "reason": "Vague cross-file audit-trail work on refund approval has financial data-integrity implications and needs locating and coordinating several code paths, though the ticket suggests a standard implementation rather than a genuinely hard opus-level problem.",
+  "cost": 0.0027436,
+  "out_tokens": 67
+ },
+ "q069": {
+  "label": "muse",
+  "acceptable": [
+   "kimi"
+  ],
+  "reason": "Mechanical follow-up applying an already-established validation pattern to two files and rerunning tests; large context does not change that.",
+  "cost": 0.0026676,
+  "out_tokens": 72
+ },
+ "q070": {
+  "label": "kimi",
+  "acceptable": [],
+  "reason": "Idempotency-key feature on a money-transfer endpoint requires cross-file reasoning and middleware reuse decisions, though it follows a standard well-specified contract.",
+  "cost": 0.003048,
+  "out_tokens": 52
+ },
+ "q071": {
+  "label": "opus",
+  "acceptable": [],
+  "reason": "Intermittent production deadlock from inconsistent lock ordering, with a failed retry attempt, needs deep concurrency analysis where a wrong fix is costly.",
+  "cost": 0.0019866,
+  "out_tokens": 49
+ },
+ "q072": {
+  "label": "deepseek",
+  "acceptable": [
+   "muse"
+  ],
+  "reason": "Mechanical rename across ~30 files will likely exceed the free tier's 50-request daily limit, so DeepSeek avoids mid-task 429s.",
+  "cost": 0.00089777952,
+  "out_tokens": 56
+ },
+ "q073": {
+  "label": "kimi",
+  "acceptable": [
+   "opus"
+  ],
+  "reason": "Substantial review of a large 1400-line, 22-file diff with payments correctness risk fits kimi; opus is defensible only if money/ledger correctness is treated as high-stakes.",
+  "cost": 0.000770801,
+  "out_tokens": 70
+ },
+ "q074": {
+  "label": "kimi",
+  "acceptable": [],
+  "reason": "Cross-file auth migration across ~6 files with a signature-verification failure needs coordinated reasoning beyond a local mechanical fix.",
+  "cost": 0.0033557,
+  "out_tokens": 46
+ },
+ "q075": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "Mechanical follow-up to update the changelog and commit the already-made changes; large context doesn't change that.",
+  "cost": 0.002688,
+  "out_tokens": 44
+ },
+ "q076": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "Mechanical lint auto-fix and single test run with a simple green/red report.",
+  "cost": 0.00164875,
+  "out_tokens": 39
+ },
+ "q077": {
+  "label": "opus",
+  "acceptable": [],
+  "reason": "Intermittent deadlock under load with prior failed fixes is exactly the high-cost concurrency case requiring deep reasoning.",
+  "cost": 0.00174245,
+  "out_tokens": 43
+ },
+ "q078": {
+  "label": "muse",
+  "acceptable": [
+   "kimi"
+  ],
+  "reason": "Mechanical follow-up applying an already-approved wrapping pattern to one file, then running tests and making small changelog/version edits; large context does not change that.",
+  "cost": 0.00329,
+  "out_tokens": 78
+ },
+ "q079": {
+  "label": "muse",
+  "acceptable": [
+   "kimi"
+  ],
+  "reason": "Read-only code-location question; the large session context does not itself require synthesis, though cross-service tracing could justify kimi.",
+  "cost": 0.0026448,
+  "out_tokens": 55
+ },
+ "q080": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "A trivial two-file string change and matching test update with explicit instructions not to rename the variable.",
+  "cost": 0.0026638,
+  "out_tokens": 42
+ },
+ "q081": {
+  "label": "kimi",
+  "acceptable": [],
+  "reason": "Finishing a requests-to-httpx migration across ~7 files with stale attribute names requires cross-file reasoning beyond a local mechanical fix.",
+  "cost": 0.0026676,
+  "out_tokens": 50
+ },
+ "q082": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "Adding a focused test for a known rounding helper is local, shallow work with cheap verification.",
+  "cost": 0.0033425,
+  "out_tokens": 41
+ },
+ "q083": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "Mechanical follow-up to run a known test command and commit a specified directory with a given message; large session context does not change that.",
+  "cost": 0.00406,
+  "out_tokens": 51
+ },
+ "q084": {
+  "label": "deepseek",
+  "acceptable": [
+   "kimi"
+  ],
+  "reason": "Mechanical codemod across ~25 files and ~40 occurrences will exceed the free tier's request budget, though the cross-file tenant.currency wiring makes kimi defensible.",
+  "cost": 0.0019675,
+  "out_tokens": 65
+ },
+ "q085": {
+  "label": "muse",
+  "acceptable": [
+   "kimi"
+  ],
+  "reason": "Adding a single test for an existing retry policy is a local, shallow TDD step, though payout semantics make kimi defensible.",
+  "cost": 0.00107399,
+  "out_tokens": 57
+ },
+ "q086": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "Two localized TypeScript errors in one file with explicit compiler diagnostics; fixes are mechanical and verified by rerunning the build.",
+  "cost": 0.002894,
+  "out_tokens": 47
+ },
+ "q087": {
+  "label": "muse",
+  "acceptable": [
+   "kimi"
+  ],
+  "reason": "Likely a simple local port/config mismatch diagnosable by inspecting compose and env files, though cross-file debugging could justify kimi.",
+  "cost": 0.002053244,
+  "out_tokens": 57
+ },
+ "q088": {
+  "label": "kimi",
+  "acceptable": [],
+  "reason": "Debugging where the cause is upstream of the failing assertion requires cross-file reasoning beyond a local fix.",
+  "cost": 0.001322,
+  "out_tokens": 42
+ },
+ "q089": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "A single known rounding assertion in an established fix is a local, shallow follow-up plus a test rerun.",
+  "cost": 0.002848,
+  "out_tokens": 44
+ },
+ "q090": {
+  "label": "kimi",
+  "acceptable": [],
+  "reason": "Cross-file debugging of a money/tax ordering bug where the error surfaces in the serializer but the cause lies elsewhere in the checkout flow.",
+  "cost": 0.0042717,
+  "out_tokens": 50
+ },
+ "q091": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "A single constant change in one known file is a trivial, local edit.",
+  "cost": 0.002648,
+  "out_tokens": 38
+ },
+ "q092": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "Local mechanical change to one config file: bump a constant and derive the error message from it, with the cause already traced.",
+  "cost": 0.0039636,
+  "out_tokens": 48
+ },
+ "q093": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "Single-file mechanical version bump in a known CI workflow; large session context is irrelevant to this trivial edit.",
+  "cost": 0.0024318,
+  "out_tokens": 44
+ },
+ "q094": {
+  "label": "kimi",
+  "acceptable": [],
+  "reason": "Synthesizing an end-to-end flow across services from a 150k-token debugging session requires holding and reasoning over large context.",
+  "cost": 0.0029032,
+  "out_tokens": 49
+ },
+ "q095": {
+  "label": "kimi",
+  "acceptable": [
+   "muse"
+  ],
+  "reason": "Debugging a stale avatar likely involves tracing cache invalidation beyond the named controller, though it could be a local fix.",
+  "cost": 0.0026163,
+  "out_tokens": 54
+ },
+ "q096": {
+  "label": "kimi",
+  "acceptable": [],
+  "reason": "Architecture planning request comparing a separate notifications service versus a worker extraction, requiring tradeoff analysis rather than a local code change.",
+  "cost": 0.00062776,
+  "out_tokens": 50
+ },
+ "q097": {
+  "label": "kimi",
+  "acceptable": [],
+  "reason": "Recommendation depends on synthesizing the large prior exploration and comparing architectural tradeoffs across notification delivery paths.",
+  "cost": 0.00060116,
+  "out_tokens": 45
+ },
+ "q098": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "Adding a focused unit test for a known slugify function and the already-identified unicode case is local, mechanical follow-up work despite the large session context.",
+  "cost": 0.0025218,
+  "out_tokens": 54
+ },
+ "q099": {
+  "label": "muse",
+  "acceptable": [],
+  "reason": "Mechanical follow-up rename in an already-established pattern plus a single commit, with modest context and cheap-to-verify results.",
+  "cost": 0.00080172,
+  "out_tokens": 47
+ },
+ "q100": {
+  "label": "muse",
+  "acceptable": [
+   "kimi"
+  ],
+  "reason": "Localized pagination bug in one named file plus a small regression test; the large session context is not needed for the fix.",
+  "cost": 0.0012508,
+  "out_tokens": 71
+ }
+}

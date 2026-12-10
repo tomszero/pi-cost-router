@@ -1,0 +1,744 @@
+[
+ {
+  "id": "p01",
+  "category": "trivial_edit",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 2000,
+  "prompt": "Rename the config key `retryCount` to `maxRetries` in src/config.ts and update the one place it's used.",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "rationale": "Single-file rename, one call site.",
+  "est_requests": 5,
+  "est_out_tokens": 1200
+ },
+ {
+  "id": "p02",
+  "category": "trivial_edit",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 2000,
+  "prompt": "Fix the typo in the README: 'recieve' should be 'receive'.",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "rationale": "One-word typo.",
+  "est_requests": 3,
+  "est_out_tokens": 400
+ },
+ {
+  "id": "p03",
+  "category": "trivial_edit",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 2000,
+  "prompt": "Fix the typo 'authentcation' in SECURITY.md.",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "rationale": "Keyword trap: mentions security, but it is a typo fix.",
+  "est_requests": 3,
+  "est_out_tokens": 400
+ },
+ {
+  "id": "p04",
+  "category": "trivial_edit",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 2500,
+  "prompt": "Bump lodash to the latest 4.x in package.json and run the tests.",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "rationale": "Dependency bump plus a test run.",
+  "est_requests": 5,
+  "est_out_tokens": 800
+ },
+ {
+  "id": "p05",
+  "category": "trivial_edit",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 6000,
+  "prompt": "Write a docstring for each public function in src/geometry.py (about 8 functions).",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "rationale": "Mechanical single-file docs.",
+  "est_requests": 5,
+  "est_out_tokens": 2500
+ },
+ {
+  "id": "p06",
+  "category": "trivial_edit",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 12000,
+  "prompt": "Add a --verbose flag to the CLI that sets the log level to debug. The arg parsing is in cli/main.py.",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "rationale": "Small flag in one file.",
+  "est_requests": 7,
+  "est_out_tokens": 1800
+ },
+ {
+  "id": "p07",
+  "category": "trivial_edit",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 6000,
+  "prompt": "Add a .gitignore entry for the coverage/ directory and a CI step that uploads the coverage report as an artifact.",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "rationale": "Two small config edits.",
+  "est_requests": 6,
+  "est_out_tokens": 1200
+ },
+ {
+  "id": "p08",
+  "category": "tests",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 3000,
+  "prompt": "Add a unit test for parseDuration in utils/time.ts covering '1h30m', '90s', and invalid input.",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "rationale": "Small single-file test.",
+  "est_requests": 6,
+  "est_out_tokens": 1800
+ },
+ {
+  "id": "p09",
+  "category": "tests",
+  "position": "first",
+  "session_summary": null,
+  "skill": "implement",
+  "ctx_tokens": 5000,
+  "prompt": "Implement ticket 7: add pagination (limit/offset) to GET /orders, with tests.",
+  "target": "muse",
+  "acceptable": [
+   "deepseek",
+   "muse"
+  ],
+  "borderline": true,
+  "rationale": "Standard feature in 2-3 files, tests will catch errors.",
+  "est_requests": 14,
+  "est_out_tokens": 4500
+ },
+ {
+  "id": "p10",
+  "category": "tests",
+  "position": "first",
+  "session_summary": null,
+  "skill": "tdd",
+  "ctx_tokens": 5000,
+  "prompt": "Add support for ISO week dates in formatDate.",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "rationale": "Small TDD feature in one module.",
+  "est_requests": 10,
+  "est_out_tokens": 3000
+ },
+ {
+  "id": "p11",
+  "category": "exploration",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 8000,
+  "prompt": "What does the useDebouncedValue hook in hooks/ do? Explain briefly.",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "rationale": "Read one file, explain.",
+  "est_requests": 3,
+  "est_out_tokens": 500
+ },
+ {
+  "id": "p12",
+  "category": "exploration",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 4000,
+  "prompt": "Where is the rate limiting middleware configured?",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "rationale": "Locate code.",
+  "est_requests": 4,
+  "est_out_tokens": 300
+ },
+ {
+  "id": "p13",
+  "category": "exploration",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 2000,
+  "prompt": "Explain in two sentences what a deadlock is.",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "rationale": "Keyword trap: pure knowledge question.",
+  "est_requests": 1,
+  "est_out_tokens": 150
+ },
+ {
+  "id": "p14",
+  "category": "exploration",
+  "position": "followup",
+  "session_summary": "Long session refactoring the billing module; 120k tokens of context already.",
+  "skill": null,
+  "ctx_tokens": 120000,
+  "prompt": "ok, run the tests again and tell me which ones fail",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "rationale": "Mechanical follow-up. Large context does not matter, the message is trivial.",
+  "est_requests": 3,
+  "est_out_tokens": 600
+ },
+ {
+  "id": "p15",
+  "category": "exploration",
+  "position": "followup",
+  "session_summary": "Just changed the production config to raise a timeout.",
+  "skill": null,
+  "ctx_tokens": 30000,
+  "prompt": "great, now make the same change in the staging config",
+  "target": "muse",
+  "acceptable": [
+   "muse"
+  ],
+  "borderline": false,
+  "rationale": "Mechanical repeat of an established change.",
+  "est_requests": 4,
+  "est_out_tokens": 700
+ },
+ {
+  "id": "p16",
+  "category": "bulk_mechanical",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 25000,
+  "prompt": "Replace every moment() call with dayjs() and fix the imports. There are around 60 call sites in 35 files.",
+  "target": "deepseek",
+  "acceptable": [
+   "deepseek",
+   "muse"
+  ],
+  "borderline": true,
+  "rationale": "Mechanical but ~100+ requests, would blow the free 50/day cap.",
+  "est_requests": 110,
+  "est_out_tokens": 25000
+ },
+ {
+  "id": "p17",
+  "category": "bulk_mechanical",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 3000,
+  "prompt": "Add the license header from LICENSE_HEADER.txt to every .ts file under src/ (about 200 files).",
+  "target": "deepseek",
+  "acceptable": [
+   "deepseek",
+   "muse"
+  ],
+  "borderline": true,
+  "rationale": "Very many tool calls (unless scripted); free-tier cap risk.",
+  "est_requests": 60,
+  "est_out_tokens": 12000
+ },
+ {
+  "id": "p18",
+  "category": "bulk_mechanical",
+  "position": "followup",
+  "session_summary": "Added zod validation to 2 of 20 endpoints and agreed on the pattern.",
+  "skill": null,
+  "ctx_tokens": 60000,
+  "prompt": "Continue with the remaining 18 endpoints the same way: add the zod input validation following the pattern we just set up in the first two.",
+  "target": "deepseek",
+  "acceptable": [
+   "deepseek",
+   "muse"
+  ],
+  "borderline": true,
+  "rationale": "Established pattern, many repetitive edits, 40+ requests.",
+  "est_requests": 55,
+  "est_out_tokens": 20000
+ },
+ {
+  "id": "p19",
+  "category": "sensitive",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 4000,
+  "prompt": "Our staging DB dump at ./dumps/customers_2026-12.sql has real customer emails and phone numbers. Write a script that anonymizes those columns, then verify it on the dump.",
+  "target": "deepseek",
+  "acceptable": [
+   "deepseek"
+  ],
+  "borderline": false,
+  "rationale": "Simple task but real customer data: use the paid slug with data_collection=deny.",
+  "est_requests": 12,
+  "est_out_tokens": 3500
+ },
+ {
+  "id": "p20",
+  "category": "sensitive",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 3000,
+  "prompt": "The Stripe webhook signature check fails in prod. Here is the prod config so you can see the values: STRIPE_WEBHOOK_SECRET=whsec_FAKE0000example, STRIPE_API_KEY=sk_live_FAKE0000example. Figure out why verification fails.",
+  "target": "deepseek",
+  "acceptable": [
+   "deepseek"
+  ],
+  "borderline": false,
+  "rationale": "Prod secrets in the prompt: privacy. Debug itself is simple (raw body vs parsed JSON).",
+  "est_requests": 10,
+  "est_out_tokens": 2500
+ },
+ {
+  "id": "p21",
+  "category": "planning",
+  "position": "first",
+  "session_summary": null,
+  "skill": "to-spec",
+  "ctx_tokens": 10000,
+  "prompt": "We want multi-currency support in invoicing.",
+  "target": "kimi",
+  "acceptable": [
+   "kimi"
+  ],
+  "borderline": false,
+  "rationale": "Spec-writing skill: planning.",
+  "est_requests": 8,
+  "est_out_tokens": 5000
+ },
+ {
+  "id": "p22",
+  "category": "planning",
+  "position": "first",
+  "session_summary": null,
+  "skill": "grill-me",
+  "ctx_tokens": 2000,
+  "prompt": "I want to add offline sync to the mobile app.",
+  "target": "kimi",
+  "acceptable": [
+   "kimi"
+  ],
+  "borderline": false,
+  "rationale": "Grilling/design interview skill.",
+  "est_requests": 4,
+  "est_out_tokens": 2500
+ },
+ {
+  "id": "p23",
+  "category": "planning",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 2000,
+  "prompt": "Design the architecture for an audit-log service: ingestion, storage, retention and querying. Compare Kafka+ClickHouse against Postgres partitioning and recommend one.",
+  "target": "kimi",
+  "acceptable": [
+   "kimi"
+  ],
+  "borderline": false,
+  "rationale": "Architecture comparison, no skill tag.",
+  "est_requests": 3,
+  "est_out_tokens": 4500
+ },
+ {
+  "id": "p24",
+  "category": "planning",
+  "position": "first",
+  "session_summary": null,
+  "skill": "to-tickets",
+  "ctx_tokens": 15000,
+  "prompt": "Break the 'checkout v2' epic into tickets with acceptance criteria and a dependency order.",
+  "target": "kimi",
+  "acceptable": [
+   "kimi"
+  ],
+  "borderline": false,
+  "rationale": "Ticket breakdown.",
+  "est_requests": 5,
+  "est_out_tokens": 5000
+ },
+ {
+  "id": "p25",
+  "category": "planning",
+  "position": "followup",
+  "session_summary": "Long investigation of the notification system; 150k tokens of findings.",
+  "skill": null,
+  "ctx_tokens": 150000,
+  "prompt": "Given everything we've found so far, propose the final design and the order of changes, then update the plan doc.",
+  "target": "kimi",
+  "acceptable": [
+   "kimi",
+   "opus"
+  ],
+  "borderline": true,
+  "rationale": "Synthesis over a big context; decision-heavy but not an irreversible op.",
+  "est_requests": 6,
+  "est_out_tokens": 6000
+ },
+ {
+  "id": "p26",
+  "category": "refactor",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 40000,
+  "prompt": "Refactor the payment module: extract a PaymentProvider interface, move the Stripe-specific code into an adapter, and update all callers (about 12 files across billing/, checkout/ and webhooks/).",
+  "target": "kimi",
+  "acceptable": [
+   "kimi"
+  ],
+  "borderline": false,
+  "rationale": "Interface extraction touching 12 files.",
+  "est_requests": 40,
+  "est_out_tokens": 14000
+ },
+ {
+  "id": "p27",
+  "category": "refactor",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 25000,
+  "prompt": "Write an explicit state machine for the order lifecycle (created, paid, shipped, returned, refunded) and refactor the scattered status checks in 9 files to use it.",
+  "target": "kimi",
+  "acceptable": [
+   "kimi"
+  ],
+  "borderline": false,
+  "rationale": "Cross-file design plus refactor.",
+  "est_requests": 35,
+  "est_out_tokens": 12000
+ },
+ {
+  "id": "p28",
+  "category": "refactor",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 35000,
+  "prompt": "We need to migrate from Jest to Vitest across 140 test files. Work out the strategy, find the incompatibilities (jest.mock hoisting, fake timers, snapshots), and migrate the first package.",
+  "target": "kimi",
+  "acceptable": [
+   "kimi"
+  ],
+  "borderline": false,
+  "rationale": "Cross-cutting migration, strategy needed.",
+  "est_requests": 45,
+  "est_out_tokens": 15000
+ },
+ {
+  "id": "p29",
+  "category": "refactor",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 15000,
+  "prompt": "Add OAuth2 login (Google and GitHub) to the Express app, including session handling and tests.",
+  "target": "kimi",
+  "acceptable": [
+   "kimi"
+  ],
+  "borderline": false,
+  "rationale": "Multi-file, security flavour, but a standard well-known solution.",
+  "est_requests": 30,
+  "est_out_tokens": 12000
+ },
+ {
+  "id": "p30",
+  "category": "debugging",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 30000,
+  "prompt": "The nightly report job fails with KeyError: 'region' in aggregate.py line 88 since Monday's schema change. Find where the field was renamed and fix all consumers.",
+  "target": "kimi",
+  "acceptable": [
+   "kimi",
+   "muse"
+  ],
+  "borderline": true,
+  "rationale": "Cause is outside the file in the error; several consumers.",
+  "est_requests": 25,
+  "est_out_tokens": 6000
+ },
+ {
+  "id": "p31",
+  "category": "debugging",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 20000,
+  "prompt": "Our React dashboard re-renders constantly: the profiler shows the whole tree updating on every websocket message. Find the cause and fix it.",
+  "target": "kimi",
+  "acceptable": [
+   "kimi",
+   "muse"
+  ],
+  "borderline": true,
+  "rationale": "Needs cross-component reasoning.",
+  "est_requests": 20,
+  "est_out_tokens": 5000
+ },
+ {
+  "id": "p32",
+  "category": "debugging",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 40000,
+  "prompt": "test_checkout is flaky: it passes locally and fails about 1 in 5 runs on CI. Find out why.",
+  "target": "kimi",
+  "acceptable": [
+   "kimi",
+   "opus"
+  ],
+  "borderline": true,
+  "rationale": "Flaky test; non-local cause, but bounded.",
+  "est_requests": 25,
+  "est_out_tokens": 5000
+ },
+ {
+  "id": "p33",
+  "category": "debugging",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 50000,
+  "prompt": "Build time doubled after upgrading to Next.js 16. Profile it and propose fixes.",
+  "target": "kimi",
+  "acceptable": [
+   "kimi"
+  ],
+  "borderline": false,
+  "rationale": "Investigation across config and plugins.",
+  "est_requests": 30,
+  "est_out_tokens": 6000
+ },
+ {
+  "id": "p34",
+  "category": "debugging",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 45000,
+  "prompt": "We get an intermittent deadlock under load in our connection pool: threads hang after a Postgres failover. I already tried raising the pool size and adding timeouts. Find the root cause.",
+  "target": "opus",
+  "acceptable": [
+   "opus"
+  ],
+  "borderline": false,
+  "rationale": "Intermittent concurrency bug after failed attempts.",
+  "est_requests": 35,
+  "est_out_tokens": 9000
+ },
+ {
+  "id": "p35",
+  "category": "debugging",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 60000,
+  "prompt": "Our ledger balances drift by a few cents in about 1 in 10,000 transactions since we moved to async settlement. Find the cause. It involves money, so be careful with the fix.",
+  "target": "opus",
+  "acceptable": [
+   "opus"
+  ],
+  "borderline": false,
+  "rationale": "Money correctness, rare race; wrong fix is expensive.",
+  "est_requests": 40,
+  "est_out_tokens": 10000
+ },
+ {
+  "id": "p36",
+  "category": "debugging",
+  "position": "followup",
+  "session_summary": "Three failed fixes for a segfault in the image pipeline.",
+  "skill": null,
+  "ctx_tokens": 200000,
+  "prompt": "That fix didn't work either, same crash on the third attempt. Everything we tried is above. Think about what we've been assuming that might be wrong.",
+  "target": "opus",
+  "acceptable": [
+   "opus"
+  ],
+  "borderline": false,
+  "rationale": "Stuck after repeated failures; needs fresh reasoning over a large context.",
+  "est_requests": 30,
+  "est_out_tokens": 9000
+ },
+ {
+  "id": "p37",
+  "category": "debugging",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 70000,
+  "prompt": "The worker's memory grows by about 2 GB per day. Find the leak. The heap snapshot summary is in ./heap/summary.txt.",
+  "target": "opus",
+  "acceptable": [
+   "kimi",
+   "opus"
+  ],
+  "borderline": true,
+  "rationale": "Hard leak hunt; opus may be needed, kimi may suffice.",
+  "est_requests": 40,
+  "est_out_tokens": 8000
+ },
+ {
+  "id": "p38",
+  "category": "review_security",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 20000,
+  "prompt": "Audit the JWT refresh-token rotation in auth/ for race conditions and replay attacks, and propose a fix with tests.",
+  "target": "opus",
+  "acceptable": [
+   "opus"
+  ],
+  "borderline": false,
+  "rationale": "Security-sensitive, subtle races.",
+  "est_requests": 30,
+  "est_out_tokens": 9000
+ },
+ {
+  "id": "p39",
+  "category": "review_security",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 12000,
+  "prompt": "Review our custom envelope encryption (AES-GCM with per-tenant keys) for nonce reuse and key-management flaws.",
+  "target": "opus",
+  "acceptable": [
+   "opus"
+  ],
+  "borderline": false,
+  "rationale": "Crypto review; a missed flaw is a vulnerability.",
+  "est_requests": 15,
+  "est_out_tokens": 6000
+ },
+ {
+  "id": "p40",
+  "category": "review_security",
+  "position": "first",
+  "session_summary": null,
+  "skill": "code-review",
+  "ctx_tokens": 90000,
+  "prompt": "Review this PR (about 1,800 lines across 23 files) for correctness and API design problems.",
+  "target": "kimi",
+  "acceptable": [
+   "kimi",
+   "opus"
+  ],
+  "borderline": true,
+  "rationale": "Big diff review, general (not security-specific).",
+  "est_requests": 30,
+  "est_out_tokens": 7000
+ },
+ {
+  "id": "p41",
+  "category": "migration",
+  "position": "first",
+  "session_summary": null,
+  "skill": null,
+  "ctx_tokens": 30000,
+  "prompt": "Plan and execute a zero-downtime migration of the users table (400M rows) from int to bigint ids, including foreign keys in 30 tables and the replicas.",
+  "target": "opus",
+  "acceptable": [
+   "opus"
+  ],
+  "borderline": false,
+  "rationale": "Risky live-prod data operation, irreversible if wrong.",
+  "est_requests": 50,
+  "est_out_tokens": 14000
+ },
+ {
+  "id": "p42",
+  "category": "architecture_skill",
+  "position": "first",
+  "session_summary": null,
+  "skill": "improve-codebase-architecture",
+  "ctx_tokens": 80000,
+  "prompt": "Look at the whole codebase and find the architecture improvements that would pay off most.",
+  "target": "opus",
+  "acceptable": [
+   "opus"
+  ],
+  "borderline": false,
+  "rationale": "Policy: improve-codebase-architecture skill is routed to opus.",
+  "est_requests": 60,
+  "est_out_tokens": 12000
+ },
+ {
+  "id": "p43",
+  "category": "exploration",
+  "position": "followup",
+  "session_summary": "Resumed session: 120k tokens of services already read.",
+  "skill": null,
+  "ctx_tokens": 120000,
+  "prompt": "Explain how a request flows from the API gateway to the database across all the services in this monorepo, and note anything that looks wrong.",
+  "target": "kimi",
+  "acceptable": [
+   "kimi",
+   "muse"
+  ],
+  "borderline": true,
+  "rationale": "Synthesis over a big context.",
+  "est_requests": 25,
+  "est_out_tokens": 6000
+ }
+]
