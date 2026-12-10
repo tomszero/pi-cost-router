@@ -19,5 +19,10 @@
   "notices": {
     "cacheMisses": true,
     "compactionCosts": true
+  },
+  "costRouter": {
+    "jevClassifier": {
+      "enabled": false
+    }
   }
 }
