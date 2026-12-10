@@ -15,18 +15,21 @@
  *  3. reason === "user" (a new message from you):
  *       - "#opus" in the message, or a skill in ESCALATE_SKILLS -> Opus
  *       - a skill in PLAN_SKILLS, or "#plan"/"#kimi"            -> Kimi
- *       - "#cheap" / "#exec" or anything else                   -> executor
+ *       - "#cheap" / "#exec", or any other skill                -> executor (explicit; Jev does not override)
+ *       - a pasted live key, "real customer data", or a production export -> paid DeepSeek
+ *       - otherwise Muse, unless the optional Jev classifier is on
  *  4. reason === "continuation" (after tool calls)          -> stays on the turn's model,
  *       unless there are >= STUCK_AFTER_ERRORS consecutive tool errors (e.g. bash with exit != 0)
  *       since your last message: then it moves up to Opus for the rest of that turn.
  *       With >= KIMI_AFTER_ERRORS errors, a cheap executor moves up to Kimi (middle step) before Opus.
  *       DeepSeek only steps in as a fallback when Muse fails because it's overloaded or rate-limited (retries).
  *
- * Optional first-message classifier (OFF by default, see JEV_DEFAULTS and the README): when enabled, the
- * first user message of a session that matches NO explicit rule (no skill, no #tag) is classified by
- * TypeSafe Jev 1.14 (OpenRouter slug typesafe/jev-1.14) as routine / planning / hard, and that picks
- * Muse / Kimi / Opus. Explicit rules and the error escalation always win. If Jev errors or times out,
- * the rules above are used.
+ * Optional Jev classifier (OFF by default). When on, every user message that has no explicit skill
+ * or tag and no privacy hit is classified with the 4-way prompt (muse / deepseek / kimi / opus).
+ * Opus is used only when P(opus) >= opusThreshold (0.7); a lower "opus" answer goes to Kimi.
+ * The message text is the only input: no context size, and no session summary (a one-line summary
+ * of earlier turns is a possible later improvement). On error or timeout, fall back to Muse.
+ * Explicit skills, tags, the privacy rule, and the error escalation always win.
  *
  * Switching models mid-session loses the prompt cache once (docs/virtual-models.md),
  * so the router stays on the same model for the whole turn and only changes when a new message arrives.
@@ -77,7 +80,7 @@ const LEVELS = {
 } as const;
 
 /**
- * Optional Jev first-message classifier. Turn it on in settings.json:
+ * Optional Jev classifier. Turn it on in settings.json:
  *   "costRouter": { "jevClassifier": { "enabled": true } }
  * or with the env var PI_COST_ROUTER_JEV=1 (0 turns it off). Any field below can be overridden there.
  * Debug aid: set PI_COST_ROUTER_LOG=/path/file.jsonl to append one JSON line per classification.
@@ -86,16 +89,25 @@ const JEV_DEFAULTS = {
 	enabled: false,
 	/** OpenRouter slug of the decision model (found via GET /api/v1/models?output_modalities=all). */
 	model: "typesafe/jev-1.14",
-	/** Give up and use the plain rules after this many ms. */
+	/** Give up and use Muse after this many ms. */
 	timeoutMs: 4000,
-	/** P(hard) needed to go to hardTarget. Below it, "hard" falls back to Kimi. */
-	hardThreshold: 0.7,
-	/** P(planning) needed to go to Kimi. */
-	planThreshold: 0.5,
-	/** Where "hard" goes: "opus" (default) or "kimi" if you never want a classifier to spend Opus money. */
-	hardTarget: "opus" as "opus" | "kimi",
+	/** P(opus) required to select Opus. Below this, an "opus" answer goes to Kimi. */
+	opusThreshold: 0.7,
 };
 type JevConfig = typeof JEV_DEFAULTS;
+
+/**
+ * Narrow privacy hits that must use the paid DeepSeek slug (models.json sets data_collection: deny).
+ * Live key material, or the phrases "real customer/user data" and "production export".
+ * Identifier names such as STRIPE_WEBHOOK_SECRET, CustomerAccount, or the word "password" do not match.
+ */
+const LIVE_SECRET =
+	/\b(?:sk_live_|sk-live-|whsec_|sk-or-v1-|ghp_|github_pat_|xox[baprs]-)[A-Za-z0-9_\-]{8,}\b|\bAKIA[0-9A-Z]{16}\b/;
+const SENSITIVE_PHRASE = /\breal (?:customer|user) data\b|\b(?:production|prod) exports?\b/;
+
+function forcesPaidExecutor(text: string): boolean {
+	return LIVE_SECRET.test(text) || SENSITIVE_PHRASE.test(text.toLowerCase());
+}
 
 // ---------------------------------------------------------------- types
 
@@ -161,17 +173,36 @@ function jevConfig(pi: ExtensionAPI): JevConfig {
 	return cfg;
 }
 
+/** Frozen 4-way prompt (eval strategy b4). Question name is `target`. Do not add context size or a session summary. */
 const JEV_QUESTION = {
 	type: "choice",
 	instructions:
-		"A developer starts a coding-agent session with this first message. What kind of work does it ask for? " +
-		"Judge the difficulty and the thinking needed, not the length of the message.",
+		"A developer sends this message to a coding agent. Pick the cheapest model that will very likely do the work correctly without a retry. Judge difficulty and risk, not message length.",
 	criteria: {
-		routine: "Trivial or normal change: small fix, rename, add a test, simple feature, explain or locate code, run a command",
-		planning: "Planning, design, architecture, writing a spec or tickets, comparing approaches, scoping a large piece of work",
-		hard: "Genuinely hard: subtle cross-cutting bug, concurrency, security-sensitive change, deep root-cause debugging, risky migration",
+		muse: "Small, local, low-risk work: typo, rename, small test, explain or locate code, run a command, simple flag or config, or a mechanical follow-up. A large session context does not matter when the message itself is mechanical.",
+		deepseek:
+			"Mechanical, repetitive work that will need dozens of agent requests (bulk edits over dozens of files, 'do the remaining N the same way'), OR any task involving real customer data, production secrets or credentials.",
+		kimi: "Planning, design, architecture, specs, tickets; refactors or migrations across about 5+ files; debugging where the cause is not in the named file; reviewing a large diff; reasoning over a large session context (60k+ tokens).",
+		opus: "Genuinely hard and costly if wrong: intermittent concurrency, race or deadlock bugs; security or crypto audits; risky production data migrations; money or ledger correctness; or the agent is stuck after repeated failed attempts. Context size alone is not a reason.",
 	},
 } as const;
+
+function roleFromFourWay(probabilities: Record<string, number>, opusThreshold: number): Role {
+	const order = ["muse", "deepseek", "kimi", "opus"] as const;
+	let best: (typeof order)[number] = "muse";
+	let bestP = -1;
+	for (const name of order) {
+		const p = probabilities[name] ?? 0;
+		if (p > bestP) {
+			best = name;
+			bestP = p;
+		}
+	}
+	if (best === "opus") return (probabilities.opus ?? 0) >= opusThreshold ? "escalate" : "plan";
+	if (best === "kimi") return "plan";
+	if (best === "deepseek") return "execSecondary";
+	return "execPrimary";
+}
 
 interface JevOutcome {
 	role: Role;
@@ -191,8 +222,8 @@ function logJev(entry: Record<string, unknown>) {
 	}
 }
 
-/** Ask Jev about the first message. Returns undefined on any failure, so the caller uses the plain rules. */
-async function classifyFirstMessage(cfg: JevConfig, request: Req, ctx: ExtensionContext, text: string): Promise<JevOutcome | undefined> {
+/** Ask Jev about this user message. Returns undefined on any failure, so the caller uses Muse. */
+async function classifyMessage(cfg: JevConfig, request: Req, ctx: ExtensionContext, text: string): Promise<JevOutcome | undefined> {
 	const started = Date.now();
 	let timeoutHandle: ReturnType<typeof setTimeout> | undefined;
 	try {
@@ -211,7 +242,7 @@ async function classifyFirstMessage(cfg: JevConfig, request: Req, ctx: Extension
 		});
 		const signal = request.signal ? AbortSignal.any([request.signal, timeout.signal]) : timeout.signal;
 		const result = await Promise.race([
-			ctx.modelRegistry.classify(jev, { state: { message: text.slice(0, 4000) }, questions: { kind: JEV_QUESTION } }, { signal }),
+			ctx.modelRegistry.classify(jev, { state: { message: text }, questions: { target: JEV_QUESTION } }, { signal }),
 			timer,
 		]);
 		const ms = Date.now() - started;
@@ -219,15 +250,13 @@ async function classifyFirstMessage(cfg: JevConfig, request: Req, ctx: Extension
 			logJev({ ms, error: result === "timeout" ? "timeout" : (result.errorMessage ?? result.stopReason) });
 			return undefined;
 		}
-		const answer = result.answers.kind;
+		const answer = result.answers.target;
 		if (!answer || answer.type !== "choice") {
 			logJev({ ms, error: "no choice answer" });
 			return undefined;
 		}
 		const p = answer.probabilities;
-		let role: Role = "execPrimary";
-		if ((p.hard ?? 0) >= cfg.hardThreshold) role = cfg.hardTarget === "opus" ? "escalate" : "plan";
-		else if ((p.planning ?? 0) >= cfg.planThreshold || (p.hard ?? 0) >= cfg.planThreshold) role = "plan";
+		const role = roleFromFourWay(p, cfg.opusThreshold);
 		const cost = result.usage?.cost?.total ?? 0;
 		logJev({ ms, kind: answer.choice, probabilities: p, role, cost });
 		return { role, kind: answer.choice, probabilities: p, ms, cost };
@@ -292,14 +321,14 @@ export default function (pi: ExtensionAPI) {
 			if (request.reason === "user" || !request.state || request.state.userIndex !== userIndex) {
 				const text = textOf(request.messages[userIndex]);
 				const picked = pickRoleForUserMessage(text);
-				// Optional Jev: only the first user message of a session, only when no explicit rule applies.
-				const isFirstMessage = !request.state && request.messages.filter((m) => m.role === "user").length === 1;
-				if (!picked.explicit && isFirstMessage && request.reason === "user") {
-					const cfg = jevConfig(pi);
-					if (cfg.enabled) {
-						const jev = await classifyFirstMessage(cfg, request, ctx, text);
-						if (jev) return route(request, ctx, jev.role, userIndex, "jev");
-					}
+				if (picked.explicit) return route(request, ctx, picked.role, userIndex);
+				// Narrow privacy rule: paid DeepSeek, and do not send the text to Jev.
+				if (forcesPaidExecutor(text)) return route(request, ctx, "execSecondary", userIndex);
+				const cfg = jevConfig(pi);
+				if (cfg.enabled && request.reason === "user") {
+					const jev = await classifyMessage(cfg, request, ctx, text);
+					if (jev) return route(request, ctx, jev.role, userIndex, "jev");
+					return route(request, ctx, "execPrimary", userIndex);
 				}
 				return route(request, ctx, picked.role, userIndex);
 			}
@@ -324,7 +353,7 @@ export default function (pi: ExtensionAPI) {
 					`escalate:  ${PROVIDER}/${MODELS.escalate}`,
 					`Tags in your message: #opus  #kimi (or #plan)  #exec`,
 					`After ${KIMI_AFTER_ERRORS} consecutive tool errors it moves up to Kimi; after ${STUCK_AFTER_ERRORS}, to Opus.`,
-					`First-message Jev classifier (${JEV_DEFAULTS.model}): ${jevConfig(pi).enabled ? "ON" : "off"}`,
+					`Jev 4-way (${JEV_DEFAULTS.model}): ${jevConfig(pi).enabled ? "ON" : "off"} (every user message; Opus only if P>=${jevConfig(pi).opusThreshold})`,
 				].join("\n"),
 				"info",
 			);

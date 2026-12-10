@@ -22,7 +22,8 @@
   },
   "costRouter": {
     "jevClassifier": {
-      "enabled": false
+      "enabled": false,
+      "opusThreshold": 0.7
     }
   }
 }
