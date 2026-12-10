@@ -22,12 +22,19 @@
  *       With >= KIMI_AFTER_ERRORS errors, a cheap executor moves up to Kimi (middle step) before Opus.
  *       DeepSeek only steps in as a fallback when Muse fails because it's overloaded or rate-limited (retries).
  *
+ * Optional first-message classifier (OFF by default, see JEV_DEFAULTS and the README): when enabled, the
+ * first user message of a session that matches NO explicit rule (no skill, no #tag) is classified by
+ * TypeSafe Jev 1.14 (OpenRouter slug typesafe/jev-1.14) as routine / planning / hard, and that picks
+ * Muse / Kimi / Opus. Explicit rules and the error escalation always win. If Jev errors or times out,
+ * the rules above are used.
+ *
  * Switching models mid-session loses the prompt cache once (docs/virtual-models.md),
  * so the router stays on the same model for the whole turn and only changes when a new message arrives.
  *
  * Usage:  pi -e ./cost-router.ts --model router/auto     (or copy to ~/.pi/agent/extensions/)
  */
 
+import { appendFileSync } from "node:fs";
 import type { Api, Message, Model } from "@earendil-works/pi-ai";
 import type { ExtensionAPI, ExtensionContext, ModelRoute, ModelRouteRequest } from "@earendil-works/pi-coding-agent";
 
@@ -69,6 +76,27 @@ const LEVELS = {
 	high: { plan: "high", exec: "medium", escalate: "xhigh" },
 } as const;
 
+/**
+ * Optional Jev first-message classifier. Turn it on in settings.json:
+ *   "costRouter": { "jevClassifier": { "enabled": true } }
+ * or with the env var PI_COST_ROUTER_JEV=1 (0 turns it off). Any field below can be overridden there.
+ * Debug aid: set PI_COST_ROUTER_LOG=/path/file.jsonl to append one JSON line per classification.
+ */
+const JEV_DEFAULTS = {
+	enabled: false,
+	/** OpenRouter slug of the decision model (found via GET /api/v1/models?output_modalities=all). */
+	model: "typesafe/jev-1.14",
+	/** Give up and use the plain rules after this many ms. */
+	timeoutMs: 4000,
+	/** P(hard) needed to go to hardTarget. Below it, "hard" falls back to Kimi. */
+	hardThreshold: 0.7,
+	/** P(planning) needed to go to Kimi. */
+	planThreshold: 0.5,
+	/** Where "hard" goes: "opus" (default) or "kimi" if you never want a classifier to spend Opus money. */
+	hardTarget: "opus" as "opus" | "kimi",
+};
+type JevConfig = typeof JEV_DEFAULTS;
+
 // ---------------------------------------------------------------- types
 
 type Role = "plan" | "execPrimary" | "execSecondary" | "escalate";
@@ -76,6 +104,8 @@ interface RouterState {
 	role: Role;
 	/** Index (in messages) of the user message the role was decided for. */
 	userIndex: number;
+	/** How the role was chosen, when it was not by the plain rules. */
+	via?: "jev";
 }
 type Req = ModelRouteRequest<RouterState>;
 
@@ -107,15 +137,106 @@ function consecutiveToolErrors(messages: readonly Message[], userIndex: number):
 	return n;
 }
 
-function pickRoleForUserMessage(text: string): Role {
+/** The plain rules. `explicit` is true when a skill or a #tag decided it (Jev never overrides those). */
+function pickRoleForUserMessage(text: string): { role: Role; explicit: boolean } {
 	const lower = text.toLowerCase();
-	if (/(^|\s)#opus\b/.test(lower)) return "escalate";
+	if (/(^|\s)#opus\b/.test(lower)) return { role: "escalate", explicit: true };
 	const skill = skillNameOf(text);
-	if (skill && ESCALATE_SKILLS.has(skill)) return "escalate";
-	if (/(^|\s)#(plan|kimi)\b/.test(lower)) return "plan";
-	if (skill && PLAN_SKILLS.has(skill)) return "plan";
-	if (/(^|\s)#(exec|cheap)\b/.test(lower)) return "execPrimary";
-	return "execPrimary";
+	if (skill && ESCALATE_SKILLS.has(skill)) return { role: "escalate", explicit: true };
+	if (/(^|\s)#(plan|kimi)\b/.test(lower)) return { role: "plan", explicit: true };
+	if (skill && PLAN_SKILLS.has(skill)) return { role: "plan", explicit: true };
+	if (/(^|\s)#(exec|cheap)\b/.test(lower)) return { role: "execPrimary", explicit: true };
+	// Any other skill (implement, tdd, code-review...) is an explicit choice of the cheap executor.
+	return { role: "execPrimary", explicit: skill !== undefined };
+}
+
+// ---------------------------------------------------------------- optional Jev classifier
+
+function jevConfig(pi: ExtensionAPI): JevConfig {
+	const fromSettings = ((pi.getSettings() as Record<string, any>)?.costRouter?.jevClassifier ?? {}) as Partial<JevConfig>;
+	const cfg: JevConfig = { ...JEV_DEFAULTS, ...fromSettings };
+	const env = process.env.PI_COST_ROUTER_JEV;
+	if (env === "1") cfg.enabled = true;
+	if (env === "0") cfg.enabled = false;
+	return cfg;
+}
+
+const JEV_QUESTION = {
+	type: "choice",
+	instructions:
+		"A developer starts a coding-agent session with this first message. What kind of work does it ask for? " +
+		"Judge the difficulty and the thinking needed, not the length of the message.",
+	criteria: {
+		routine: "Trivial or normal change: small fix, rename, add a test, simple feature, explain or locate code, run a command",
+		planning: "Planning, design, architecture, writing a spec or tickets, comparing approaches, scoping a large piece of work",
+		hard: "Genuinely hard: subtle cross-cutting bug, concurrency, security-sensitive change, deep root-cause debugging, risky migration",
+	},
+} as const;
+
+interface JevOutcome {
+	role: Role;
+	kind: string;
+	probabilities: Record<string, number>;
+	ms: number;
+	cost: number;
+}
+
+function logJev(entry: Record<string, unknown>) {
+	const file = process.env.PI_COST_ROUTER_LOG;
+	if (!file) return;
+	try {
+		appendFileSync(file, `${JSON.stringify({ ts: new Date().toISOString(), ...entry })}\n`);
+	} catch {
+		/* debug aid only */
+	}
+}
+
+/** Ask Jev about the first message. Returns undefined on any failure, so the caller uses the plain rules. */
+async function classifyFirstMessage(cfg: JevConfig, request: Req, ctx: ExtensionContext, text: string): Promise<JevOutcome | undefined> {
+	const started = Date.now();
+	let timeoutHandle: ReturnType<typeof setTimeout> | undefined;
+	try {
+		const jev = ctx.modelRegistry.findOfType("classifier", PROVIDER, cfg.model);
+		if (!jev) {
+			logJev({ error: `classifier ${PROVIDER}/${cfg.model} not in catalog` });
+			return undefined;
+		}
+		// A real timer (not AbortSignal.timeout, whose timer is unref'd) so the race below always settles.
+		const timeout = new AbortController();
+		const timer = new Promise<"timeout">((resolve) => {
+			timeoutHandle = setTimeout(() => {
+				timeout.abort();
+				resolve("timeout");
+			}, cfg.timeoutMs);
+		});
+		const signal = request.signal ? AbortSignal.any([request.signal, timeout.signal]) : timeout.signal;
+		const result = await Promise.race([
+			ctx.modelRegistry.classify(jev, { state: { message: text.slice(0, 4000) }, questions: { kind: JEV_QUESTION } }, { signal }),
+			timer,
+		]);
+		const ms = Date.now() - started;
+		if (result === "timeout" || result.stopReason !== "stop") {
+			logJev({ ms, error: result === "timeout" ? "timeout" : (result.errorMessage ?? result.stopReason) });
+			return undefined;
+		}
+		const answer = result.answers.kind;
+		if (!answer || answer.type !== "choice") {
+			logJev({ ms, error: "no choice answer" });
+			return undefined;
+		}
+		const p = answer.probabilities;
+		let role: Role = "execPrimary";
+		if ((p.hard ?? 0) >= cfg.hardThreshold) role = cfg.hardTarget === "opus" ? "escalate" : "plan";
+		else if ((p.planning ?? 0) >= cfg.planThreshold || (p.hard ?? 0) >= cfg.planThreshold) role = "plan";
+		const cost = result.usage?.cost?.total ?? 0;
+		logJev({ ms, kind: answer.choice, probabilities: p, role, cost });
+		return { role, kind: answer.choice, probabilities: p, ms, cost };
+	} catch (err) {
+		logJev({ ms: Date.now() - started, error: String(err) });
+		return undefined;
+	} finally {
+		clearTimeout(timeoutHandle);
+	}
 }
 
 function find(ctx: ExtensionContext, role: Role): Model<Api> {
@@ -135,9 +256,9 @@ function levelFor(request: Req, role: Role) {
 	return role === "plan" ? table.plan : role === "escalate" ? table.escalate : table.exec;
 }
 
-function route(request: Req, ctx: ExtensionContext, role: Role, userIndex: number): ModelRoute<RouterState> {
-	const state: RouterState = { role, userIndex };
-	const same = request.state && request.state.role === role && request.state.userIndex === userIndex;
+function route(request: Req, ctx: ExtensionContext, role: Role, userIndex: number, via?: "jev"): ModelRoute<RouterState> {
+	const state: RouterState = via ? { role, userIndex, via } : { role, userIndex };
+	const same = request.state && request.state.role === role && request.state.userIndex === userIndex && request.state.via === via;
 	return { model: find(ctx, role), thinkingLevel: levelFor(request, role), state: same ? request.state : state };
 }
 
@@ -151,7 +272,7 @@ export default function (pi: ExtensionAPI) {
 		thinkingLevels: ["low", "medium", "high"],
 		contextWindow: 1_000_000,
 		maxTokens: 128_000,
-		route(request, ctx) {
+		async route(request, ctx) {
 			const userIndex = lastUserIndex(request.messages);
 
 			// 1. Requests outside the loop (compaction, summaries): the cheapest option.
@@ -169,7 +290,18 @@ export default function (pi: ExtensionAPI) {
 
 			// 3. New user message: decide the role.
 			if (request.reason === "user" || !request.state || request.state.userIndex !== userIndex) {
-				return route(request, ctx, pickRoleForUserMessage(textOf(request.messages[userIndex])), userIndex);
+				const text = textOf(request.messages[userIndex]);
+				const picked = pickRoleForUserMessage(text);
+				// Optional Jev: only the first user message of a session, only when no explicit rule applies.
+				const isFirstMessage = !request.state && request.messages.filter((m) => m.role === "user").length === 1;
+				if (!picked.explicit && isFirstMessage && request.reason === "user") {
+					const cfg = jevConfig(pi);
+					if (cfg.enabled) {
+						const jev = await classifyFirstMessage(cfg, request, ctx, text);
+						if (jev) return route(request, ctx, jev.role, userIndex, "jev");
+					}
+				}
+				return route(request, ctx, picked.role, userIndex);
 			}
 
 			// 4. Continuation (after tool calls): stay put, unless the agent is stuck.
@@ -192,6 +324,7 @@ export default function (pi: ExtensionAPI) {
 					`escalate:  ${PROVIDER}/${MODELS.escalate}`,
 					`Tags in your message: #opus  #kimi (or #plan)  #exec`,
 					`After ${KIMI_AFTER_ERRORS} consecutive tool errors it moves up to Kimi; after ${STUCK_AFTER_ERRORS}, to Opus.`,
+					`First-message Jev classifier (${JEV_DEFAULTS.model}): ${jevConfig(pi).enabled ? "ON" : "off"}`,
 				].join("\n"),
 				"info",
 			);

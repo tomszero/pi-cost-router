@@ -22,12 +22,19 @@
  *       Con >= KIMI_AFTER_ERRORS errores, un ejecutor barato sube a Kimi (paso intermedio) antes de Opus.
  *       DeepSeek solo entra como respaldo cuando Muse falla por sobrecarga/límite de tasa (reintentos).
  *
+ * Clasificador opcional del primer mensaje (DESACTIVADO por defecto; ver JEV_DEFAULTS y el README): si se activa,
+ * el primer mensaje de usuario de una sesión que NO active ninguna regla explícita (ni skill ni #etiqueta) lo
+ * clasifica TypeSafe Jev 1.14 (slug de OpenRouter typesafe/jev-1.14) como routine / planning / hard, y eso elige
+ * Muse / Kimi / Opus. Las reglas explícitas y la escalada por errores siempre ganan. Si Jev falla o tarda
+ * demasiado, se usan las reglas de arriba.
+ *
  * Cambiar de modelo a mitad de sesión pierde el caché de prompt una vez (docs/virtual-models.md),
  * por eso el router se queda en el mismo modelo durante todo el turno y solo cambia al llegar un mensaje nuevo.
  *
  * Uso:  pi -e ./cost-router.ts --model router/auto     (o copiar a ~/.pi/agent/extensions/)
  */
 
+import { appendFileSync } from "node:fs";
 import type { Api, Message, Model } from "@earendil-works/pi-ai";
 import type { ExtensionAPI, ExtensionContext, ModelRoute, ModelRouteRequest } from "@earendil-works/pi-coding-agent";
 
@@ -69,6 +76,27 @@ const LEVELS = {
 	high: { plan: "high", exec: "medium", escalate: "xhigh" },
 } as const;
 
+/**
+ * Clasificador Jev opcional del primer mensaje. Se activa en settings.json:
+ *   "costRouter": { "jevClassifier": { "enabled": true } }
+ * o con la variable de entorno PI_COST_ROUTER_JEV=1 (0 lo apaga). Cualquier campo de abajo se puede cambiar ahí.
+ * Ayuda de depuración: PI_COST_ROUTER_LOG=/ruta/archivo.jsonl agrega una línea JSON por clasificación.
+ */
+const JEV_DEFAULTS = {
+	enabled: false,
+	/** Slug de OpenRouter del modelo de decisión (sale de GET /api/v1/models?output_modalities=all). */
+	model: "typesafe/jev-1.14",
+	/** Si tarda más de estos ms, se rinde y usa las reglas simples. */
+	timeoutMs: 4000,
+	/** P(hard) necesaria para ir a hardTarget. Por debajo, "hard" cae a Kimi. */
+	hardThreshold: 0.7,
+	/** P(planning) necesaria para ir a Kimi. */
+	planThreshold: 0.5,
+	/** A dónde va "hard": "opus" (por defecto) o "kimi" si no quieres que un clasificador gaste Opus. */
+	hardTarget: "opus" as "opus" | "kimi",
+};
+type JevConfig = typeof JEV_DEFAULTS;
+
 // ---------------------------------------------------------------- tipos
 
 type Role = "plan" | "execPrimary" | "execSecondary" | "escalate";
@@ -76,6 +104,8 @@ interface RouterState {
 	role: Role;
 	/** Índice (en messages) del mensaje de usuario para el que se decidió el rol. */
 	userIndex: number;
+	/** Cómo se eligió el rol, cuando no fue por las reglas simples. */
+	via?: "jev";
 }
 type Req = ModelRouteRequest<RouterState>;
 
@@ -107,15 +137,106 @@ function consecutiveToolErrors(messages: readonly Message[], userIndex: number):
 	return n;
 }
 
-function pickRoleForUserMessage(text: string): Role {
+/** Las reglas simples. `explicit` es true cuando decidió una skill o una #etiqueta (Jev nunca las pisa). */
+function pickRoleForUserMessage(text: string): { role: Role; explicit: boolean } {
 	const lower = text.toLowerCase();
-	if (/(^|\s)#opus\b/.test(lower)) return "escalate";
+	if (/(^|\s)#opus\b/.test(lower)) return { role: "escalate", explicit: true };
 	const skill = skillNameOf(text);
-	if (skill && ESCALATE_SKILLS.has(skill)) return "escalate";
-	if (/(^|\s)#(plan|kimi)\b/.test(lower)) return "plan";
-	if (skill && PLAN_SKILLS.has(skill)) return "plan";
-	if (/(^|\s)#(exec|cheap)\b/.test(lower)) return "execPrimary";
-	return "execPrimary";
+	if (skill && ESCALATE_SKILLS.has(skill)) return { role: "escalate", explicit: true };
+	if (/(^|\s)#(plan|kimi)\b/.test(lower)) return { role: "plan", explicit: true };
+	if (skill && PLAN_SKILLS.has(skill)) return { role: "plan", explicit: true };
+	if (/(^|\s)#(exec|cheap)\b/.test(lower)) return { role: "execPrimary", explicit: true };
+	// Cualquier otra skill (implement, tdd, code-review...) es una elección explícita del ejecutor barato.
+	return { role: "execPrimary", explicit: skill !== undefined };
+}
+
+// ---------------------------------------------------------------- optional Jev classifier
+
+function jevConfig(pi: ExtensionAPI): JevConfig {
+	const fromSettings = ((pi.getSettings() as Record<string, any>)?.costRouter?.jevClassifier ?? {}) as Partial<JevConfig>;
+	const cfg: JevConfig = { ...JEV_DEFAULTS, ...fromSettings };
+	const env = process.env.PI_COST_ROUTER_JEV;
+	if (env === "1") cfg.enabled = true;
+	if (env === "0") cfg.enabled = false;
+	return cfg;
+}
+
+const JEV_QUESTION = {
+	type: "choice",
+	instructions:
+		"A developer starts a coding-agent session with this first message. What kind of work does it ask for? " +
+		"Judge the difficulty and the thinking needed, not the length of the message.",
+	criteria: {
+		routine: "Trivial or normal change: small fix, rename, add a test, simple feature, explain or locate code, run a command",
+		planning: "Planning, design, architecture, writing a spec or tickets, comparing approaches, scoping a large piece of work",
+		hard: "Genuinely hard: subtle cross-cutting bug, concurrency, security-sensitive change, deep root-cause debugging, risky migration",
+	},
+} as const;
+
+interface JevOutcome {
+	role: Role;
+	kind: string;
+	probabilities: Record<string, number>;
+	ms: number;
+	cost: number;
+}
+
+function logJev(entry: Record<string, unknown>) {
+	const file = process.env.PI_COST_ROUTER_LOG;
+	if (!file) return;
+	try {
+		appendFileSync(file, `${JSON.stringify({ ts: new Date().toISOString(), ...entry })}\n`);
+	} catch {
+		/* solo ayuda de depuración */
+	}
+}
+
+/** Pregunta a Jev por el primer mensaje. Devuelve undefined ante cualquier falla, y el llamador usa las reglas simples. */
+async function classifyFirstMessage(cfg: JevConfig, request: Req, ctx: ExtensionContext, text: string): Promise<JevOutcome | undefined> {
+	const started = Date.now();
+	let timeoutHandle: ReturnType<typeof setTimeout> | undefined;
+	try {
+		const jev = ctx.modelRegistry.findOfType("classifier", PROVIDER, cfg.model);
+		if (!jev) {
+			logJev({ error: `classifier ${PROVIDER}/${cfg.model} not in catalog` });
+			return undefined;
+		}
+		// Un temporizador real (no AbortSignal.timeout, cuyo timer es unref) para que la carrera de abajo siempre termine.
+		const timeout = new AbortController();
+		const timer = new Promise<"timeout">((resolve) => {
+			timeoutHandle = setTimeout(() => {
+				timeout.abort();
+				resolve("timeout");
+			}, cfg.timeoutMs);
+		});
+		const signal = request.signal ? AbortSignal.any([request.signal, timeout.signal]) : timeout.signal;
+		const result = await Promise.race([
+			ctx.modelRegistry.classify(jev, { state: { message: text.slice(0, 4000) }, questions: { kind: JEV_QUESTION } }, { signal }),
+			timer,
+		]);
+		const ms = Date.now() - started;
+		if (result === "timeout" || result.stopReason !== "stop") {
+			logJev({ ms, error: result === "timeout" ? "timeout" : (result.errorMessage ?? result.stopReason) });
+			return undefined;
+		}
+		const answer = result.answers.kind;
+		if (!answer || answer.type !== "choice") {
+			logJev({ ms, error: "no choice answer" });
+			return undefined;
+		}
+		const p = answer.probabilities;
+		let role: Role = "execPrimary";
+		if ((p.hard ?? 0) >= cfg.hardThreshold) role = cfg.hardTarget === "opus" ? "escalate" : "plan";
+		else if ((p.planning ?? 0) >= cfg.planThreshold || (p.hard ?? 0) >= cfg.planThreshold) role = "plan";
+		const cost = result.usage?.cost?.total ?? 0;
+		logJev({ ms, kind: answer.choice, probabilities: p, role, cost });
+		return { role, kind: answer.choice, probabilities: p, ms, cost };
+	} catch (err) {
+		logJev({ ms: Date.now() - started, error: String(err) });
+		return undefined;
+	} finally {
+		clearTimeout(timeoutHandle);
+	}
 }
 
 function find(ctx: ExtensionContext, role: Role): Model<Api> {
@@ -135,9 +256,9 @@ function levelFor(request: Req, role: Role) {
 	return role === "plan" ? table.plan : role === "escalate" ? table.escalate : table.exec;
 }
 
-function route(request: Req, ctx: ExtensionContext, role: Role, userIndex: number): ModelRoute<RouterState> {
-	const state: RouterState = { role, userIndex };
-	const same = request.state && request.state.role === role && request.state.userIndex === userIndex;
+function route(request: Req, ctx: ExtensionContext, role: Role, userIndex: number, via?: "jev"): ModelRoute<RouterState> {
+	const state: RouterState = via ? { role, userIndex, via } : { role, userIndex };
+	const same = request.state && request.state.role === role && request.state.userIndex === userIndex && request.state.via === via;
 	return { model: find(ctx, role), thinkingLevel: levelFor(request, role), state: same ? request.state : state };
 }
 
@@ -151,7 +272,7 @@ export default function (pi: ExtensionAPI) {
 		thinkingLevels: ["low", "medium", "high"],
 		contextWindow: 1_000_000,
 		maxTokens: 128_000,
-		route(request, ctx) {
+		async route(request, ctx) {
 			const userIndex = lastUserIndex(request.messages);
 
 			// 1. Solicitudes fuera del bucle (compactación, resúmenes): lo más barato.
@@ -169,7 +290,18 @@ export default function (pi: ExtensionAPI) {
 
 			// 3. Mensaje nuevo del usuario: decidir el rol.
 			if (request.reason === "user" || !request.state || request.state.userIndex !== userIndex) {
-				return route(request, ctx, pickRoleForUserMessage(textOf(request.messages[userIndex])), userIndex);
+				const text = textOf(request.messages[userIndex]);
+				const picked = pickRoleForUserMessage(text);
+				// Jev opcional: solo el primer mensaje de usuario de la sesión, y solo si no aplica ninguna regla explícita.
+				const isFirstMessage = !request.state && request.messages.filter((m) => m.role === "user").length === 1;
+				if (!picked.explicit && isFirstMessage && request.reason === "user") {
+					const cfg = jevConfig(pi);
+					if (cfg.enabled) {
+						const jev = await classifyFirstMessage(cfg, request, ctx, text);
+						if (jev) return route(request, ctx, jev.role, userIndex, "jev");
+					}
+				}
+				return route(request, ctx, picked.role, userIndex);
 			}
 
 			// 4. Continuación (tras herramientas): quedarse, salvo que el agente esté atascado.
@@ -192,6 +324,7 @@ export default function (pi: ExtensionAPI) {
 					`escala:    ${PROVIDER}/${MODELS.escalate}`,
 					`Etiquetas en tu mensaje: #opus  #kimi (o #plan)  #exec`,
 					`Con ${KIMI_AFTER_ERRORS} errores seguidos de herramientas sube a Kimi; con ${STUCK_AFTER_ERRORS}, a Opus.`,
+					`Clasificador Jev del primer mensaje (${JEV_DEFAULTS.model}): ${jevConfig(pi).enabled ? "ACTIVO" : "apagado"}`,
 				].join("\n"),
 				"info",
 			);

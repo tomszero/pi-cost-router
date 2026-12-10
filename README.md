@@ -2,7 +2,7 @@
 
 **Spanish version:** [es/README.md](es/README.md)
 
-Tested with Pi 1.9.0 (`@earendil-works/pi-coding-agent`) on Dec 9, 2026, Caracas time. What was and wasn't tested is listed at the end.
+Tested with Pi 1.9.0 (`@earendil-works/pi-coding-agent`) on Dec 9–10, 2026, Caracas time, including live calls to OpenRouter. What was and wasn't tested is listed at the end.
 
 ## How automatic model selection works
 
@@ -19,6 +19,7 @@ Pi does **not** let you set `model:` in the frontmatter of a skill or a prompt t
 | 4 consecutive errors | moves up to **Opus** for the rest of that turn; your next message starts cheap again |
 | Muse fails because it's overloaded or rate-limited (retry) | **DeepSeek V4.1 Flash 1017** as fallback |
 | Compaction and summaries | Muse |
+| *(optional, off by default)* first message of a session with no skill and no `#tag`, classified by Jev | Muse / Kimi / Opus, see [below](#optional-first-message-classifier-jev) |
 
 Shortcuts (prompt templates): `/opus <task>`, `/kimi <task>`, `/cheap <task>`, `/stuck [what you tried]`. With skills, put the tag at the end: `/skill:code-review main #opus`.
 `/router` shows the active rules. To change skills, thresholds, or models, edit the constants at the top of `cost-router.ts`.
@@ -59,7 +60,7 @@ npx skills@latest add mattpocock/skills -a pi     # include setup-matt-pocock-sk
 pi        # starts on router/auto
 ```
 
-If you already had a `settings.json`, merge by hand: `defaultProvider: "router"`, `defaultModel: "auto"`, `enabledModels` and `modelThinkingLevels` from `settings.json`. `Ctrl+P` cycles through the 5 models in `enabledModels`; so do `/model` and `/scoped-models`.
+If you already had a `settings.json`, merge by hand: `defaultProvider: "router"`, `defaultModel: "auto"`, `enabledModels`, `modelThinkingLevels` and `costRouter` from `settings.json`. `Ctrl+P` cycles through the 5 models in `enabledModels`; so do `/model` and `/scoped-models`.
 
 ## Models, prices, and why
 
@@ -83,6 +84,43 @@ Cost per session, only what's published:
 
 Automatic: only with `/skill:improve-codebase-architecture`, or with 4 consecutive tool errors in a turn. Manual: `#opus`, `/opus`, `/stuck`, or the `reviewer-opus` agent for big reviews. If you'd rather architecture **not** escalate on its own, empty `ESCALATE_SKILLS` in `cost-router.ts`.
 
+## Optional: first-message classifier (Jev)
+
+Off by default. When on, the **first user message of a session** is classified by TypeSafe **Jev 1.14** (OpenRouter slug `typesafe/jev-1.14`, USD 0.042/M input tokens, no output charge; it is a "decision" model, so it only shows up in `GET /api/v1/models?output_modalities=all`, not in the default list). Jev answers one question: is the request `routine`, `planning` or `hard`, with a probability for each. Then:
+
+| Jev says | Goes to |
+|---|---|
+| `hard` with P ≥ `hardThreshold` (0.7) | Opus (or Kimi if `hardTarget` is `"kimi"`) |
+| `planning` with P ≥ `planThreshold` (0.5), or `hard` below the threshold but ≥ 0.5 | Kimi |
+| anything else | Muse |
+
+Rules that always win (Jev isn't even called): a skill (`/skill:…`), any `#opus`/`#kimi`/`#plan`/`#exec` tag (so `/opus`, `/kimi`, `/cheap`, `/stuck` too), and the error escalation later in the turn. Jev only looks at the first message; later messages use the plain rules. If Jev errors, times out (`timeoutMs`, 4000 by default) or isn't in the catalog, the plain rules are used as if it were off.
+
+Turn it on in `settings.json` (any field is optional):
+
+```json
+"costRouter": {
+  "jevClassifier": { "enabled": true, "timeoutMs": 4000, "hardThreshold": 0.7, "planThreshold": 0.5, "hardTarget": "opus" }
+}
+```
+
+or per run with `PI_COST_ROUTER_JEV=1` (`0` forces it off). `PI_COST_ROUTER_LOG=/path/jev.jsonl` appends one JSON line per classification (kind, probabilities, latency, cost, role) for tuning. `/router` shows whether it's on.
+
+Measured on Dec 10, 2026 with the real key (8 sample first messages, the downstream model call intercepted so nothing else was billed):
+
+| First message | Jev | P(routine/planning/hard) | Latency | Jev cost | Routed to |
+|---|---|---|---|---|---|
+| Rename the variable foo to bar in utils.ts | routine | 1 / 0 / 0 | 194 ms | $0.0000183 | Muse |
+| Fix the typo in the README heading | routine | 1 / 0 / 0 | 171 ms | $0.0000182 | Muse |
+| Add a unit test for the parseDate helper | routine | 1 / 0 / 0 | 162 ms | $0.0000183 | Muse |
+| Where is the retry logic for failed HTTP requests implemented? | routine | 1 / 0 / 0 | 213 ms | $0.0000184 | Muse |
+| Help me design the architecture for a multi-tenant billing system and break it into tickets | planning | 0 / 1 / 0 | 190 ms | $0.0000186 | Kimi |
+| Plan the migration of our monolith to services: compare strangler-fig vs big-bang and propose phases | planning | 0 / 0.99 / 0.01 | 145 ms | $0.0000189 | Kimi |
+| Intermittent deadlock under load in our connection pool; threads hang after a failover. Find the root cause. | hard | 0 / 0 / 1 | 161 ms | $0.0000191 | Opus |
+| Audit our JWT refresh-token rotation for race conditions and token replay vulnerabilities, then propose a fix | hard | 0 / 0.01 / 0.99 | 197 ms | $0.0000187 | Opus |
+
+A second run of the same 8 gave the same 8 labels (latency 145–253 ms over both runs). Cost is about USD 0.00002 per session. This is a small, hand-written sample: it shows the plumbing works and the labels were sensible, not that Jev is accurate on your real messages. Check `PI_COST_ROUTER_LOG` for a week before trusting `hard → Opus`; set `"hardTarget": "kimi"` if you never want a classifier to spend Opus money.
+
 ## Cost controls
 
 1. **Limit on the OpenRouter key.** Keys have `limit` and `limit_reset` (`daily`, `weekly`, or `monthly`); when the limit is reached, OpenRouter returns 402. They're created/edited through the API with a *management key* ([docs](https://openrouter.ai/docs/guides/overview/auth/management-api-keys), [limits](https://openrouter.ai/docs/api-reference/limits)):
@@ -92,8 +130,9 @@ Automatic: only with `/skill:improve-codebase-architecture`, or with 4 consecuti
    ```
    (Creating the key from the dashboard should also let you set a limit; I didn't verify that.) Check what's left with `GET https://openrouter.ai/api/v1/key`.
 2. **Cache.** Opus charges 0.20 per M for cache reads vs. 4 for normal input. That's why the router doesn't switch models within a turn, and Pi sends session-affinity headers to OpenRouter by default. Enabled in `settings.json`: cache-miss and compaction-cost notices (`notices`). Pi also "warms" caches (`cacheWarming: "idle"` by default) when the model declares a cache lifetime.
-3. **`/session`** in Pi shows cost per model; if Opus shows up a lot, tune the rules.
-4. Providers: I deliberately didn't use `:floor`/`:nitro` or `sort: "price"`. By default OpenRouter weighs effective price (including cache hit rate), speed, and reliability; forcing the cheapest can switch providers between turns and lose the cache. If you still want the cheapest, set `"sort": "price"` in `openRouterRouting` ([doc](https://openrouter.ai/docs/guides/routing/provider-selection)).
+3. **Cap output tokens.** Pi asks OpenRouter for each model's full output limit (131,072 tokens for Kimi) and OpenRouter checks that your *credit balance* can pay for that many tokens before it runs the request. On a key with plenty of credit this is invisible; on a nearly empty account Kimi/DeepSeek/Opus fail with `402 … can only afford N tokens` even for a one-word answer. If that happens, or you simply want a hard ceiling, add `"maxTokens"` to the model in `models.json`, e.g. `"moonshotai/kimi-k3.1-pro": { "maxTokens": 16384, "compat": { … } }` (`maxTokens` is a documented `modelOverrides` field; it worked in the live tests).
+4. **`/session`** in Pi shows cost per model; if Opus shows up a lot, tune the rules.
+5. Providers: I deliberately didn't use `:floor`/`:nitro` or `sort: "price"`. By default OpenRouter weighs effective price (including cache hit rate), speed, and reliability; forcing the cheapest can switch providers between turns and lose the cache. If you still want the cheapest, set `"sort": "price"` in `openRouterRouting` ([doc](https://openrouter.ai/docs/guides/routing/provider-selection)).
 
 ## Alternative without an extension: OpenRouter Auto Router
 
@@ -101,30 +140,44 @@ Automatic: only with `/skill:improve-codebase-architecture`, or with 4 consecuti
 
 ## What was verified and what wasn't
 
-Verified in real Pi 1.9.0, with a fake key (the request reaches OpenRouter and returns 401, which is enough to see which model was chosen):
-- `settings.json` and `models.json` validate against Pi's official schemas.
-- The extension loads, `router/auto` shows up in the model list, and it's the default model from `settings.json`.
-- Normal message → Muse; `/skill:to-spec` → Kimi; `/skill:implement` → Muse; `/skill:improve-codebase-architecture`, `/opus`, `/stuck` → Opus; `/kimi` → Kimi; `/cheap` → Muse. Per-role reasoning levels are correct.
-- The 4 slugs exist in Pi's catalog and accept suffixes (`…:free:low` is read as `:free` + level `low`).
-- `install.sh` copies everything, and the `subagent` extension loads and registers the `subagent` tool. The error-escalation rules were tested with a unit test (`tests/route-test.ts`).
+**Live, with a real OpenRouter key (Dec 10, 2026), real Pi 1.9.0 in a scratch `HOME`:**
 
-Not verified (needs your real key):
-- Real model responses, how well free Muse handles tool calling, and its rate limit.
-- Whether 2 and 4 consecutive errors is a good threshold; that a `bash` with exit ≠ 0 counts as a tool error is visible in Pi's code (`bash.ts` throws an error) but wasn't run live.
+| Route | Result | Model that answered |
+|---|---|---|
+| Normal message | PASS | `meta/muse-ember-1.1:free` |
+| `/skill:implement` | PASS | `meta/muse-ember-1.1:free` |
+| `/cheap …` | PASS | `meta/muse-ember-1.1:free` |
+| `#kimi` | PASS | `moonshotai/kimi-k3.1-pro` |
+| `/skill:to-spec` | PASS | `moonshotai/kimi-k3.1-pro` |
+| `#opus` (one tiny call) | PASS | `anthropic/claude-opus-5.5` |
+| Fallback when Muse is rate-limited (429) | PASS | `deepseek/deepseek-v4.1-flash-1017` answered after Muse returned 429 |
+| Error escalation: 4 failing `bash` calls | PASS | Muse ×2, then Kimi ×2, then Opus for the final answer |
+| Jev classifier (8 messages, see above) | PASS | routed as in the table |
+| Jev disabled by default / explicit rules win / timeout / unknown slug | PASS | rules used, no Jev call or fallback |
+
+- Slugs and prices re-read from `GET /api/v1/models` on Dec 10: unchanged (Muse 1.1 still only `:free`).
+- `openRouterRouting` is sent as the `provider` field and OpenRouter accepted it (checked on the wire: `{"data_collection":"deny","max_price":{…}}`).
+- The Muse rate-limit fallback used a local proxy that returns a real-looking 429 for the Muse model and forwards everything else to OpenRouter; I did not exhaust the 50-requests-a-day free quota to trigger it for real.
+- Unit test `tests/route-test.ts` (31 cases, no network): all pass. `settings.json` and `models.json` validate against Pi's schemas.
+- `install.sh` copies everything, and the `subagent` extension loads and registers the `subagent` tool.
+
+Not verified:
+- Real quality of Muse's free tier with long tool-calling sessions, and its daily rate limit in practice.
+- Whether 2 and 4 consecutive errors are good thresholds (they work mechanically).
 - Whether the AI Hero `implement-spec`/`code-review` skills use the agents in `agents/` well (they rely on the "Skill tool" and Claude Code subagents; Pi reads the skill with `read`). Try it on a toy repo first.
-- `data_collection: "deny"` and `max_price` on the three models (valid fields in Pi's schema and in OpenRouter's docs, no real request).
+- Whether Jev's labels hold up on your real first messages (see above).
 - Prices change: check https://openrouter.ai/models before relying on them.
 
 ## Files
 
 ```
-settings.json              default model, Ctrl+P models, cache notices
+settings.json              default model, Ctrl+P models, cache notices, costRouter.jevClassifier toggle
 models.json                OpenRouter routing per model (privacy and max price)
 extensions/cost-router.ts  the router (virtual model router/auto)
 agents/*.md                agents for the subagent extension (each with its model)
 prompts/*.md               /opus /kimi /cheap /stuck
 install.sh                 copies everything to ~/.pi/agent
-tests/route-test.ts        unit test of the router rules (npx tsx tests/route-test.ts)
+tests/route-test.ts        unit test of the router rules, incl. Jev (npx tsx tests/route-test.ts)
 ```
 
 Pi sources (repo `earendil-works/pi`, main branch as of Dec 9, 2026): `docs/virtual-models.md`, `docs/extensions.md`, `docs/settings.md`, `docs/models-configuration.md`, `docs/providers.md`, `examples/extensions/jev-router.ts`, `examples/extensions/subagent/`.
