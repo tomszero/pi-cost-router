@@ -44,24 +44,7 @@ npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.9.0
 pi --version
 ```
 
-### 2. Clave de OpenRouter y créditos
-
-Crea una clave en [openrouter.ai/keys](https://openrouter.ai/keys). Déjala en el entorno. Pi lee `OPENROUTER_API_KEY` ([providers](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/docs/providers.md)). `/login openrouter` también sirve, y guarda la clave en `~/.pi/agent/auth.json`. El `.gitignore` de este repo ignora `auth.json` y `.env`. No subas ninguno de los dos.
-
-```bash
-export OPENROUTER_API_KEY=...    # perfil del shell, no un archivo del repo
-```
-
-Los modelos de pago necesitan créditos. Pi 1.9.0 toma el `maxTokens` de cada modelo de chat de OpenRouter del campo de catálogo `top_provider.max_completion_tokens` (`pi-ai`, `providers/openrouter.js`). El 10 de diciembre de 2026 esos topes del catálogo eran 524.288 tokens para Muse Ember 1.1 (gratis), 943.718 para DeepSeek V4.1 Flash 1017, 693.000 para Kimi K3.1 Pro y 128.000 para Opus 5.5. OpenRouter comprueba que tu saldo alcance para pagar esa salida antes de ejecutar la llamada. Con saldo 0, o casi vacío, responde **402** incluso para una respuesta corta. Una prueba en vivo de este router el 9 y 10 de diciembre de 2026 vio `402 … can only afford N tokens`. Dos salidas:
-
-- Carga créditos: [openrouter.ai/settings/credits](https://openrouter.ai/settings/credits). Saldo: `GET https://openrouter.ai/api/v1/credits` ([docs](https://openrouter.ai/docs/api/api-reference/credits/get-remaining-credits.md)).
-- Tapa la salida en `models.json` con `maxTokens` en ese modelo (un [model override](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/docs/models-configuration.md) documentado). Ejemplo: `"moonshotai/kimi-k3.1-pro": { "maxTokens": 16384, "compat": { … } }`.
-
-Ponle también un tope de gasto a la clave. Las claves de OpenRouter aceptan `limit` y `limit_reset` en `daily`, `weekly` o `monthly` ([management API keys](https://openrouter.ai/docs/guides/overview/auth/management-api-keys)). Una management key no puede llamar a la API de inferencia. Al llegar al tope, OpenRouter frena esa clave.
-
-Muse Ember 1.1 gratis cuesta $0 y tiene límite de tasa. Este repo no le pone `data_collection: "deny"`. Lee la página del modelo antes de mandar datos que no puedes compartir: [openrouter.ai/meta/muse-ember-1.1:free](https://openrouter.ai/meta/muse-ember-1.1:free).
-
-### 3. Instalar este setup
+### 2. Instalar este setup
 
 Los prompts en español (`/barato`, `/atascado`) salen de este directorio:
 
@@ -85,7 +68,7 @@ Si `settings.json` o `models.json` ya existen, el script avisa y no los toca. Me
 
 `bash install.sh` en la raíz instala los prompts en inglés (`/cheap`, `/stuck`). Los dos scripts escriben en el mismo directorio del agente; la segunda corrida reemplaza la extensión, los agentes y los prompts.
 
-### 4. Instalar las skills de AI Hero
+### 3. Instalar las skills de AI Hero
 
 Pi descubre skills en `~/.agents/skills/` y en `~/.pi/agent/skills/` ([skills](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/docs/skills.md)). El id de agente `pi` del CLI `skills` instala en `~/.agents/skills/` (global) o `.agents/skills/` (proyecto). Listar el repo con `--agent pi` funcionó el 10 de diciembre de 2026; ese chequeo no ejecutó la instalación contra un directorio home.
 
@@ -101,9 +84,10 @@ Después, una vez por repo, dentro de Pi:
 
 Esa skill deja el issue tracker, las etiquetas de triage y el layout de docs de dominio que esperan las otras skills de ingeniería.
 
-### 5. Primera corrida
+### 4. Primera corrida
 
 ```bash
+export OPENROUTER_API_KEY=...   # perfil del shell; Pi lee esto, no un archivo del repo
 cd /ruta/de/tu/proyecto
 pi
 ```
@@ -390,7 +374,7 @@ El modelo fijo de cada agente es la línea `model:` de su `agents/*.md`. Aplica 
 
 ## Problemas frecuentes
 
-**402, can only afford N tokens.** Los créditos de la clave no cubren la salida máxima que pidió Pi. Carga créditos o pon `maxTokens` en ese modelo dentro de `models.json`. Mira [Clave de OpenRouter y créditos](#2-clave-de-openrouter-y-créditos).
+**402, can only afford N tokens.** Los créditos de la clave no cubren la salida máxima que pidió Pi. Carga créditos o pon `maxTokens` en ese modelo dentro de `models.json`.
 
 **429 o "rate limit" en Muse gratis.** El router trata ese reintento como transitorio y llama a DeepSeek en esa solicitud. Si pasa todo el tiempo, pon `MODELS.execPrimary` en `deepseek/deepseek-v4.1-flash-1017` o en el Muse de pago `meta/muse-ember`, y vuelve a instalar el archivo de la extensión.
 
