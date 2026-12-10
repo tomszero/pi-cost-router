@@ -43,13 +43,13 @@ import type { ExtensionAPI, ExtensionContext, ModelRoute, ModelRouteRequest } fr
 const PROVIDER = "openrouter"; // Pi's physical provider
 const MODELS = {
 	plan: "moonshotai/kimi-k3.1-pro",
-	// As of Dec 9, 2026, Muse Ember 1.1 only exists as ":free" on OpenRouter (rate-limited; check its data policy).
+	// Free Muse slug: rate-limited. Check its data policy before sending data you cannot share.
 	execPrimary: "meta/muse-ember-1.1:free",
 	execSecondary: "deepseek/deepseek-v4.1-flash-1017",
 	escalate: "anthropic/claude-opus-5.5",
 } as const;
 
-/** AI Hero skills that plan/design (names verified in mattpocock/skills) -> Kimi.
+/** AI Hero skills that plan/design -> Kimi.
  *  research, triage, prototype, tdd, implement, diagnosing-bugs, code-review... stay on the cheap executor. */
 const PLAN_SKILLS = new Set([
 	"grill-with-docs",

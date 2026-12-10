@@ -4,7 +4,7 @@
 
 Setup para gastar poco con el agente de código [Pi](https://pi.dev/) sobre [OpenRouter](https://openrouter.ai/). El trabajo de todos los días corre en Muse Ember 1.1. Las skills de planificación van a Kimi K3.1 Pro. Claude Opus 5.5 entra solo si lo pides, o cuando el agente se atasca. Está armado para las [skills AI Hero de Matt Pocock](https://github.com/mattpocock/skills) (MIT).
 
-Revisado contra Pi **1.9.0** (`@earendil-works/pi-coding-agent`) y el catálogo de OpenRouter el **10 de diciembre de 2026**.
+Escrito para Pi **1.9.0** (`@earendil-works/pi-coding-agent`).
 
 ## Contenido
 
@@ -31,14 +31,14 @@ macOS o Linux:
 curl -fsSL https://pi.dev/install.sh | sh
 ```
 
-Es el instalador de la [guía rápida](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/docs/quickstart.md) de Pi 1.9.0. Es interactivo (instalar, reinstalar o desinstalar). La verificación con npm de esta guía no lo fue:
+Es el instalador de la [guía rápida](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/docs/quickstart.md) de Pi 1.9.0. Es interactivo (instalar, reinstalar o desinstalar). Para fijar esta versión con npm:
 
 ```bash
 node -v   # 22.19 o más nuevo
 npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.9.0
 ```
 
-`npm view` reportó `1.9.0` como la versión publicada, y `pi --version` imprimió `1.9.0` después de esa instalación. Más adelante se actualiza con `pi update` (npm no fija las dependencias transitivas; el instalador de shell sí).
+Confírmalo con `pi --version`. Más adelante se actualiza con `pi update` (npm no fija las dependencias transitivas; el instalador de shell sí).
 
 ```bash
 pi --version
@@ -70,7 +70,7 @@ Si `settings.json` o `models.json` ya existen, el script avisa y no los toca. Me
 
 ### 3. Instalar las skills de AI Hero
 
-Pi descubre skills en `~/.agents/skills/` y en `~/.pi/agent/skills/` ([skills](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/docs/skills.md)). El id de agente `pi` del CLI `skills` instala en `~/.agents/skills/` (global) o `.agents/skills/` (proyecto). Listar el repo con `--agent pi` funcionó el 10 de diciembre de 2026; ese chequeo no ejecutó la instalación contra un directorio home.
+Pi descubre skills en `~/.agents/skills/` y en `~/.pi/agent/skills/` ([skills](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/docs/skills.md)). El id de agente `pi` del CLI `skills` instala en `~/.agents/skills/` (global) o `.agents/skills/` (proyecto).
 
 ```bash
 npx skills add mattpocock/skills --skill '*' --agent pi --global --yes
@@ -125,7 +125,7 @@ Si editas un archivo bajo `~/.pi/agent` con Pi abierto, corre `/reload`.
 
 Pi carga extensiones desde `~/.pi/agent/extensions/` ([extensions](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/docs/extensions.md)). Un `.ts` suelto puede vivir en ese directorio. Una extensión de varios archivos va en un subdirectorio con `index.ts`.
 
-Estas cinco existen en Pi **v1.9.0**, `packages/coding-agent/examples/extensions/`. Esas rutas respondieron HTTP 200 en ese tag el 10 de diciembre de 2026. Son ejemplos que copias, no paquetes de npm.
+Estas cinco vienen con Pi **v1.9.0** en `packages/coding-agent/examples/extensions/`. Son ejemplos que copias, no paquetes de npm.
 
 ### subagent (hace falta)
 
@@ -168,11 +168,11 @@ curl -fsSL "$RAW/plan-mode/utils.ts" -o "$DEST/plan-mode/utils.ts"
 
 `examples/extensions/jev-router.ts` de Pi es otro router (OpenAI Codex más la API propia de TypeSafe). Este setup no lo usa. El clasificador opcional de aquí llama a `typesafe/jev-1.14` **por OpenRouter**.
 
-Hay más ejemplos en ese directorio. Para esta guía solo se leyeron los de arriba.
+Hay más ejemplos en ese directorio.
 
 ## Skills y qué modelo usa cada una
 
-El frontmatter de una skill no puede fijar `model:`. Pi expande `/skill:nombre` a un mensaje que empieza con `<skill name="nombre" …>`, y esta extensión lee ese nombre. Las descripciones de abajo son el campo `description` de [mattpocock/skills](https://github.com/mattpocock/skills) `main` el 10 de diciembre de 2026. La licencia de esas skills es MIT.
+El frontmatter de una skill no puede fijar `model:`. Pi expande `/skill:nombre` a un mensaje que empieza con `<skill name="nombre" …>`, y esta extensión lee ese nombre. Las descripciones de abajo siguen las skills de [mattpocock/skills](https://github.com/mattpocock/skills) (MIT).
 
 Se invocan con `/skill:nombre` y los argumentos que lleve. Las que ese repo marca como user-invoked traen `disable-model-invocation: true`: las escribes tú.
 
@@ -290,7 +290,7 @@ Si Muse no está en el catálogo, el ejecutor cae a DeepSeek en lugar de lanzar.
 
 Apagado por defecto (`costRouter.jevClassifier.enabled` es `false` en `settings.json`).
 
-Cuando está prendido, clasifica **solo el primer mensaje de usuario de una sesión**, y solo si no hubo skill ni etiqueta. El clasificador es el modelo de OpenRouter `typesafe/jev-1.14` (modelo de decisión: $0,042 por millón de tokens de entrada, $0 de salida, en el catálogo del 10 de diciembre de 2026). No está en la lista normal de modelos de chat; Pi lo carga como clasificador. Esta llamada usa `OPENROUTER_API_KEY`. El proveedor TypeSafe aparte de Pi usa `TYPESAFE_API_KEY`; esta extensión no.
+Cuando está prendido, clasifica **solo el primer mensaje de usuario de una sesión**, y solo si no hubo skill ni etiqueta. El clasificador es el modelo de OpenRouter [`typesafe/jev-1.14`](https://openrouter.ai/typesafe/jev-1.14). Es un modelo de decisión, así que no sale en la lista normal de chat; Pi lo carga como clasificador. El precio vigente está en esa página. Esta llamada usa `OPENROUTER_API_KEY`. El proveedor TypeSafe aparte de Pi usa `TYPESAFE_API_KEY`; esta extensión no.
 
 Jev elige `routine`, `planning` o `hard` con probabilidades. Defaults del código:
 
@@ -321,21 +321,21 @@ agrega una línea JSON por clasificación (marca de tiempo, probabilidades, rol 
 
 ## Costos
 
-Precios de catálogo de OpenRouter `GET /api/v1/models` el **10 de diciembre de 2026** (Jev del mismo API con `output_modalities=all`, porque los modelos de decisión no salen en la lista normal). El API reporta USD **por token**. La tabla está en USD **por millón de tokens** (precio de catálogo × 1.000.000). El proveedor que atiende la solicitud puede cobrar otra tarifa. Aquí no se estiman totales por sesión.
+Los precios cambian. La tarifa vigente por token está en la página de cada modelo. El proveedor que atiende la solicitud puede cobrar distinto del precio de catálogo de esa página.
 
-| Rol | Slug | Entrada | Salida | Lectura de caché |
-|---|---|---|---|---|
-| Ejecutar | `meta/muse-ember-1.1:free` | 0 | 0 | no figura |
-| Respaldo | `deepseek/deepseek-v4.1-flash-1017` | 0,045 | 0,25 | 0,0025 |
-| Planificar | `moonshotai/kimi-k3.1-pro` | 0,253 | 8,10 | 0,18 |
-| Escalar | `anthropic/claude-opus-5.5` | 4 | 20 | 0,20 (escritura de caché 5) |
-| Clasificador, apagado si no lo prendes | `typesafe/jev-1.14` | 0,042 | 0 | no figura |
+| Rol | Modelo |
+|---|---|
+| Ejecutar | [`meta/muse-ember-1.1:free`](https://openrouter.ai/meta/muse-ember-1.1:free) |
+| Respaldo | [`deepseek/deepseek-v4.1-flash-1017`](https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017) |
+| Planificar | [`moonshotai/kimi-k3.1-pro`](https://openrouter.ai/moonshotai/kimi-k3.1-pro) |
+| Escalar | [`anthropic/claude-opus-5.5`](https://openrouter.ai/anthropic/claude-opus-5.5) |
+| Clasificador, apagado si no lo prendes | [`typesafe/jev-1.14`](https://openrouter.ai/typesafe/jev-1.14) |
 
-En estos números de catálogo, la entrada de Opus es unas 16 veces la de Kimi y la salida unas 2,5 veces. Muse a $0 es el default por eso.
+Jev es un modelo de decisión, así que OpenRouter lo omite de la lista normal de chat. La página igual muestra el precio, y también `GET /api/v1/models?output_modalities=all`.
 
-`models.json` configura el routing de OpenRouter en los tres modelos de chat de pago. `data_collection: "deny"` deja fuera a los proveedores que guardan datos o entrenan con ellos (el texto del schema de modelos de Pi). `max_price` es USD por millón de tokens: Kimi tiene tope 3 de entrada / 12 de salida, DeepSeek 0,35 / 1,3. Opus no tiene tope de precio. Muse Ember 1.0 de pago (`meta/muse-ember`) estaba a 0,10 / 0,50 por millón en la misma lectura del catálogo, por si más adelante apuntas `execPrimary` ahí.
+`models.json` configura el routing de OpenRouter en los tres modelos de chat de pago. `data_collection: "deny"` deja fuera a los proveedores que guardan datos o entrenan con ellos (el texto del schema de modelos de Pi). `max_price` es USD por millón de tokens: Kimi tiene tope 3 de entrada / 12 de salida, DeepSeek 0,35 / 1,3. Opus no tiene tope de precio. Para usar Muse Ember 1.0 de pago en lugar del slug gratis, apunta `execPrimary` a `meta/muse-ember` y revisa [su página](https://openrouter.ai/meta/muse-ember).
 
-Cómo gastar poco, que ya es como está armado este repo:
+Cómo gastar poco:
 
 - Deja Jev apagado hasta que quieras clasificación del primer mensaje.
 - Usa `/opus` y `reviewer-opus` a propósito. Un mensaje normal se queda en Muse.
@@ -374,7 +374,7 @@ El modelo fijo de cada agente es la línea `model:` de su `agents/*.md`. Aplica 
 
 ## Problemas frecuentes
 
-**402, can only afford N tokens.** Los créditos de la clave no cubren la salida máxima que pidió Pi. Carga créditos o pon `maxTokens` en ese modelo dentro de `models.json`.
+**402, can only afford N tokens.** OpenRouter rechaza la llamada cuando el saldo de la clave no cubre la salida máxima que envía Pi (los tokens máximos de completado del modelo). Carga créditos, o pon un `maxTokens` más bajo en ese modelo dentro de `models.json`.
 
 **429 o "rate limit" en Muse gratis.** El router trata ese reintento como transitorio y llama a DeepSeek en esa solicitud. Si pasa todo el tiempo, pon `MODELS.execPrimary` en `deepseek/deepseek-v4.1-flash-1017` o en el Muse de pago `meta/muse-ember`, y vuelve a instalar el archivo de la extensión.
 
