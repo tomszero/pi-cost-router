@@ -1,0 +1,18 @@
+import ext from "../extensions/cost-router.ts";
+let def:any; ext({registerVirtualModel:(d:any)=>{def=d}, registerCommand:()=>{}} as any);
+const reg={find:(p:string,id:string)=>({provider:p,id})};
+const ctx:any={modelRegistry:reg};
+const u=(t:string)=>({role:"user",content:t});
+const tr=(e:boolean)=>({role:"toolResult",isError:e,toolName:"bash",content:[]});
+const r=(reason:string,messages:any[],state?:any,extra:any={})=>{const x=def.route({thinkingLevel:"medium",reason,messages,state,...extra},ctx);return `${x.model.id}:${x.thinkingLevel} ${JSON.stringify(x.state)}`};
+console.log(r("user",[u('<skill name="to-spec" location="x">\nbody\n</skill>\n\nhola')]));
+console.log(r("user",[u("implementa el ticket 3")]));
+console.log(r("user",[u("arregla esto #opus")]));
+console.log(r("user",[u('<skill name="improve-codebase-architecture" location="x">\n\n</skill>')]));
+let m:any[]=[u("fix bug"),tr(true),tr(true)];
+console.log(r("continuation",m,{role:"execPrimary",userIndex:0}));
+m=[u("fix bug"),tr(true),tr(true),tr(true),tr(true)];
+console.log(r("continuation",m,{role:"execSecondary",userIndex:0}));
+console.log(r("continuation",[u("x"),tr(true),tr(true),tr(true),tr(false),tr(true)],{role:"execSecondary",userIndex:0}));
+console.log(r("retry",[u("x")],{role:"execPrimary",userIndex:0},{failed:{message:{errorMessage:"429 rate limit"}}}));
+console.log(r("direct",[u("x")]));

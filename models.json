@@ -1,0 +1,30 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "openrouter": {
+      "modelOverrides": {
+        "moonshotai/kimi-k3.1-pro": {
+          "compat": {
+            "openRouterRouting": {
+              "data_collection": "deny",
+              "max_price": { "prompt": 3, "completion": 12 }
+            }
+          }
+        },
+        "deepseek/deepseek-v4.1-flash-1017": {
+          "compat": {
+            "openRouterRouting": {
+              "data_collection": "deny",
+              "max_price": { "prompt": 0.35, "completion": 1.3 }
+            }
+          }
+        },
+        "anthropic/claude-opus-5.5": {
+          "compat": {
+            "openRouterRouting": { "data_collection": "deny" }
+          }
+        }
+      }
+    }
+  }
+}

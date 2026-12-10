@@ -1,0 +1,23 @@
+{
+  "$schema": "https://pi.dev/schemas/settings.schema.json",
+  "defaultProvider": "router",
+  "defaultModel": "auto",
+  "defaultThinkingLevel": "medium",
+  "enabledModels": [
+    "router/auto",
+    "openrouter/meta/muse-ember-1.1:free",
+    "openrouter/deepseek/deepseek-v4.1-flash-1017",
+    "openrouter/moonshotai/kimi-k3.1-pro",
+    "openrouter/anthropic/claude-opus-5.5"
+  ],
+  "modelThinkingLevels": {
+    "openrouter/meta/muse-ember-1.1:free": "low",
+    "openrouter/deepseek/deepseek-v4.1-flash-1017": "low",
+    "openrouter/moonshotai/kimi-k3.1-pro": "high",
+    "openrouter/anthropic/claude-opus-5.5": "high"
+  },
+  "notices": {
+    "cacheMisses": true,
+    "compactionCosts": true
+  }
+}
