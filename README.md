@@ -4,7 +4,7 @@
 
 A cost-optimized setup for the [Pi](https://pi.dev/) coding agent on [OpenRouter](https://openrouter.ai/). Everyday work runs on Muse Ember 1.1. Planning skills go to Kimi K3.1 Pro. Claude Opus 5.5 is used only when you ask for it, or after the agent is stuck. It is built for [Matt Pocock's AI Hero skills](https://github.com/mattpocock/skills) (MIT).
 
-Checked against Pi **1.9.0** (`@earendil-works/pi-coding-agent`) and OpenRouter's model catalog on **10 December 2026**.
+Written for Pi **1.9.0** (`@earendil-works/pi-coding-agent`).
 
 ## Contents
 
@@ -31,37 +31,20 @@ macOS or Linux:
 curl -fsSL https://pi.dev/install.sh | sh
 ```
 
-That is the installer documented in Pi 1.9.0's [quickstart](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/docs/quickstart.md). It is interactive (install, reinstall, or uninstall). This guide's npm check was non-interactive:
+That is the installer in Pi 1.9.0's [quickstart](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/docs/quickstart.md). It is interactive (install, reinstall, or uninstall). To pin this version with npm:
 
 ```bash
 node -v   # 22.19 or newer
 npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.9.0
 ```
 
-`npm view` reported `1.9.0` as the current release, and `pi --version` printed `1.9.0` after that install. Update later with `pi update` (the npm install does not pin transitive dependencies; the shell installer does).
+Confirm with `pi --version`. Update later with `pi update` (the npm install does not pin transitive dependencies; the shell installer does).
 
 ```bash
 pi --version
 ```
 
-### 2. OpenRouter key and credits
-
-Create a key at [openrouter.ai/keys](https://openrouter.ai/keys). Keep it in the environment. Pi reads `OPENROUTER_API_KEY` ([providers](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/docs/providers.md)). `/login openrouter` also works, and stores the key in `~/.pi/agent/auth.json`. This repo's `.gitignore` ignores `auth.json` and `.env`. Do not commit either.
-
-```bash
-export OPENROUTER_API_KEY=...    # shell profile, not a file in the repo
-```
-
-Paid models need credits. Pi 1.9.0 sets each OpenRouter chat model's `maxTokens` from the catalog field `top_provider.max_completion_tokens` (`pi-ai` `providers/openrouter.js`). On 10 December 2026 those catalog caps were 524,288 tokens for Muse Ember 1.1 (free), 943,718 for DeepSeek V4.1 Flash 1017, 693,000 for Kimi K3.1 Pro, and 128,000 for Opus 5.5. OpenRouter checks that your credit balance can pay for the requested output before it runs the call. A balance of 0, or a nearly empty balance, returns **402** even for a short answer. A live test of this router on 9–10 December 2026 saw `402 … can only afford N tokens`. Two ways out:
-
-- Add credits: [openrouter.ai/settings/credits](https://openrouter.ai/settings/credits). Remaining credits: `GET https://openrouter.ai/api/v1/credits` ([docs](https://openrouter.ai/docs/api/api-reference/credits/get-remaining-credits.md)).
-- Cap output in `models.json` with `maxTokens` on that model (a documented [model override](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/docs/models-configuration.md)). Example: `"moonshotai/kimi-k3.1-pro": { "maxTokens": 16384, "compat": { … } }`.
-
-Put a spending cap on the key as well. OpenRouter keys take `limit` and `limit_reset` of `daily`, `weekly`, or `monthly` ([management API keys](https://openrouter.ai/docs/guides/overview/auth/management-api-keys)). A management key cannot call the inference API. When the cap is hit, OpenRouter stops that key.
-
-Free Muse Ember 1.1 is $0 and rate-limited. This repo does not set `data_collection: "deny"` on it. Read that model's page before sending data you cannot share: [openrouter.ai/meta/muse-ember-1.1:free](https://openrouter.ai/meta/muse-ember-1.1:free).
-
-### 3. Install this setup
+### 2. Install this setup
 
 ```bash
 git clone https://github.com/tomszero/pi-cost-router.git
@@ -83,9 +66,9 @@ If `settings.json` or `models.json` already exist, the script prints a warning a
 
 For the Spanish prompts (`/barato`, `/atascado`), run `bash es/install.sh` instead. Both scripts write to the same agent directory; the second run replaces the extension, agents, and prompts.
 
-### 4. Install the AI Hero skills
+### 3. Install the AI Hero skills
 
-Pi discovers skills in `~/.agents/skills/` and `~/.pi/agent/skills/` ([skills](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/docs/skills.md)). The `skills` CLI's agent id `pi` installs into `~/.agents/skills/` (global) or `.agents/skills/` (project). Listing the repo with `--agent pi` succeeded on 10 December 2026; the command below was not run against a home directory in that check.
+Pi discovers skills in `~/.agents/skills/` and `~/.pi/agent/skills/` ([skills](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/docs/skills.md)). The `skills` CLI's agent id `pi` installs into `~/.agents/skills/` (global) or `.agents/skills/` (project).
 
 ```bash
 npx skills add mattpocock/skills --skill '*' --agent pi --global --yes
@@ -99,9 +82,10 @@ Then, once per repo, inside Pi:
 
 That skill sets the issue tracker, triage labels, and domain-doc layout the other engineering skills expect.
 
-### 5. First run
+### 4. First run
 
 ```bash
+export OPENROUTER_API_KEY=...   # shell profile; Pi reads this, not a file in the repo
 cd /path/to/your/project
 pi
 ```
@@ -139,7 +123,7 @@ After you edit a file under `~/.pi/agent`, run `/reload` in an open session.
 
 Pi loads extensions from `~/.pi/agent/extensions/` ([extensions](https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/docs/extensions.md)). A single `.ts` file can sit in that directory. A multi-file extension sits in a subdirectory with `index.ts`.
 
-These five exist in Pi **v1.9.0** `packages/coding-agent/examples/extensions/`. Paths below were HTTP 200 on that tag on 10 December 2026. They are examples you copy, not npm packages.
+These five ship with Pi **v1.9.0** under `packages/coding-agent/examples/extensions/`. They are examples you copy, not npm packages.
 
 ### subagent (required)
 
@@ -182,11 +166,11 @@ curl -fsSL "$RAW/plan-mode/utils.ts" -o "$DEST/plan-mode/utils.ts"
 
 Pi's `examples/extensions/jev-router.ts` is a different router (OpenAI Codex plus TypeSafe's own API). This setup does not use it. The optional classifier here calls `typesafe/jev-1.14` **through OpenRouter**.
 
-More examples are in that same directory. Only the ones above were read for this guide.
+More examples are in that same directory.
 
 ## Skills and which model they use
 
-Skill frontmatter cannot set `model:`. Pi expands `/skill:name` into a message that starts with `<skill name="name" …>`, and this extension reads that name. Descriptions below are the skill `description` fields in [mattpocock/skills](https://github.com/mattpocock/skills) `main` on 10 December 2026. The license of those skills is MIT.
+Skill frontmatter cannot set `model:`. Pi expands `/skill:name` into a message that starts with `<skill name="name" …>`, and this extension reads that name. The descriptions below match the skills in [mattpocock/skills](https://github.com/mattpocock/skills) (MIT).
 
 Invoke with `/skill:name` plus any arguments. Skills marked user-invoked in that repo set `disable-model-invocation: true`, so you type them.
 
@@ -304,7 +288,7 @@ If Muse is missing from the catalog, the executor falls through to DeepSeek inst
 
 Off by default (`costRouter.jevClassifier.enabled` is `false` in `settings.json`).
 
-When it is on, **only the first user message of a session** is classified, and only when no skill and no tag matched. The classifier is OpenRouter model `typesafe/jev-1.14` (a decision model: $0.042 per million input tokens, $0 output, in the catalog on 10 December 2026). It is not in the default chat model list; Pi loads it as a classifier. This call uses `OPENROUTER_API_KEY`. Pi's separate TypeSafe provider uses `TYPESAFE_API_KEY`; this extension does not.
+When it is on, **only the first user message of a session** is classified, and only when no skill and no tag matched. The classifier is OpenRouter model [`typesafe/jev-1.14`](https://openrouter.ai/typesafe/jev-1.14). It is a decision model, so it is omitted from the default chat list; Pi loads it as a classifier. Current price is on that page. This call uses `OPENROUTER_API_KEY`. Pi's separate TypeSafe provider uses `TYPESAFE_API_KEY`; this extension does not.
 
 Jev picks `routine`, `planning`, or `hard` with probabilities. Defaults in code:
 
@@ -335,21 +319,21 @@ appends one JSON line per classification (timestamp, probabilities, chosen role,
 
 ## Costs
 
-Catalog prices from OpenRouter `GET /api/v1/models` on **10 December 2026** (Jev from the same API with `output_modalities=all`, because decision models are omitted from the default list). The API reports USD **per token**. The table is USD **per million tokens** (catalog price × 1,000,000). A provider that actually serves the request can charge a different rate. No session totals are estimated here.
+Prices change. Use the model page for the current per-token rate. The provider that serves a request can charge a different rate than the page's catalog price.
 
-| Role | Slug | Input | Output | Cache read |
-|---|---|---|---|---|
-| Execute | `meta/muse-ember-1.1:free` | 0 | 0 | not listed |
-| Fallback | `deepseek/deepseek-v4.1-flash-1017` | 0.045 | 0.25 | 0.0025 |
-| Plan | `moonshotai/kimi-k3.1-pro` | 0.253 | 8.10 | 0.18 |
-| Escalate | `anthropic/claude-opus-5.5` | 4 | 20 | 0.20 (cache write 5) |
-| Classifier, off unless you enable it | `typesafe/jev-1.14` | 0.042 | 0 | not listed |
+| Role | Model |
+|---|---|
+| Execute | [`meta/muse-ember-1.1:free`](https://openrouter.ai/meta/muse-ember-1.1:free) |
+| Fallback | [`deepseek/deepseek-v4.1-flash-1017`](https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017) |
+| Plan | [`moonshotai/kimi-k3.1-pro`](https://openrouter.ai/moonshotai/kimi-k3.1-pro) |
+| Escalate | [`anthropic/claude-opus-5.5`](https://openrouter.ai/anthropic/claude-opus-5.5) |
+| Classifier, off unless you enable it | [`typesafe/jev-1.14`](https://openrouter.ai/typesafe/jev-1.14) |
 
-Opus input is about 16× Kimi and the output price is about 2.5× Kimi on these catalog numbers. Muse at $0 is why it is the default.
+Jev is a decision model, so OpenRouter omits it from the default chat list. Its page still has the price, as does `GET /api/v1/models?output_modalities=all`.
 
-`models.json` sets OpenRouter routing on the three paid chat models. `data_collection: "deny"` keeps providers that store or train on user data out of the route (Pi's models schema wording). `max_price` is USD per million tokens: Kimi is capped at 3 input / 12 output, DeepSeek at 0.35 / 1.3. Opus has no price cap. Paid Muse Ember 1.0 (`meta/muse-ember`) was 0.10 / 0.50 per million in the same catalog pull, if you later point `execPrimary` at it.
+`models.json` sets OpenRouter routing on the three paid chat models. `data_collection: "deny"` keeps providers that store or train on user data out of the route (Pi's models schema wording). `max_price` is USD per million tokens: Kimi is capped at 3 input / 12 output, DeepSeek at 0.35 / 1.3. Opus has no price cap. To use paid Muse Ember 1.0 instead of the free slug, point `execPrimary` at `meta/muse-ember` and check [its page](https://openrouter.ai/meta/muse-ember).
 
-Ways to keep spend down, all already how this repo is wired:
+Ways to keep spend down:
 
 - Leave Jev off until you want first-message classification.
 - Reach for `/opus` and `reviewer-opus` on purpose. A normal message stays on Muse.
@@ -388,7 +372,7 @@ Agent model pins are the `model:` line in each `agents/*.md` file. Those apply w
 
 ## Troubleshooting and FAQ
 
-**402, can only afford N tokens.** The key's credits cannot cover the max output Pi requested. Add credits or set `maxTokens` on that model in `models.json`. See [Quick start](#2-openrouter-key-and-credits).
+**402, can only afford N tokens.** OpenRouter rejects the call when the key's credit balance cannot cover the max output Pi sends (the model's max completion tokens). Add credits, or set a lower `maxTokens` on that model in `models.json`.
 
 **429 or "rate limit" on free Muse.** The router treats that retry as transient and calls DeepSeek for that request. If it happens constantly, set `MODELS.execPrimary` to `deepseek/deepseek-v4.1-flash-1017` or to paid `meta/muse-ember`, then reinstall the extension file.
 
