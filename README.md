@@ -13,6 +13,7 @@ Written for Pi **1.9.0** (`@earendil-works/pi-coding-agent`).
 - [Extensions](#extensions)
 - [Skills and which model they use](#skills-and-which-model-they-use)
 - [How model selection works](#how-model-selection-works)
+- [Evaluation](EVALUATION.md)
 - [Costs](#costs)
 - [Customizing](#customizing)
 - [Troubleshooting and FAQ](#troubleshooting-and-faq)
@@ -232,25 +233,28 @@ Put a tag at the end when you want to override a skill: `/skill:code-review main
 
 ```text
 new user message
-  ├─ #opus, or skill improve-codebase-architecture  → Opus
-  ├─ #kimi or #plan, or a planning skill            → Kimi
-  ├─ #exec or #cheap, or any other skill            → Muse
-  └─ no skill and no tag
-        ├─ Jev off (the default), or not the first message → Muse
-        └─ Jev on, first message of the session
-              ├─ P(hard) ≥ 0.7        → Opus   (or Kimi if hardTarget is "kimi")
-              ├─ P(planning) or P(hard) ≥ 0.5 → Kimi
-              └─ otherwise, or Jev errors/times out → Muse
+  ├─ #opus, or skill improve-codebase-architecture     → Opus
+  ├─ #kimi or #plan, or a planning skill               → Kimi
+  ├─ #exec or #cheap, or any other skill               → Muse
+  ├─ pasted live key, "real customer data",
+  │  or a production export                            → DeepSeek (paid)
+  └─ anything else
+        ├─ Jev off (the default)                       → Muse
+        └─ Jev on (every user message, message text only)
+              ├─ argmax opus and P(opus) ≥ 0.7         → Opus
+              ├─ argmax opus but P(opus) < 0.7         → Kimi
+              ├─ argmax kimi / deepseek / muse         → that model
+              └─ error or timeout                      → Muse
 
 later in the turn
-  ├─ compaction or summary (reason direct)          → Muse
-  ├─ retry, Muse overloaded or rate-limited         → DeepSeek
-  ├─ retry, DeepSeek overloaded or rate-limited     → Muse
+  ├─ compaction or summary (reason direct)             → Muse
+  ├─ retry, Muse overloaded or rate-limited            → DeepSeek
+  ├─ retry, DeepSeek overloaded or rate-limited        → Muse
   ├─ 2 consecutive tool errors, while on Muse or DeepSeek → Kimi
   └─ 4 consecutive tool errors, while not already on Opus → Opus
 ```
 
-A tool error is a tool result with `isError`. In Pi 1.9.0, `bash` sets that when the command's exit code is not 0. A later successful tool result resets the count. The next user message starts the count over and, unless a rule says otherwise, starts on Muse again.
+A tool error is a tool result with `isError`. In Pi 1.9.0, `bash` sets that when the command's exit code is not 0. A later successful tool result resets the count. The next user message is chosen again from the list above. See [EVALUATION.md](EVALUATION.md) for why this shape won on held-out prompts.
 
 ### Tags and prompt commands
 
@@ -286,20 +290,24 @@ If Muse is missing from the catalog, the executor falls through to DeepSeek inst
 
 ### Optional Jev classifier
 
-Off by default (`costRouter.jevClassifier.enabled` is `false` in `settings.json`).
+Off by default (`costRouter.jevClassifier.enabled` is `false` in `settings.json`). With it off, an ordinary message stays on Muse.
 
-When it is on, **only the first user message of a session** is classified, and only when no skill and no tag matched. The classifier is OpenRouter model [`typesafe/jev-1.14`](https://openrouter.ai/typesafe/jev-1.14). It is a decision model, so it is omitted from the default chat list; Pi loads it as a classifier. Current price is on that page. This call uses `OPENROUTER_API_KEY`. Pi's separate TypeSafe provider uses `TYPESAFE_API_KEY`; this extension does not.
+When it is on, **every user message** with no explicit skill or tag, and no privacy hit, is classified. The classifier is OpenRouter model [`typesafe/jev-1.14`](https://openrouter.ai/typesafe/jev-1.14). It is a decision model, so it is omitted from the default chat list; Pi loads it as a classifier. Current price is on that page. This call uses `OPENROUTER_API_KEY`. Pi's separate TypeSafe provider uses `TYPESAFE_API_KEY`; this extension does not.
 
-Jev picks `routine`, `planning`, or `hard` with probabilities. Defaults in code:
+The question is the 4-way prompt in `extensions/cost-router.ts` (`muse` / `deepseek` / `kimi` / `opus`). Only the message text is sent. Context size is not sent. A one-line summary of earlier turns is not sent either; that is a possible later improvement. Opus is selected only when it is the top label and `P(opus) >= opusThreshold` (default 0.7). Otherwise an "opus" answer goes to Kimi. An error or a timeout falls back to Muse. The 2-error and 4-error escalation still runs on later tool results.
 
 | Setting | Default | Effect |
 |---|---|---|
 | `enabled` | `false` | |
 | `model` | `typesafe/jev-1.14` | OpenRouter classifier slug |
-| `timeoutMs` | `4000` | Then the plain rules (Muse for an untagged message) |
-| `hardThreshold` | `0.7` | P(hard) at or above this goes to `hardTarget` |
-| `planThreshold` | `0.5` | P(planning) or P(hard) at or above this, and below the hard threshold, goes to Kimi |
-| `hardTarget` | `"opus"` | Set to `"kimi"` if a classifier must never spend Opus money |
+| `timeoutMs` | `4000` | Then Muse |
+| `opusThreshold` | `0.7` | Minimum P(opus) to select Opus; below it, Kimi |
+
+### Privacy rule
+
+A narrow check runs whether or not Jev is on, and it does not call Jev. It sends the paid DeepSeek slug when the message contains a pasted live key (`sk_live_…`, `whsec_…`, `AKIA…`, and the same shape of `sk-or-v1-`, `ghp_`, `github_pat_`, `xoxb-` / `xoxp-` / `xoxa-` / `xoxs-` / `xoxr-`) or the phrases "real customer data", "real user data", or "production export" / "prod export".
+
+It does not match identifier names or ordinary words. `STRIPE_WEBHOOK_SECRET`, `CustomerAccount`, and `password` stay on the normal path. An explicit skill or tag still wins, including `#exec` on a message that also contains a key.
 
 Turn it on:
 
@@ -335,7 +343,7 @@ Jev is a decision model, so OpenRouter omits it from the default chat list. Its 
 
 Ways to keep spend down:
 
-- Leave Jev off until you want first-message classification.
+- Leave Jev off until you want every user message classified. The held-out evaluation is in [EVALUATION.md](EVALUATION.md).
 - Reach for `/opus` and `reviewer-opus` on purpose. A normal message stays on Muse.
 - The router does not switch models inside a turn except to escalate or to swap executors on a rate-limit retry, so the prompt cache survives. `notices.cacheMisses` and `notices.compactionCosts` are on in `settings.json` (Pi's own defaults are off). `/session` shows the session file, token usage, cost, and the next cache-warming decision.
 - Cap the key (`limit` / `limit_reset`) and, if you hit 402, cap `maxTokens`.
@@ -384,7 +392,7 @@ Agent model pins are the `model:` line in each `agents/*.md` file. Those apply w
 
 **Which model answered?** The footer shows the active model. `/router` shows the configured slugs, not the last decision. `/session` shows session token usage and cost. Assistant messages in the session file record `provider` and `model`. Jev decisions are the JSON lines in `PI_COST_ROUTER_LOG`, and only when that variable is set.
 
-**Jev never runs.** It is off unless `enabled` is true or `PI_COST_ROUTER_JEV=1`. It also skips any message with a skill or a `#tag`, any message after the first user message, and any resumed session that already has router state. Timeout, throw, or a missing classifier falls back to Muse for an untagged message. `/router` must say `ON`.
+**Jev never runs.** It is off unless `enabled` is true or `PI_COST_ROUTER_JEV=1`. It also skips a message that has a skill, a `#tag`, or a privacy hit. Timeout, throw, or a missing classifier falls back to Muse. `/router` must say `ON`.
 
 **`settings.json` was not updated.** `install.sh` refuses to replace an existing one. Merge the `costRouter` block yourself.
 
@@ -401,7 +409,7 @@ npx tsx tests/route-test.ts
 npx tsx es/tests/route-test.ts
 ```
 
-Both must print `ALL PASSED`. They cover the skill and tag rules, error escalation, the Muse 429 fallback, and the Jev on/off, threshold, timeout, and env-var behavior. `route()` is async.
+Both must print `ALL PASSED`. They cover the skill and tag rules, the privacy rule (including the identifier false positives), error escalation, the Muse 429 fallback, and the 4-way Jev on/off, threshold, follow-up, timeout, and env-var behavior. `route()` is async.
 
 ## Files
 
@@ -413,6 +421,8 @@ agents/*.md                 subagent models
 prompts/*.md                /opus /kimi /cheap /stuck
 install.sh                  copy into ~/.pi/agent
 tests/route-test.ts         rule tests
+EVALUATION.md               held-out routing evaluation, summarized
+eval/                       datasets, frozen strategies, scripts, raw results
 es/                         Spanish copy of the same tree
 ```
 
